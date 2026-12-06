@@ -10,23 +10,26 @@ from dotenv import load_dotenv
 from kafka import KafkaProducer
 
 load_dotenv()
+
 API_KEY = os.getenv("OPENAQ_API_KEY", "VOTRE_CLE_API_ICI")
+POSTGRES_USER = os.getenv("POSTGRES_USER", "dataops")
+POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "dataops_password")
+POSTGRES_DB = os.getenv("POSTGRES_DB", "airsense_db")
+POSTGRES_PORT = int(os.getenv("POSTGRES_PORT", 5431))
 LOCATION_ID = 2178
 BASE_URL = "https://api.openaq.org/v3"
 HEADERS = {"X-API-Key": API_KEY}
 
-# --- KAFKA ---
 KAFKA_TOPIC = "air_data"
 KAFKA_BROKER = "localhost:9092"
-POLL_INTERVAL = 300  # 5 minutes
+POLL_INTERVAL = 5
 
-# --- POSTGRESQL ---
 POSTGRES_CONFIG = {
     "host": "localhost",
-    "port": 5432,
-    "dbname": "airsense_db",
-    "user": "dataops",
-    "password": "dataops_password",
+    "port": POSTGRES_PORT,
+    "dbname": POSTGRES_DB,
+    "user": POSTGRES_USER,
+    "password": POSTGRES_PASSWORD,
 }
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -36,8 +39,10 @@ producer = KafkaProducer(
     value_serializer=lambda v: json.dumps(v).encode('utf-8')
 )
 
+# Mémoire des dernières mesures envoyées : {sensor_id: datetime_utc}
+last_sent = {}
 
-# --- APPELS API ---
+
 def get_location_details(location_id):
     url = f"{BASE_URL}/locations/{location_id}"
     r = requests.get(url, headers=HEADERS, timeout=15)
@@ -60,32 +65,43 @@ def get_location_latest(location_id):
     return r.json().get("results", [])
 
 
-# --- ÉCRITURE POSTGRESQL ---
+def filter_new_measures(latest):
+    """Ne garde que les mesures dont le datetime a changé depuis le dernier envoi."""
+    new_measures = []
+    for m in latest:
+        sensor_id = m.get("sensorsId")
+        dt = (m.get("datetime") or {}).get("utc")
+        if last_sent.get(sensor_id) != dt:
+            last_sent[sensor_id] = dt
+            new_measures.append(m)
+    return new_measures
+
+
+def wait_for_postgres(config, max_retries=30, delay=2):
+    for attempt in range(max_retries):
+        try:
+            conn = psycopg2.connect(**config)
+            logging.info("PostgreSQL est prêt.")
+            return conn
+        except psycopg2.OperationalError:
+            logging.info(f"PostgreSQL pas encore prêt ({attempt + 1}/{max_retries})...")
+            time.sleep(delay)
+    raise RuntimeError("PostgreSQL n'a pas démarré dans le délai imparti.")
 
 
 def save_sensors_metadata(conn, location_id, location_name, sensors):
-    """Insère ou met à jour les métadonnées des capteurs (une seule fois)."""
     rows = []
     for s in sensors:
-        sensor_id = s.get("id")
-        sensor_name = s.get("name")
         param = s.get("parameter") or {}
         summary = s.get("summary") or {}
-
         rows.append((
-            sensor_id,
-            sensor_name,
-            param.get("name"),
-            param.get("displayName"),
-            param.get("units"),
-            summary.get("min"),
-            summary.get("max"),
-            location_id,
-            location_name,
+            s.get("id"), s.get("name"),
+            param.get("name"), param.get("displayName"), param.get("units"),
+            summary.get("min"), summary.get("max"),
+            location_id, location_name,
         ))
 
     if not rows:
-        logging.warning("Aucun capteur à enregistrer.")
         return
 
     with conn.cursor() as cur:
@@ -110,16 +126,12 @@ def save_sensors_metadata(conn, location_id, location_name, sensors):
 
 
 def main():
-    # 1. Connexion PostgreSQL
     try:
-        conn = psycopg2.connect(**POSTGRES_CONFIG)
-        conn.autocommit = False
-        logging.info("Connexion PostgreSQL établie.")
+        conn = wait_for_postgres(POSTGRES_CONFIG)
     except Exception as e:
         logging.error(f"Impossible de se connecter à PostgreSQL : {e}")
         return
 
-    # 2. RÉCUPÉRATION UNIQUE DES MÉTADONNÉES (station + capteurs)
     logging.info("Récupération des métadonnées (une seule fois)...")
     loc = get_location_details(LOCATION_ID)
     if not loc:
@@ -128,33 +140,22 @@ def main():
         return
 
     sensors = get_location_sensors(LOCATION_ID)
+    save_sensors_metadata(conn, LOCATION_ID, loc.get("name"), sensors)
 
-    try:
-        save_sensors_metadata(conn, LOCATION_ID, loc.get("name"), sensors)
-    except Exception as e:
-        logging.error(f"Erreur d'écriture des métadonnées : {e}")
-        conn.rollback()
-
-    # 3. BOUCLE : uniquement les mesures (latest)
     logging.info("Démarrage de la collecte des mesures...")
     try:
         while True:
             latest = get_location_latest(LOCATION_ID)
+            new_latest = filter_new_measures(latest)
 
-            full_data = {
-                "location": loc,        # métadonnées déjà connues
-                "sensors": sensors,     # métadonnées déjà connues
-                "latest": latest,       # ← seules les mesures changent
-            }
-
-            if producer and full_data:
+            if not new_latest:
+                logging.info("Aucune nouvelle mesure, rien à envoyer.")
+            else:
+                full_data = {"location": loc, "sensors": sensors, "latest": new_latest}
                 producer.send(KAFKA_TOPIC, full_data)
                 producer.flush()
-                logging.info(f"Message envoyé au topic Kafka '{KAFKA_TOPIC}'.")
-            else:
-                logging.warning("Producteur Kafka non initialisé ou données vides.")
+                logging.info(f"{len(new_latest)} nouvelles mesures envoyées à '{KAFKA_TOPIC}'.")
 
-            logging.info(f"Attente de {POLL_INTERVAL} secondes avant la prochaine collecte.")
             time.sleep(POLL_INTERVAL)
 
     except KeyboardInterrupt:

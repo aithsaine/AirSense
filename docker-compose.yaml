@@ -17,7 +17,7 @@ services:
       POSTGRES_PASSWORD: dataops_password
       POSTGRES_DB: airsense_db
     ports:
-      - "5432:5432"
+      - "5431:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql

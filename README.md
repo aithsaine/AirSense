@@ -21,3 +21,7 @@ Etape2 :
 
     docker exec -it dataops-kafka /opt/kafka/bin/kafka-topics.sh \
     --bootstrap-server localhost:9092 --create --topic anomalies --partitions 3 --replication-factor 1
+    
+    docker exec -it dataops-kafka /opt/kafka/bin/kafka-topics.sh \
+  --bootstrap-server localhost:9092 --create --topic metrics \
+  --partitions 3 --replication-factor 1
