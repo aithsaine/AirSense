@@ -1,5 +1,6 @@
 import logging
 import os
+import sys
 
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, from_json, to_timestamp
@@ -12,7 +13,6 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 KAFKA_BROKER = os.getenv("KAFKA_BROKER", "localhost:9092")
 TOPIC_PROCESSED = "processed_data"
 TOPIC_METRICS = "metrics"
-STARTING_OFFSETS = os.getenv("STARTING_OFFSETS", "latest")
 
 POSTGRES_URL = os.getenv("DB_URL", "jdbc:postgresql://localhost:5431/airsense_db")
 POSTGRES_PROPERTIES = {
@@ -20,8 +20,6 @@ POSTGRES_PROPERTIES = {
     "password": os.getenv("DB_PASSWORD", "dataops_password"),
     "driver": "org.postgresql.Driver",
 }
-
-CHECKPOINT_BASE = "/tmp/spark-checkpoints/consumer-storage"
 
 processed_schema = StructType([
     StructField("location_id", LongType(), True),
@@ -63,36 +61,9 @@ def parse_messages(raw_df, schema):
     )
 
 
-def write_batch(batch_df, batch_id):
-    if batch_df.isEmpty():
-        return
-
-    for topic, schema, table, ts_cols, dedup_cols in [
-        (TOPIC_PROCESSED, processed_schema, "airsense_processed_data",
-         ["timestamp", "datetime_utc"], ["sensor_id", "datetime_utc"]),
-        (TOPIC_METRICS, metrics_schema, "airsense_metrics",
-         ["window_start", "window_end"], ["sensor_id", "window_start"]),
-    ]:
-        rows = parse_messages(batch_df.filter(col("topic") == topic), schema)
-
-        if rows.isEmpty():
-            continue
-
-        # ✅ DÉDUPLICATION dans le batch
-        rows = rows.dropDuplicates(dedup_cols)
-
-        # Conversion des chaînes en TIMESTAMP
-        for ts_col in ts_cols:
-            rows = rows.withColumn(ts_col, to_timestamp(col(ts_col)))
-
-        n = rows.count()
-        rows.write.mode("append").jdbc(POSTGRES_URL, table, properties=POSTGRES_PROPERTIES)
-        logging.info(f"Batch {batch_id} : {n} lignes → {table}")
-
-
 def main():
     spark = SparkSession.builder \
-        .appName("Consumer-Storage") \
+        .appName("Consumer-Storage-Batch") \
         .config("spark.jars.packages",
                 "org.apache.spark:spark-sql-kafka-0-10_2.13:4.3.0,"
                 "org.postgresql:postgresql:42.6.0") \
@@ -101,23 +72,39 @@ def main():
 
     spark.sparkContext.setLogLevel("WARN")
 
-    df_raw = spark.readStream.format("kafka") \
+    # Lecture batch des deux topics
+    df_raw = spark.read.format("kafka") \
         .option("kafka.bootstrap.servers", KAFKA_BROKER) \
         .option("subscribe", f"{TOPIC_PROCESSED},{TOPIC_METRICS}") \
-        .option("startingOffsets", STARTING_OFFSETS) \
+        .option("startingOffsets", "earliest") \
+        .option("endingOffsets", "latest") \
         .option("failOnDataLoss", "false") \
         .load() \
         .selectExpr("topic", "CAST(value AS STRING) AS json_str")
 
-    query = df_raw.writeStream \
-        .foreachBatch(write_batch) \
-        .outputMode("append") \
-        .option("checkpointLocation", f"{CHECKPOINT_BASE}/main") \
-        .start()
+    for topic, schema, table, ts_cols, dedup_cols in [
+        (TOPIC_PROCESSED, processed_schema, "airsense_processed_data",
+         ["timestamp", "datetime_utc"], ["sensor_id", "datetime_utc"]),
+        (TOPIC_METRICS, metrics_schema, "airsense_metrics",
+         ["window_start", "window_end"], ["sensor_id", "window_start"]),
+    ]:
+        rows = parse_messages(df_raw.filter(col("topic") == topic), schema)
 
-    logging.info("Consumer storage démarré.")
-    query.awaitTermination()
+        if rows.isEmpty():
+            continue
+
+        rows = rows.dropDuplicates(dedup_cols)
+
+        for ts_col in ts_cols:
+            rows = rows.withColumn(ts_col, to_timestamp(col(ts_col)))
+
+        n = rows.count()
+        rows.write.mode("append").jdbc(POSTGRES_URL, table, properties=POSTGRES_PROPERTIES)
+        logging.info(f"{n} lignes → {table}")
+
+    spark.stop()
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -3,41 +3,35 @@ import json
 import requests
 import logging
 import time
+import sys
 
 import psycopg2
 from psycopg2.extras import execute_values
 from dotenv import load_dotenv
 from kafka import KafkaProducer
 
+# Charge le fichier .env s'il existe (utile pour les tests locaux)
 load_dotenv()
 
-API_KEY = os.getenv("OPENAQ_API_KEY", "VOTRE_CLE_API_ICI")
-POSTGRES_USER = os.getenv("POSTGRES_USER", "dataops")
-POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "dataops_password")
-POSTGRES_DB = os.getenv("POSTGRES_DB", "airsense_db")
-POSTGRES_PORT = int(os.getenv("POSTGRES_PORT", 5431))
+# --- CONFIGURATION ---
+API_KEY = os.getenv("OPENAQ_API_KEY")
 LOCATION_ID = 2178
 BASE_URL = "https://api.openaq.org/v3"
 HEADERS = {"X-API-Key": API_KEY}
 
+# Valeurs par défaut pour Docker (Airflow), écrasables par variables d'environnement ou .env
 KAFKA_TOPIC = "air_data"
-KAFKA_BROKER = "localhost:9092"
-POLL_INTERVAL = 5
+KAFKA_BROKER = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "kafka:29092")
 
 POSTGRES_CONFIG = {
-    "host": "localhost",
-    "port": POSTGRES_PORT,
-    "dbname": POSTGRES_DB,
-    "user": POSTGRES_USER,
-    "password": POSTGRES_PASSWORD,
+    "host": os.getenv("POSTGRES_HOST", "postgres"),
+    "port": int(os.getenv("POSTGRES_PORT", 5432)),
+    "dbname": os.getenv("POSTGRES_DB", "airsense_db"),
+    "user": os.getenv("POSTGRES_USER", "dataops"),
+    "password": os.getenv("POSTGRES_PASSWORD", "dataops_password"),
 }
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
-
-producer = KafkaProducer(
-    bootstrap_servers=[KAFKA_BROKER],
-    value_serializer=lambda v: json.dumps(v).encode('utf-8')
-)
 
 # Mémoire des dernières mesures envoyées : {sensor_id: datetime_utc}
 last_sent = {}
@@ -78,6 +72,7 @@ def filter_new_measures(latest):
 
 
 def wait_for_postgres(config, max_retries=30, delay=2):
+    """Attend que PostgreSQL soit prêt (utile au démarrage des conteneurs)."""
     for attempt in range(max_retries):
         try:
             conn = psycopg2.connect(**config)
@@ -90,6 +85,7 @@ def wait_for_postgres(config, max_retries=30, delay=2):
 
 
 def save_sensors_metadata(conn, location_id, location_name, sensors):
+    """Insère ou met à jour les métadonnées des capteurs."""
     rows = []
     for s in sensors:
         param = s.get("parameter") or {}
@@ -126,44 +122,63 @@ def save_sensors_metadata(conn, location_id, location_name, sensors):
 
 
 def main():
+    # 1. Connexion à PostgreSQL
     try:
         conn = wait_for_postgres(POSTGRES_CONFIG)
     except Exception as e:
         logging.error(f"Impossible de se connecter à PostgreSQL : {e}")
-        return
+        return 1
 
-    logging.info("Récupération des métadonnées (une seule fois)...")
+    # 2. Récupération des métadonnées de la station
+    logging.info("Récupération des métadonnées...")
     loc = get_location_details(LOCATION_ID)
     if not loc:
         logging.error("Station introuvable. Arrêt.")
         conn.close()
-        return
+        return 1
 
+    # 3. Sauvegarde des capteurs
     sensors = get_location_sensors(LOCATION_ID)
-    save_sensors_metadata(conn, LOCATION_ID, loc.get("name"), sensors)
-
-    logging.info("Démarrage de la collecte des mesures...")
     try:
-        while True:
-            latest = get_location_latest(LOCATION_ID)
-            new_latest = filter_new_measures(latest)
+        save_sensors_metadata(conn, LOCATION_ID, loc.get("name"), sensors)
+    except Exception as e:
+        logging.error(f"Erreur lors de la sauvegarde des métadonnées : {e}")
+        conn.rollback()
+        conn.close()
+        return 1
 
-            if not new_latest:
-                logging.info("Aucune nouvelle mesure, rien à envoyer.")
-            else:
-                full_data = {"location": loc, "sensors": sensors, "latest": new_latest}
-                producer.send(KAFKA_TOPIC, full_data)
-                producer.flush()
-                logging.info(f"{len(new_latest)} nouvelles mesures envoyées à '{KAFKA_TOPIC}'.")
+    # 4. Collecte et envoi des mesures
+    logging.info("Collecte des mesures...")
+    try:
+        # Initialisation du producteur Kafka (on le fait ici pour éviter les timeouts au démarrage)
+        producer = KafkaProducer(
+            bootstrap_servers=[KAFKA_BROKER],
+            value_serializer=lambda v: json.dumps(v).encode('utf-8')
+        )
 
-            time.sleep(POLL_INTERVAL)
+        latest = get_location_latest(LOCATION_ID)
+        new_latest = filter_new_measures(latest)
 
-    except KeyboardInterrupt:
-        logging.info("Arrêt du producteur.")
+        if not new_latest:
+            logging.info("Aucune nouvelle mesure, rien à envoyer.")
+        else:
+            full_data = {"location": loc, "sensors": sensors, "latest": new_latest}
+            producer.send(KAFKA_TOPIC, full_data)
+            producer.flush()
+            logging.info(f"{len(new_latest)} nouvelles mesures envoyées à '{KAFKA_TOPIC}'.")
+
+        producer.close()
+
+    except Exception as e:
+        logging.error(f"Erreur lors de l'envoi à Kafka : {e}")
+        conn.close()
+        return 1
+
     finally:
         conn.close()
-        producer.close()
+
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

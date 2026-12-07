@@ -1,0 +1,3 @@
+{"timestamp":"2026-12-06T20:55:00.728388Z","level":"info","event":"::group::Pre Execute","ti_id":"01a24d23-7a59-711e-9463-4c0407628098","logger":"task","filename":"task_runner.py","lineno":2580}
+{"timestamp":"2026-12-06T20:55:08.675128Z","level":"info","event":"::endgroup::","ti_id":"01a24d23-7a59-711e-9463-4c0407628098","logger":"task"}
+{"timestamp":"2026-12-06T20:55:08.675431Z","level":"error","event":"Could not reach the Execution API server. Verify the `[core] execution_api_server_url` (or `[api] base_url`) setting points at a reachable Airflow API server.","ti_id":"01a24d23-7a59-711e-9463-4c0407628098","server":"http://localhost:8080/execution/","error":"[Errno 111] Connection refused","logger":"task"}

@@ -110,12 +110,9 @@ def process_batch(batch_df, batch_id, spark):
             .when(col("value") >= col("valid_max"), lit("ANOMALY_HIGH"))
             .when(col("value") >= col("valid_max") * 0.9, lit("WARNING"))
             .otherwise(lit("NORMAL"))
-        )
+        ) \
+        .dropDuplicates(["sensor_id", "datetime_utc"])
 
-    # ✅ DÉDUPLICATION : une seule ligne par (sensor_id, datetime_utc)
-    df_validated = df_validated.dropDuplicates(["sensor_id", "datetime_utc"])
-
-    # Écriture processed_data
     df_processed = df_validated.select(
         to_json(struct(
             "location_id", "location_name", "sensor_id",
@@ -131,7 +128,6 @@ def process_batch(batch_df, batch_id, spark):
 
     logging.info(f"Batch {batch_id} : {df_validated.count()} mesures → {TOPIC_PROCESSED}")
 
-    # Métriques
     df_metrics = df_validated \
         .withWatermark("timestamp", "10 minutes") \
         .groupBy(
@@ -190,14 +186,19 @@ def main():
         .select(from_json(col("json_str"), schema).alias("d")) \
         .select("d.*")
 
+    # ✅ TRIGGER : traite ce qui est disponible puis s'arrête
     query = df_parsed.writeStream \
         .foreachBatch(lambda df, bid: process_batch(df, bid, spark)) \
         .option("checkpointLocation", f"{CHECKPOINT_BASE}/main") \
+        .trigger(availableNow=True) \
         .start()
 
-    logging.info("Spark job démarré.")
     query.awaitTermination()
+    logging.info("Spark job terminé (trigger availableNow).")
+    spark.stop()
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    sys.exit(main())

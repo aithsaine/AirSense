@@ -1,12 +1,42 @@
-# docker-compose.yml
-# Stack DataOps : Kafka (KRaft) + PostgreSQL + Apache Airflow
-# Démarrage : docker compose up -d
-# Interface Airflow : http://localhost:8080  (admin / admin)
-# Kafka depuis le PC : localhost:9092
-# Kafka depuis les conteneurs : kafka:29092
-# PostgreSQL depuis le PC : localhost:5432
-
 name: dataops-air-quality
+
+x-airflow-common: &airflow-common
+  image: apache/airflow:latest
+  environment: &airflow-common-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://dataops:dataops_password@postgres:5432/airsense_db
+    AIRFLOW__CORE__FERNET_KEY: ''
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
+    AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+    AIRFLOW__API__SECRET_KEY: 'dataops-airflow-secret-key'
+    AIRFLOW__CORE__AUTH_MANAGER: 'airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager'
+    _AIRFLOW_WWW_USER_CREATE: 'true'
+    _AIRFLOW_WWW_USER_USERNAME: admin
+    _AIRFLOW_WWW_USER_PASSWORD: admin
+    _AIRFLOW_WWW_USER_FIRSTNAME: Admin
+    _AIRFLOW_WWW_USER_LASTNAME: User
+    _AIRFLOW_WWW_USER_EMAIL: admin@example.com
+    _AIRFLOW_WWW_USER_ROLE: Admin
+    # ✅ Connexions depuis les conteneurs Airflow
+    KAFKA_BOOTSTRAP_SERVERS: 'kafka:29092'
+    POSTGRES_HOST: 'postgres'
+    POSTGRES_PORT: '5432'
+    POSTGRES_USER: 'dataops'
+    POSTGRES_PASSWORD: 'dataops_password'
+    POSTGRES_DB: 'airsense_db'
+    OPENAQ_API_KEY: '6aa1c8d5518c1e4ab67f8913669ca01a9f0c65883f39d8d578ddbeaee3f9f88c'
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./logs:/opt/airflow/logs
+    - ./plugins:/opt/airflow/plugins
+    - ./requirements.txt:/requirements.txt
+    - ./dev:/opt/airflow/dev
+  user: "${AIRFLOW_UID:-50000}:0"
+  depends_on:
+    postgres:
+      condition: service_healthy
+    kafka:
+      condition: service_healthy
 
 services:
   postgres:
@@ -57,61 +87,40 @@ services:
     restart: unless-stopped
 
   airflow-init:
-    image: apache/airflow:2.10.5-python3.11
+    <<: *airflow-common
     container_name: dataops-airflow-init
-    depends_on:
-      postgres:
-        condition: service_healthy
-    environment: &airflow-common-env
-      AIRFLOW__CORE__EXECUTOR: LocalExecutor
-      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://dataops:dataops_password@postgres:5430/airflow
-      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
-      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
-      AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "true"
-      AIRFLOW__CORE__FERNET_KEY: ""
-      AIRFLOW__WEBSERVER__SECRET_KEY: "change-this-secret-key"
-      _PIP_ADDITIONAL_REQUIREMENTS: "kafka-python-ng psycopg2-binary"
-    volumes: &airflow-volumes
-      - ./dags:/opt/airflow/dags
-      - ./logs:/opt/airflow/logs
-      - ./plugins:/opt/airflow/plugins
-    entrypoint: /bin/bash
-    command:
-      - -c
-      - |
-        airflow db migrate
-        airflow users create           --username admin           --password admin           --firstname Admin           --lastname User           --role Admin           --email admin@example.com || true
+    command: bash -c "pip install --no-cache-dir -r /requirements.txt && airflow db migrate"
     restart: "no"
 
   airflow-webserver:
-    image: apache/airflow:2.10.5-python3.11
+    <<: *airflow-common
     container_name: dataops-airflow-webserver
-    depends_on:
-      airflow-init:
-        condition: service_completed_successfully
-    environment: *airflow-common-env
-    volumes: *airflow-volumes
+    command: webserver
+    environment:
+      <<: *airflow-common-env   # ✅ INDISPENSABLE
     ports:
       - "8080:8080"
-    command: webserver
     healthcheck:
       test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
       interval: 30s
       timeout: 10s
-      retries: 5
-      start_period: 30s
+      retries: 10
+      start_period: 60s
     restart: unless-stopped
-
-  airflow-scheduler:
-    image: apache/airflow:2.10.5-python3.11
-    container_name: dataops-airflow-scheduler
     depends_on:
       airflow-init:
         condition: service_completed_successfully
-    environment: *airflow-common-env
-    volumes: *airflow-volumes
+
+  airflow-scheduler:
+    <<: *airflow-common
+    container_name: dataops-airflow-scheduler
     command: scheduler
+    environment:
+      <<: *airflow-common-env   # ✅ INDISPENSABLE
     restart: unless-stopped
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
 
 volumes:
   postgres_data:
