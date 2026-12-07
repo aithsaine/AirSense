@@ -10,11 +10,11 @@ from pyspark.sql.types import (
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 
-KAFKA_BROKER = os.getenv("KAFKA_BROKER", "localhost:9092")
+KAFKA_BROKER = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "kafka:29092")
 TOPIC_PROCESSED = "processed_data"
 TOPIC_METRICS = "metrics"
 
-POSTGRES_URL = os.getenv("DB_URL", "jdbc:postgresql://localhost:5431/airsense_db")
+POSTGRES_URL = os.getenv("DB_URL", "jdbc:postgresql://postgres:5432/airsense_db")
 POSTGRES_PROPERTIES = {
     "user": os.getenv("DB_USER", "dataops"),
     "password": os.getenv("DB_PASSWORD", "dataops_password"),

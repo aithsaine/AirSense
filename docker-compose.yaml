@@ -1,6 +1,7 @@
 name: dataops-air-quality
 
 x-airflow-common: &airflow-common
+  build: .                        # ← Construit l'image locale
   image: apache/airflow:latest
   environment: &airflow-common-env
     AIRFLOW__CORE__EXECUTOR: LocalExecutor

@@ -1,0 +1,49 @@
+[2026-12-07T00:33:53.348+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-07T00:33:53.371+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: airsense_etl_pipeline.collect_openaq_data manual__2026-12-07T00:33:52.808398+00:00 [queued]>
+[2026-12-07T00:33:53.383+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: airsense_etl_pipeline.collect_openaq_data manual__2026-12-07T00:33:52.808398+00:00 [queued]>
+[2026-12-07T00:33:53.384+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-12-07T00:33:53.399+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): collect_openaq_data> on 2026-12-07 00:33:52.808398+00:00
+[2026-12-07T00:33:53.405+0000] {standard_task_runner.py:72} INFO - Started process 1359 to run task
+[2026-12-07T00:33:53.409+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'airsense_etl_pipeline', 'collect_openaq_data', 'manual__2026-12-07T00:33:52.808398+00:00', '--job-id', '103', '--raw', '--subdir', 'DAGS_FOLDER/etl_dag.py', '--cfg-path', '/tmp/tmp9sur98yr']
+[2026-12-07T00:33:53.412+0000] {standard_task_runner.py:105} INFO - Job 103: Subtask collect_openaq_data
+[2026-12-07T00:33:53.480+0000] {task_command.py:467} INFO - Running <TaskInstance: airsense_etl_pipeline.collect_openaq_data manual__2026-12-07T00:33:52.808398+00:00 [running]> on host 67fa80784ca6
+[2026-12-07T00:33:53.609+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airsense' AIRFLOW_CTX_DAG_ID='airsense_etl_pipeline' AIRFLOW_CTX_TASK_ID='collect_openaq_data' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T00:33:52.808398+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T00:33:52.808398+00:00'
+[2026-12-07T00:33:53.611+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-07T00:33:53.642+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-07T00:33:53.644+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'python3 /opt/airflow/dev/producer/producer.py']
+[2026-12-07T00:33:53.659+0000] {subprocess.py:99} INFO - Output:
+[2026-12-07T00:33:54.539+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:54,537 [INFO] PostgreSQL est prêt.
+[2026-12-07T00:33:54.541+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:54,538 [INFO] Récupération des métadonnées...
+[2026-12-07T00:33:55.620+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,619 [INFO] 8 capteurs enregistrés dans sensors_reference.
+[2026-12-07T00:33:55.625+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,620 [INFO] Collecte des mesures...
+[2026-12-07T00:33:55.636+0000] {subprocess.py:106} INFO - /opt/airflow/dev/producer/producer.py:184: DeprecationWarning: value_serializer does not implement kafka.serializer.Serializer
+[2026-12-07T00:33:55.643+0000] {subprocess.py:106} INFO -   sys.exit(main())
+[2026-12-07T00:33:55.647+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,624 [INFO] Attempting bootstrap to bootstrap-0 at kafka:29092 (rack None)
+[2026-12-07T00:33:55.652+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,624 [INFO] Initializing connection for node_id bootstrap-0 at kafka:29092 (rack=None)
+[2026-12-07T00:33:55.656+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,626 [INFO] <KafkaTCPTransport [172.18.0.4:29092<-33232]>: connected to <socket.socket fd=7, family=2, type=1, proto=6, laddr=('172.18.0.6', 33232), raddr=('172.18.0.4', 29092)>
+[2026-12-07T00:33:55.659+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,641 [INFO] <KafkaConnection node_id=bootstrap-0 host=[172.18.0.4:29092<-33232] broker_version=unknown (initializing)>: Broker version identified as 3.9
+[2026-12-07T00:33:55.661+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,641 [INFO] <KafkaConnection node_id=bootstrap-0 host=[172.18.0.4:29092<-33232] broker_version=(3, 9) (connected)>: Connected
+[2026-12-07T00:33:55.662+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,658 [INFO] Updated metadata: ClusterMetadata(brokers: 1, topics: 0, coordinators: 0)
+[2026-12-07T00:33:55.663+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,658 [INFO] Bootstrap complete: ClusterMetadata(brokers: 1, topics: 0, coordinators: 0)
+[2026-12-07T00:33:55.665+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,658 [INFO] Closing bootstrap connection bootstrap-0
+[2026-12-07T00:33:55.666+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,658 [INFO] <KafkaTCPTransport [172.18.0.4:29092<-33232]>: Closing transport
+[2026-12-07T00:33:55.666+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,659 [INFO] <KafkaConnection node_id=bootstrap-0 broker_version=(3, 9) (disconnected)>: Connection closed
+[2026-12-07T00:33:55.666+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,660 [INFO] Starting metadata refresh loop
+[2026-12-07T00:33:55.668+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,660 [INFO] <KafkaProducer client_id=kafka-python-producer-1 transactional_id=None>: Instantiated an idempotent producer.
+[2026-12-07T00:33:55.671+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,662 [INFO] ProducerId set to -1 with epoch -1
+[2026-12-07T00:33:55.673+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,663 [INFO] Initializing connection for node_id 1 at kafka:29092 (rack=None)
+[2026-12-07T00:33:55.675+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,666 [INFO] <KafkaTCPTransport [172.18.0.4:29092<-33246]>: connected to <socket.socket fd=8, family=2, type=1, proto=6, laddr=('172.18.0.6', 33246), raddr=('172.18.0.4', 29092)>
+[2026-12-07T00:33:55.675+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,670 [INFO] <KafkaConnection node_id=1 host=[172.18.0.4:29092<-33246] broker_version=(3, 9) (connected)>: Connected
+[2026-12-07T00:33:55.676+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:55,675 [INFO] ProducerId set to 1 with epoch 0
+[2026-12-07T00:33:56.239+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:56,239 [INFO] Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 0)
+[2026-12-07T00:33:56.251+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:56,251 [INFO] 8 nouvelles mesures envoyées à 'air_data'.
+[2026-12-07T00:33:56.253+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:56,251 [INFO] <KafkaProducer client_id=kafka-python-producer-1 transactional_id=None>: Closing the Kafka producer with 9223372036.0 secs timeout.
+[2026-12-07T00:33:56.258+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:56,252 [INFO] <KafkaTCPTransport [172.18.0.4:29092<-33246]>: Closing transport
+[2026-12-07T00:33:56.261+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:56,252 [INFO] <KafkaConnection node_id=1 broker_version=(3, 9) (disconnected)>: Connection closed
+[2026-12-07T00:33:56.263+0000] {subprocess.py:106} INFO - 2026-12-07 00:33:56,253 [INFO] Stopping metadata refresh loop
+[2026-12-07T00:33:56.321+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-07T00:33:56.357+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-07T00:33:56.358+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=airsense_etl_pipeline, task_id=collect_openaq_data, run_id=manual__2026-12-07T00:33:52.808398+00:00, execution_date=20261207T003352, start_date=20261207T003353, end_date=20261207T003356
+[2026-12-07T00:33:56.437+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-07T00:33:56.475+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-07T00:33:56.478+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

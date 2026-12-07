@@ -1,5 +1,6 @@
 import logging
 from pyspark.sql import SparkSession
+import os
 from pyspark.sql.functions import (
     from_json, col, to_timestamp, when, lit, to_json, struct,
     explode, udf, window, avg, max as spark_max, min as spark_min, count
@@ -10,7 +11,7 @@ from pyspark.sql.types import (
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 
-KAFKA_BROKER = "localhost:9092"
+KAFKA_BROKER = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "kafka:29092")
 TOPIC_RAW = "air_data"
 TOPIC_PROCESSED = "processed_data"
 TOPIC_METRICS = "metrics"
