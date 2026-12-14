@@ -10,16 +10,14 @@ from psycopg2.extras import execute_values
 from dotenv import load_dotenv
 from kafka import KafkaProducer
 
-# Charge le fichier .env s'il existe (utile pour les tests locaux)
 load_dotenv()
 
 # --- CONFIGURATION ---
 API_KEY = os.getenv("OPENAQ_API_KEY")
-LOCATION_ID = 2178
+LOCATION_IDS = [2178, 2179, 2180, 2181, 2182]  # Liste des IDs de stations à surveiller
 BASE_URL = "https://api.openaq.org/v3"
 HEADERS = {"X-API-Key": API_KEY}
 
-# Valeurs par défaut pour Docker (Airflow), écrasables par variables d'environnement ou .env
 KAFKA_TOPIC = "air_data"
 KAFKA_BROKER = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "kafka:29092")
 
@@ -37,6 +35,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 last_sent = {}
 
 
+# --- APPELS API ---
 def get_location_details(location_id):
     url = f"{BASE_URL}/locations/{location_id}"
     r = requests.get(url, headers=HEADERS, timeout=15)
@@ -85,7 +84,7 @@ def wait_for_postgres(config, max_retries=30, delay=2):
 
 
 def save_sensors_metadata(conn, location_id, location_name, sensors):
-    """Insère ou met à jour les métadonnées des capteurs."""
+    """Insère ou met à jour les métadonnées des capteurs d'une station."""
     rows = []
     for s in sensors:
         param = s.get("parameter") or {}
@@ -118,7 +117,7 @@ def save_sensors_metadata(conn, location_id, location_name, sensors):
                 updated_at = NOW();
         """, rows, template="(%s, %s, %s, %s, %s, %s, %s, %s, %s, NOW())")
     conn.commit()
-    logging.info(f"{len(rows)} capteurs enregistrés dans sensors_reference.")
+    logging.info(f"Station {location_id} : {len(rows)} capteurs enregistrés dans sensors_reference.")
 
 
 def main():
@@ -129,55 +128,87 @@ def main():
         logging.error(f"Impossible de se connecter à PostgreSQL : {e}")
         return 1
 
-    # 2. Récupération des métadonnées de la station
-    logging.info("Récupération des métadonnées...")
-    loc = get_location_details(LOCATION_ID)
-    if not loc:
-        logging.error("Station introuvable. Arrêt.")
-        conn.close()
-        return 1
-
-    # 3. Sauvegarde des capteurs
-    sensors = get_location_sensors(LOCATION_ID)
+    # 2. Initialisation du producteur Kafka
     try:
-        save_sensors_metadata(conn, LOCATION_ID, loc.get("name"), sensors)
-    except Exception as e:
-        logging.error(f"Erreur lors de la sauvegarde des métadonnées : {e}")
-        conn.rollback()
-        conn.close()
-        return 1
-
-    # 4. Collecte et envoi des mesures
-    logging.info("Collecte des mesures...")
-    try:
-        # Initialisation du producteur Kafka (on le fait ici pour éviter les timeouts au démarrage)
         producer = KafkaProducer(
             bootstrap_servers=[KAFKA_BROKER],
             value_serializer=lambda v: json.dumps(v).encode('utf-8')
         )
-
-        latest = get_location_latest(LOCATION_ID)
-        new_latest = filter_new_measures(latest)
-
-        if not new_latest:
-            logging.info("Aucune nouvelle mesure, rien à envoyer.")
-        else:
-            full_data = {"location": loc, "sensors": sensors, "latest": new_latest}
-            producer.send(KAFKA_TOPIC, full_data)
-            producer.flush()
-            logging.info(f"{len(new_latest)} nouvelles mesures envoyées à '{KAFKA_TOPIC}'.")
-
-        producer.close()
-
     except Exception as e:
-        logging.error(f"Erreur lors de l'envoi à Kafka : {e}")
+        logging.error(f"Impossible de se connecter à Kafka : {e}")
         conn.close()
         return 1
 
-    finally:
-        conn.close()
+    # 3. Boucle sur toutes les localisations
+    errors = 0
+    total_sent = 0
 
-    return 0
+    for loc_id in LOCATION_IDS:
+        try:
+            logging.info(f"--- Traitement de la station {loc_id} ---")
+
+            # 3.1. Détails de la station
+            loc = get_location_details(loc_id)
+            if not loc:
+                logging.warning(f"Station {loc_id} introuvable. On passe à la suivante.")
+                errors += 1
+                continue
+
+            # 3.2. Capteurs
+            sensors = get_location_sensors(loc_id)
+            if not sensors:
+                logging.warning(f"Station {loc_id} : aucun capteur trouvé.")
+                errors += 1
+                continue
+
+            # 3.3. Sauvegarde des métadonnées des capteurs
+            try:
+                save_sensors_metadata(conn, loc_id, loc.get("name"), sensors)
+            except Exception as e:
+                logging.error(f"Station {loc_id} : erreur lors de la sauvegarde des métadonnées : {e}")
+                conn.rollback()
+                errors += 1
+                continue
+
+            # 3.4. Dernières mesures
+            latest = get_location_latest(loc_id)
+            new_latest = filter_new_measures(latest)
+
+            if not new_latest:
+                logging.info(f"Station {loc_id} : aucune nouvelle mesure.")
+                continue
+
+            # 3.5. Envoi dans Kafka (UN MESSAGE PAR LOCALISATION)
+            full_data = {
+                "location": loc,
+                "sensors": sensors,
+                "latest": new_latest,
+            }
+            producer.send(KAFKA_TOPIC, full_data)
+            total_sent += len(new_latest)
+            logging.info(f"Station {loc_id} ({loc.get('name')}) : {len(new_latest)} mesures envoyées à '{KAFKA_TOPIC}'.")
+
+            # Petite pause pour respecter les limites de l'API OpenAQ
+            time.sleep(1)
+
+        except requests.exceptions.HTTPError as e:
+            logging.error(f"Station {loc_id} : erreur HTTP {e.response.status_code} - {e}")
+            errors += 1
+        except Exception as e:
+            logging.error(f"Station {loc_id} : erreur inattendue : {e}")
+            errors += 1
+
+    # 4. Flush final et fermeture
+    try:
+        producer.flush()
+        producer.close()
+    except Exception as e:
+        logging.error(f"Erreur lors de la fermeture du producteur : {e}")
+
+    conn.close()
+
+    logging.info(f"=== Terminé : {total_sent} mesures envoyées, {errors} erreurs ===")
+    return 0 if errors == 0 else 1
 
 
 if __name__ == "__main__":
