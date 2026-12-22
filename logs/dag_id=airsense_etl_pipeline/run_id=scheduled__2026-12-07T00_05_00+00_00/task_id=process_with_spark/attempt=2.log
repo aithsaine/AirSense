@@ -1,0 +1,357 @@
+[2026-12-07T00:15:01.608+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-07T00:15:01.641+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: airsense_etl_pipeline.process_with_spark scheduled__2026-12-07T00:05:00+00:00 [queued]>
+[2026-12-07T00:15:01.655+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: airsense_etl_pipeline.process_with_spark scheduled__2026-12-07T00:05:00+00:00 [queued]>
+[2026-12-07T00:15:01.655+0000] {taskinstance.py:2867} INFO - Starting attempt 2 of 3
+[2026-12-07T00:15:01.672+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): process_with_spark> on 2026-12-07 00:05:00+00:00
+[2026-12-07T00:15:01.678+0000] {standard_task_runner.py:72} INFO - Started process 545 to run task
+[2026-12-07T00:15:01.682+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'airsense_etl_pipeline', 'process_with_spark', 'scheduled__2026-12-07T00:05:00+00:00', '--job-id', '85', '--raw', '--subdir', 'DAGS_FOLDER/etl_dag.py', '--cfg-path', '/tmp/tmp9hhy98bs']
+[2026-12-07T00:15:01.688+0000] {standard_task_runner.py:105} INFO - Job 85: Subtask process_with_spark
+[2026-12-07T00:15:01.753+0000] {task_command.py:467} INFO - Running <TaskInstance: airsense_etl_pipeline.process_with_spark scheduled__2026-12-07T00:05:00+00:00 [running]> on host 621cb4fe9e9e
+[2026-12-07T00:15:01.868+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airsense' AIRFLOW_CTX_DAG_ID='airsense_etl_pipeline' AIRFLOW_CTX_TASK_ID='process_with_spark' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T00:05:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-07T00:05:00+00:00'
+[2026-12-07T00:15:01.869+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-07T00:15:01.897+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-07T00:15:01.899+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'python3 /opt/airflow/dev/consumer/spark_job.py']
+[2026-12-07T00:15:01.913+0000] {subprocess.py:99} INFO - Output:
+[2026-12-07T00:15:03.233+0000] {subprocess.py:106} INFO - WARNING: Using incubator modules: jdk.incubator.vector
+[2026-12-07T00:15:05.463+0000] {subprocess.py:106} INFO - :: loading settings :: url = jar:file:/home/airflow/.local/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+[2026-12-07T00:15:05.565+0000] {subprocess.py:106} INFO - Ivy Default Cache set to: /home/airflow/.ivy2.5.2/cache
+[2026-12-07T00:15:05.566+0000] {subprocess.py:106} INFO - The jars for the packages stored in: /home/airflow/.ivy2.5.2/jars
+[2026-12-07T00:15:05.571+0000] {subprocess.py:106} INFO - org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+[2026-12-07T00:15:05.572+0000] {subprocess.py:106} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-c75a29e9-0ffe-4b2d-bac3-04dd87be940d;1.0
+[2026-12-07T00:15:05.573+0000] {subprocess.py:106} INFO - 	confs: [default]
+[2026-12-07T00:15:05.765+0000] {subprocess.py:106} INFO - 	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.3.0 in central
+[2026-12-07T00:15:05.841+0000] {subprocess.py:106} INFO - 	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.3.0 in central
+[2026-12-07T00:15:05.873+0000] {subprocess.py:106} INFO - 	found org.apache.kafka#kafka-clients;3.9.2 in central
+[2026-12-07T00:15:05.901+0000] {subprocess.py:106} INFO - 	found at.yawk.lz4#lz4-java;1.11.0 in central
+[2026-12-07T00:15:05.925+0000] {subprocess.py:106} INFO - 	found org.xerial.snappy#snappy-java;1.1.10.8 in central
+[2026-12-07T00:15:05.946+0000] {subprocess.py:106} INFO - 	found org.slf4j#slf4j-api;2.0.17 in central
+[2026-12-07T00:15:05.991+0000] {subprocess.py:106} INFO - 	found org.apache.hadoop#hadoop-client-runtime;3.5.0 in central
+[2026-12-07T00:15:06.024+0000] {subprocess.py:106} INFO - 	found org.apache.hadoop#hadoop-client-api;3.5.0 in central
+[2026-12-07T00:15:06.050+0000] {subprocess.py:106} INFO - 	found com.google.code.findbugs#jsr305;3.0.0 in central
+[2026-12-07T00:15:06.066+0000] {subprocess.py:106} INFO - 	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+[2026-12-07T00:15:06.085+0000] {subprocess.py:106} INFO - 	found org.apache.commons#commons-pool2;2.13.1 in central
+[2026-12-07T00:15:06.119+0000] {subprocess.py:106} INFO - :: resolution report :: resolve 524ms :: artifacts dl 22ms
+[2026-12-07T00:15:06.120+0000] {subprocess.py:106} INFO - 	:: modules in use:
+[2026-12-07T00:15:06.121+0000] {subprocess.py:106} INFO - 	at.yawk.lz4#lz4-java;1.11.0 from central in [default]
+[2026-12-07T00:15:06.122+0000] {subprocess.py:106} INFO - 	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+[2026-12-07T00:15:06.122+0000] {subprocess.py:106} INFO - 	org.apache.commons#commons-pool2;2.13.1 from central in [default]
+[2026-12-07T00:15:06.126+0000] {subprocess.py:106} INFO - 	org.apache.hadoop#hadoop-client-api;3.5.0 from central in [default]
+[2026-12-07T00:15:06.127+0000] {subprocess.py:106} INFO - 	org.apache.hadoop#hadoop-client-runtime;3.5.0 from central in [default]
+[2026-12-07T00:15:06.127+0000] {subprocess.py:106} INFO - 	org.apache.kafka#kafka-clients;3.9.2 from central in [default]
+[2026-12-07T00:15:06.131+0000] {subprocess.py:106} INFO - 	org.apache.spark#spark-sql-kafka-0-10_2.13;4.3.0 from central in [default]
+[2026-12-07T00:15:06.135+0000] {subprocess.py:106} INFO - 	org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.3.0 from central in [default]
+[2026-12-07T00:15:06.135+0000] {subprocess.py:106} INFO - 	org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 from central in [default]
+[2026-12-07T00:15:06.136+0000] {subprocess.py:106} INFO - 	org.slf4j#slf4j-api;2.0.17 from central in [default]
+[2026-12-07T00:15:06.136+0000] {subprocess.py:106} INFO - 	org.xerial.snappy#snappy-java;1.1.10.8 from central in [default]
+[2026-12-07T00:15:06.137+0000] {subprocess.py:106} INFO - 	---------------------------------------------------------------------
+[2026-12-07T00:15:06.138+0000] {subprocess.py:106} INFO - 	|                  |            modules            ||   artifacts   |
+[2026-12-07T00:15:06.138+0000] {subprocess.py:106} INFO - 	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-12-07T00:15:06.139+0000] {subprocess.py:106} INFO - 	---------------------------------------------------------------------
+[2026-12-07T00:15:06.140+0000] {subprocess.py:106} INFO - 	|      default     |   11  |   0   |   0   |   0   ||   11  |   0   |
+[2026-12-07T00:15:06.140+0000] {subprocess.py:106} INFO - 	---------------------------------------------------------------------
+[2026-12-07T00:15:06.141+0000] {subprocess.py:106} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-c75a29e9-0ffe-4b2d-bac3-04dd87be940d
+[2026-12-07T00:15:06.141+0000] {subprocess.py:106} INFO - 	confs: [default]
+[2026-12-07T00:15:06.146+0000] {subprocess.py:106} INFO - 	0 artifacts copied, 11 already retrieved (0kB/13ms)
+[2026-12-07T00:15:06.505+0000] {subprocess.py:106} INFO - 26/12/07 00:15:06 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-12-07T00:15:06.807+0000] {subprocess.py:106} INFO - Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+[2026-12-07T00:15:06.808+0000] {subprocess.py:106} INFO - Setting default log level to "WARN".
+[2026-12-07T00:15:06.810+0000] {subprocess.py:106} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2026-12-07T00:15:16.832+0000] {subprocess.py:106} INFO - 2026-12-07 00:15:16,832 [INFO] Callback Server Starting
+[2026-12-07T00:15:16.834+0000] {subprocess.py:106} INFO - 2026-12-07 00:15:16,832 [INFO] Socket listening on ('127.0.0.1', 43429)
+[2026-12-07T00:15:17.624+0000] {subprocess.py:106} INFO - 26/12/07 00:15:17 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:17.729+0000] {subprocess.py:106} INFO - 26/12/07 00:15:17 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:17.933+0000] {subprocess.py:106} INFO - 26/12/07 00:15:17 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:18.135+0000] {subprocess.py:106} INFO - 26/12/07 00:15:18 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:18.639+0000] {subprocess.py:106} INFO - 26/12/07 00:15:18 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:19.346+0000] {subprocess.py:106} INFO - 26/12/07 00:15:19 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:20.256+0000] {subprocess.py:106} INFO - 26/12/07 00:15:20 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:21.265+0000] {subprocess.py:106} INFO - 26/12/07 00:15:21 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:22.271+0000] {subprocess.py:106} INFO - 26/12/07 00:15:22 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:23.176+0000] {subprocess.py:106} INFO - 26/12/07 00:15:23 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:24.081+0000] {subprocess.py:106} INFO - 26/12/07 00:15:24 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:25.087+0000] {subprocess.py:106} INFO - 26/12/07 00:15:25 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:26.092+0000] {subprocess.py:106} INFO - 26/12/07 00:15:26 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:27.098+0000] {subprocess.py:106} INFO - 26/12/07 00:15:27 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:28.006+0000] {subprocess.py:106} INFO - 26/12/07 00:15:28 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:29.010+0000] {subprocess.py:106} INFO - 26/12/07 00:15:29 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:30.015+0000] {subprocess.py:106} INFO - 26/12/07 00:15:30 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:30.921+0000] {subprocess.py:106} INFO - 26/12/07 00:15:30 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:31.826+0000] {subprocess.py:106} INFO - 26/12/07 00:15:31 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:32.835+0000] {subprocess.py:106} INFO - 26/12/07 00:15:32 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:33.840+0000] {subprocess.py:106} INFO - 26/12/07 00:15:33 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:34.845+0000] {subprocess.py:106} INFO - 26/12/07 00:15:34 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:35.751+0000] {subprocess.py:106} INFO - 26/12/07 00:15:35 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:36.756+0000] {subprocess.py:106} INFO - 26/12/07 00:15:36 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:37.762+0000] {subprocess.py:106} INFO - 26/12/07 00:15:37 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:38.767+0000] {subprocess.py:106} INFO - 26/12/07 00:15:38 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:39.776+0000] {subprocess.py:106} INFO - 26/12/07 00:15:39 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:40.787+0000] {subprocess.py:106} INFO - 26/12/07 00:15:40 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:41.693+0000] {subprocess.py:106} INFO - 26/12/07 00:15:41 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:42.698+0000] {subprocess.py:106} INFO - 26/12/07 00:15:42 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:43.703+0000] {subprocess.py:106} INFO - 26/12/07 00:15:43 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:44.710+0000] {subprocess.py:106} INFO - 26/12/07 00:15:44 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:45.715+0000] {subprocess.py:106} INFO - 26/12/07 00:15:45 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:46.620+0000] {subprocess.py:106} INFO - 26/12/07 00:15:46 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:47.586+0000] {subprocess.py:106} INFO - 26/12/07 00:15:47 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:48.593+0000] {subprocess.py:106} INFO - 26/12/07 00:15:48 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:49.597+0000] {subprocess.py:106} INFO - 26/12/07 00:15:49 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:50.601+0000] {subprocess.py:106} INFO - 26/12/07 00:15:50 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:51.606+0000] {subprocess.py:106} INFO - 26/12/07 00:15:51 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:52.612+0000] {subprocess.py:106} INFO - 26/12/07 00:15:52 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:53.625+0000] {subprocess.py:106} INFO - 26/12/07 00:15:53 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:54.632+0000] {subprocess.py:106} INFO - 26/12/07 00:15:54 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:55.540+0000] {subprocess.py:106} INFO - 26/12/07 00:15:55 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:56.347+0000] {subprocess.py:106} INFO - 26/12/07 00:15:56 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:57.356+0000] {subprocess.py:106} INFO - 26/12/07 00:15:57 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:58.372+0000] {subprocess.py:106} INFO - 26/12/07 00:15:58 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:15:59.376+0000] {subprocess.py:106} INFO - 26/12/07 00:15:59 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:00.385+0000] {subprocess.py:106} INFO - 26/12/07 00:16:00 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:01.421+0000] {subprocess.py:106} INFO - 26/12/07 00:16:01 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:02.429+0000] {subprocess.py:106} INFO - 26/12/07 00:16:02 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:03.334+0000] {subprocess.py:106} INFO - 26/12/07 00:16:03 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:04.345+0000] {subprocess.py:106} INFO - 26/12/07 00:16:04 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:05.349+0000] {subprocess.py:106} INFO - 26/12/07 00:16:05 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:06.382+0000] {subprocess.py:106} INFO - 26/12/07 00:16:06 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:07.288+0000] {subprocess.py:106} INFO - 26/12/07 00:16:07 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:08.297+0000] {subprocess.py:106} INFO - 26/12/07 00:16:08 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:09.202+0000] {subprocess.py:106} INFO - 26/12/07 00:16:09 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:10.108+0000] {subprocess.py:106} INFO - 26/12/07 00:16:10 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:11.115+0000] {subprocess.py:106} INFO - 26/12/07 00:16:11 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:12.122+0000] {subprocess.py:106} INFO - 26/12/07 00:16:12 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:13.129+0000] {subprocess.py:106} INFO - 26/12/07 00:16:13 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:14.035+0000] {subprocess.py:106} INFO - 26/12/07 00:16:14 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:14.941+0000] {subprocess.py:106} INFO - 26/12/07 00:16:14 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:15.947+0000] {subprocess.py:106} INFO - 26/12/07 00:16:15 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:16.853+0000] {subprocess.py:106} INFO - 26/12/07 00:16:16 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:17.598+0000] {subprocess.py:106} INFO - 26/12/07 00:16:17 WARN KafkaOffsetReaderAdmin: Error in attempt 1 getting Kafka offsets:
+[2026-12-07T00:16:17.602+0000] {subprocess.py:106} INFO - java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: listNodes
+[2026-12-07T00:16:17.605+0000] {subprocess.py:106} INFO - 	at java.base/java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:396)
+[2026-12-07T00:16:17.606+0000] {subprocess.py:106} INFO - 	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2073)
+[2026-12-07T00:16:17.607+0000] {subprocess.py:106} INFO - 	at org.apache.kafka.common.internals.KafkaFutureImpl.get(KafkaFutureImpl.java:165)
+[2026-12-07T00:16:17.608+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.kafka010.ConsumerStrategy.retrieveAllPartitions(ConsumerStrategy.scala:65)
+[2026-12-07T00:16:17.611+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.kafka010.ConsumerStrategy.retrieveAllPartitions$(ConsumerStrategy.scala:64)
+[2026-12-07T00:16:17.611+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.kafka010.SubscribeStrategy.retrieveAllPartitions(ConsumerStrategy.scala:102)
+[2026-12-07T00:16:17.612+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.kafka010.SubscribeStrategy.assignedTopicPartitions(ConsumerStrategy.scala:113)
+[2026-12-07T00:16:17.613+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.resolvePartitions(KafkaOffsetReaderAdmin.scala:453)
+[2026-12-07T00:16:17.615+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.$anonfun$partitionsAssignedToAdmin$1(KafkaOffsetReaderAdmin.scala:477)
+[2026-12-07T00:16:17.617+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.withRetries(KafkaOffsetReaderAdmin.scala:496)
+[2026-12-07T00:16:17.618+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.partitionsAssignedToAdmin(KafkaOffsetReaderAdmin.scala:476)
+[2026-12-07T00:16:17.621+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.fetchLatestOffsets(KafkaOffsetReaderAdmin.scala:310)
+[2026-12-07T00:16:17.623+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.kafka010.KafkaMicroBatchStream.$anonfun$getOrCreateInitialPartitionOffsets$1(KafkaMicroBatchStream.scala:381)
+[2026-12-07T00:16:17.624+0000] {subprocess.py:106} INFO - 	at scala.Option.getOrElse(Option.scala:201)
+[2026-12-07T00:16:17.625+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.kafka010.KafkaMicroBatchStream.getOrCreateInitialPartitionOffsets(KafkaMicroBatchStream.scala:376)
+[2026-12-07T00:16:17.632+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.kafka010.KafkaMicroBatchStream.initialOffset(KafkaMicroBatchStream.scala:111)
+[2026-12-07T00:16:17.637+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$getStartOffset$2(MicroBatchExecution.scala:1052)
+[2026-12-07T00:16:17.639+0000] {subprocess.py:106} INFO - 	at scala.Option.getOrElse(Option.scala:201)
+[2026-12-07T00:16:17.641+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.getStartOffset(MicroBatchExecution.scala:1052)
+[2026-12-07T00:16:17.644+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$constructNextBatch$4(MicroBatchExecution.scala:1088)
+[2026-12-07T00:16:17.648+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200)
+[2026-12-07T00:16:17.649+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$constructNextBatch$2(MicroBatchExecution.scala:1087)
+[2026-12-07T00:16:17.650+0000] {subprocess.py:106} INFO - 	at scala.collection.immutable.List.map(List.scala:236)
+[2026-12-07T00:16:17.651+0000] {subprocess.py:106} INFO - 	at scala.collection.immutable.List.map(List.scala:79)
+[2026-12-07T00:16:17.652+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$constructNextBatch$1(MicroBatchExecution.scala:1076)
+[2026-12-07T00:16:17.653+0000] {subprocess.py:106} INFO - 	at scala.runtime.java8.JFunction0$mcZ$sp.apply(JFunction0$mcZ$sp.scala:17)
+[2026-12-07T00:16:17.657+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.withProgressLocked(MicroBatchExecution.scala:1743)
+[2026-12-07T00:16:17.659+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.constructNextBatch(MicroBatchExecution.scala:1072)
+[2026-12-07T00:16:17.663+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$executeOneBatch$2(MicroBatchExecution.scala:747)
+[2026-12-07T00:16:17.666+0000] {subprocess.py:106} INFO - 	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[2026-12-07T00:16:17.668+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200)
+[2026-12-07T00:16:17.670+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.executeOneBatch(MicroBatchExecution.scala:736)
+[2026-12-07T00:16:17.671+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:716)
+[2026-12-07T00:16:17.672+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1$adapted(MicroBatchExecution.scala:716)
+[2026-12-07T00:16:17.677+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch(TriggerExecutor.scala:40)
+[2026-12-07T00:16:17.680+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch$(TriggerExecutor.scala:38)
+[2026-12-07T00:16:17.683+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.MultiBatchExecutor.runOneBatch(TriggerExecutor.scala:60)
+[2026-12-07T00:16:17.685+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.MultiBatchExecutor.execute(TriggerExecutor.scala:65)
+[2026-12-07T00:16:17.688+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:716)
+[2026-12-07T00:16:17.690+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:357)
+[2026-12-07T00:16:17.691+0000] {subprocess.py:106} INFO - 	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[2026-12-07T00:16:17.693+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:810)
+[2026-12-07T00:16:17.695+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.org$apache$spark$sql$execution$streaming$runtime$StreamExecution$$runStream(StreamExecution.scala:313)
+[2026-12-07T00:16:17.696+0000] {subprocess.py:106} INFO - 	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution$$anon$1.run(StreamExecution.scala:236)
+[2026-12-07T00:16:17.697+0000] {subprocess.py:106} INFO - Caused by: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: listNodes
+[2026-12-07T00:16:17.894+0000] {subprocess.py:106} INFO - 26/12/07 00:16:17 WARN NetworkClient: [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:18.645+0000] {subprocess.py:106} INFO - 26/12/07 00:16:18 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:18.747+0000] {subprocess.py:106} INFO - 26/12/07 00:16:18 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:18.856+0000] {subprocess.py:106} INFO - 26/12/07 00:16:18 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:19.171+0000] {subprocess.py:106} INFO - 26/12/07 00:16:19 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:19.676+0000] {subprocess.py:106} INFO - 26/12/07 00:16:19 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:20.583+0000] {subprocess.py:106} INFO - 26/12/07 00:16:20 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:21.590+0000] {subprocess.py:106} INFO - 26/12/07 00:16:21 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:22.604+0000] {subprocess.py:106} INFO - 26/12/07 00:16:22 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:23.611+0000] {subprocess.py:106} INFO - 26/12/07 00:16:23 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:24.617+0000] {subprocess.py:106} INFO - 26/12/07 00:16:24 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:25.524+0000] {subprocess.py:106} INFO - 26/12/07 00:16:25 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:26.531+0000] {subprocess.py:106} INFO - 26/12/07 00:16:26 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:27.544+0000] {subprocess.py:106} INFO - 26/12/07 00:16:27 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:28.548+0000] {subprocess.py:106} INFO - 26/12/07 00:16:28 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:29.554+0000] {subprocess.py:106} INFO - 26/12/07 00:16:29 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:30.560+0000] {subprocess.py:106} INFO - 26/12/07 00:16:30 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:31.566+0000] {subprocess.py:106} INFO - 26/12/07 00:16:31 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:32.573+0000] {subprocess.py:106} INFO - 26/12/07 00:16:32 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:33.478+0000] {subprocess.py:106} INFO - 26/12/07 00:16:33 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:34.384+0000] {subprocess.py:106} INFO - 26/12/07 00:16:34 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:35.395+0000] {subprocess.py:106} INFO - 26/12/07 00:16:35 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:36.403+0000] {subprocess.py:106} INFO - 26/12/07 00:16:36 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:37.410+0000] {subprocess.py:106} INFO - 26/12/07 00:16:37 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:38.420+0000] {subprocess.py:106} INFO - 26/12/07 00:16:38 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:39.327+0000] {subprocess.py:106} INFO - 26/12/07 00:16:39 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:40.332+0000] {subprocess.py:106} INFO - 26/12/07 00:16:40 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:41.338+0000] {subprocess.py:106} INFO - 26/12/07 00:16:41 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:42.243+0000] {subprocess.py:106} INFO - 26/12/07 00:16:42 WARN NetworkClient: [AdminClient clientId=adminclient-2] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+[2026-12-07T00:16:42.841+0000] {local_task_job_runner.py:127} ERROR - Received SIGTERM. Terminating subprocesses
+[2026-12-07T00:16:42.863+0000] {process_utils.py:132} INFO - Sending 15 to group 545. PIDs of all processes in the group: [547, 548, 545]
+[2026-12-07T00:16:42.865+0000] {process_utils.py:87} INFO - Sending the signal 15 to group 545
+[2026-12-07T00:16:42.868+0000] {taskinstance.py:3094} ERROR - Received SIGTERM. Terminating subprocesses.
+[2026-12-07T00:16:42.949+0000] {taskinstance.py:3095} ERROR - Stacktrace: 
+  File "/home/airflow/.local/bin/airflow", line 8, in <module>
+    sys.exit(main())
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/__main__.py", line 62, in main
+    args.func(args)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/providers_configuration_loader.py", line 55, in wrapped_function
+    return func(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/scheduler_command.py", line 56, in scheduler
+    run_command_with_daemon_option(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/daemon_utils.py", line 86, in run_command_with_daemon_option
+    callback()
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/scheduler_command.py", line 59, in <lambda>
+    callback=lambda: _run_scheduler_job(args),
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/scheduler_command.py", line 47, in _run_scheduler_job
+    run_job(job=job_runner.job, execute_callable=job_runner._execute)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/jobs/job.py", line 421, in run_job
+    return execute_job(job, execute_callable=execute_callable)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/jobs/job.py", line 450, in execute_job
+    ret = execute_callable()
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/jobs/scheduler_job_runner.py", line 990, in _execute
+    executor.start()
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/executors/local_executor.py", line 392, in start
+    self.impl.start()
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/executors/local_executor.py", line 330, in start
+    worker.start()
+  File "/usr/local/lib/python3.11/multiprocessing/process.py", line 121, in start
+    self._popen = self._Popen(self)
+  File "/usr/local/lib/python3.11/multiprocessing/context.py", line 224, in _Popen
+    return _default_context.get_context().Process._Popen(process_obj)
+  File "/usr/local/lib/python3.11/multiprocessing/context.py", line 281, in _Popen
+    return Popen(process_obj)
+  File "/usr/local/lib/python3.11/multiprocessing/popen_fork.py", line 19, in __init__
+    self._launch(process_obj)
+  File "/usr/local/lib/python3.11/multiprocessing/popen_fork.py", line 71, in _launch
+    code = process_obj._bootstrap(parent_sentinel=child_r)
+  File "/usr/local/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/executors/local_executor.py", line 80, in run
+    return super().run()
+  File "/usr/local/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/traces/tracer.py", line 58, in wrapper
+    return func(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/executors/local_executor.py", line 211, in do_work
+    self.execute_work(key=key, command=command)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/traces/tracer.py", line 58, in wrapper
+    return func(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/executors/local_executor.py", line 100, in execute_work
+    state = self._execute_work_in_fork(command)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/traces/tracer.py", line 58, in wrapper
+    return func(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/executors/local_executor.py", line 142, in _execute_work_in_fork
+    args.func(args)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 254, in _run_task_by_selected_method
+    return _run_task_by_local_task_job(args, ti)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 322, in _run_task_by_local_task_job
+    ret = run_job(job=job_runner.job, execute_callable=job_runner._execute)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/jobs/job.py", line 421, in run_job
+    return execute_job(job, execute_callable=execute_callable)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/jobs/job.py", line 450, in execute_job
+    ret = execute_callable()
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/jobs/local_task_job_runner.py", line 171, in _execute
+    self.task_runner.start()
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/task/task_runner/standard_task_runner.py", line 55, in start
+    self.process = self._start_by_fork()
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3006, in _run_raw_task
+    return _run_raw_task(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 274, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3161, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3185, in _execute_task
+    return _execute_task(self, context, task_orig)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 257, in execute
+    result = self._run_inline_command(bash_path=bash_path, env=env)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 284, in _run_inline_command
+    return self.subprocess_hook.run_command(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/hooks/subprocess.py", line 104, in run_command
+    for raw_line in iter(self.sub_process.stdout.readline, b""):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3095, in signal_handler
+    self.log.error("Stacktrace: \n%s", "".join(traceback.format_stack()))
+
+[2026-12-07T00:16:42.964+0000] {subprocess.py:117} INFO - Sending SIGTERM signal to process group
+[2026-12-07T00:16:43.046+0000] {taskinstance.py:3313} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 257, in execute
+    result = self._run_inline_command(bash_path=bash_path, env=env)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 284, in _run_inline_command
+    return self.subprocess_hook.run_command(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/hooks/subprocess.py", line 104, in run_command
+    for raw_line in iter(self.sub_process.stdout.readline, b""):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3097, in signal_handler
+    raise AirflowTaskTerminated("Task received SIGTERM signal")
+airflow.exceptions.AirflowTaskTerminated: Task received SIGTERM signal
+[2026-12-07T00:16:43.090+0000] {taskinstance.py:1226} INFO - Marking task as UP_FOR_RETRY. dag_id=airsense_etl_pipeline, task_id=process_with_spark, run_id=scheduled__2026-12-07T00:05:00+00:00, execution_date=20261207T000500, start_date=20261207T001501, end_date=20261207T001643
+[2026-12-07T00:16:43.386+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-07T00:16:43.442+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=545, status='terminated', exitcode=2, started='00:15:01') (545) terminated with exit code 2
+[2026-12-07T00:16:43.788+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=547, status='terminated', started='00:15:01') (547) terminated with exit code None
+[2026-12-07T00:16:43.962+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=548, status='terminated', started='00:15:02') (548) terminated with exit code None
+[2026-12-07T00:16:43.964+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 143
+[2026-12-07T00:16:44.038+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-07T00:16:44.076+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
