@@ -97,7 +97,7 @@ services:
   # MLflow - Suivi des expériences et Model Registry
   # ============================================================
   mlflow:
-    image: ghcr.io/mlflow/mlflow:v2.16.0
+    image: ghcr.io/mlflow/mlflow:v3.19.0
     container_name: dataops-mlflow
     command: >
       mlflow server
