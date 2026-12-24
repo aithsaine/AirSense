@@ -2,7 +2,7 @@
 .venv/
 venv/
 env/
-
+py_env
 # Python cache
 __pycache__/
 *.py[cod]

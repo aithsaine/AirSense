@@ -1,0 +1,125 @@
+[2026-12-14T23:30:42.561+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-14T23:30:42.602+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: airsense_etl_pipeline.collect_openaq_data manual__2026-12-14T23:26:08.170827+00:00 [queued]>
+[2026-12-14T23:30:42.622+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: airsense_etl_pipeline.collect_openaq_data manual__2026-12-14T23:26:08.170827+00:00 [queued]>
+[2026-12-14T23:30:42.623+0000] {taskinstance.py:2867} INFO - Starting attempt 2 of 3
+[2026-12-14T23:30:42.649+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): collect_openaq_data> on 2026-12-14 23:26:08.170827+00:00
+[2026-12-14T23:30:42.657+0000] {standard_task_runner.py:72} INFO - Started process 2918 to run task
+[2026-12-14T23:30:42.665+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'airsense_etl_pipeline', 'collect_openaq_data', 'manual__2026-12-14T23:26:08.170827+00:00', '--job-id', '179', '--raw', '--subdir', 'DAGS_FOLDER/etl_dag.py', '--cfg-path', '/tmp/tmp7dia8ixp']
+[2026-12-14T23:30:42.671+0000] {standard_task_runner.py:105} INFO - Job 179: Subtask collect_openaq_data
+[2026-12-14T23:30:42.777+0000] {task_command.py:467} INFO - Running <TaskInstance: airsense_etl_pipeline.collect_openaq_data manual__2026-12-14T23:26:08.170827+00:00 [running]> on host b743434b3322
+[2026-12-14T23:30:42.970+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airsense' AIRFLOW_CTX_DAG_ID='airsense_etl_pipeline' AIRFLOW_CTX_TASK_ID='collect_openaq_data' AIRFLOW_CTX_EXECUTION_DATE='2026-12-14T23:26:08.170827+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-14T23:26:08.170827+00:00'
+[2026-12-14T23:30:42.972+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-14T23:30:43.008+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-14T23:30:43.010+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'python3 /opt/airflow/dev/producer/producer.py']
+[2026-12-14T23:30:43.027+0000] {subprocess.py:99} INFO - Output:
+[2026-12-14T23:30:44.392+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,392 [INFO] PostgreSQL est prêt.
+[2026-12-14T23:30:44.393+0000] {subprocess.py:106} INFO - /opt/airflow/dev/producer/producer.py:215: DeprecationWarning: value_serializer does not implement kafka.serializer.Serializer
+[2026-12-14T23:30:44.394+0000] {subprocess.py:106} INFO -   sys.exit(main())
+[2026-12-14T23:30:44.396+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,395 [INFO] Attempting bootstrap to bootstrap-0 at kafka:29092 (rack None)
+[2026-12-14T23:30:44.398+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,395 [INFO] Initializing connection for node_id bootstrap-0 at kafka:29092 (rack=None)
+[2026-12-14T23:30:44.405+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,398 [INFO] <KafkaTCPTransport [172.18.0.2:29092<-45724]>: connected to <socket.socket fd=7, family=2, type=1, proto=6, laddr=('172.18.0.5', 45724), raddr=('172.18.0.2', 29092)>
+[2026-12-14T23:30:44.408+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,406 [INFO] <KafkaConnection node_id=bootstrap-0 host=[172.18.0.2:29092<-45724] broker_version=unknown (initializing)>: Broker version identified as 3.9
+[2026-12-14T23:30:44.410+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,407 [INFO] <KafkaConnection node_id=bootstrap-0 host=[172.18.0.2:29092<-45724] broker_version=(3, 9) (connected)>: Connected
+[2026-12-14T23:30:44.419+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,419 [INFO] Updated metadata: ClusterMetadata(brokers: 1, topics: 0, coordinators: 0)
+[2026-12-14T23:30:44.423+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,420 [INFO] Bootstrap complete: ClusterMetadata(brokers: 1, topics: 0, coordinators: 0)
+[2026-12-14T23:30:44.424+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,420 [INFO] Closing bootstrap connection bootstrap-0
+[2026-12-14T23:30:44.425+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,420 [INFO] <KafkaTCPTransport [172.18.0.2:29092<-45724]>: Closing transport
+[2026-12-14T23:30:44.426+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,420 [INFO] <KafkaConnection node_id=bootstrap-0 broker_version=(3, 9) (disconnected)>: Connection closed
+[2026-12-14T23:30:44.428+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,421 [INFO] Starting metadata refresh loop
+[2026-12-14T23:30:44.429+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,421 [INFO] <KafkaProducer client_id=kafka-python-producer-1 transactional_id=None>: Instantiated an idempotent producer.
+[2026-12-14T23:30:44.430+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,422 [INFO] ProducerId set to -1 with epoch -1
+[2026-12-14T23:30:44.431+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,423 [INFO] Initializing connection for node_id 1 at kafka:29092 (rack=None)
+[2026-12-14T23:30:44.433+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,424 [INFO] --- Traitement de la station 2178 ---
+[2026-12-14T23:30:44.434+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,431 [INFO] <KafkaTCPTransport [172.18.0.2:29092<-45740]>: connected to <socket.socket fd=7, family=2, type=1, proto=6, laddr=('172.18.0.5', 45740), raddr=('172.18.0.2', 29092)>
+[2026-12-14T23:30:44.441+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,441 [INFO] <KafkaConnection node_id=1 host=[172.18.0.2:29092<-45740] broker_version=(3, 9) (connected)>: Connected
+[2026-12-14T23:30:44.449+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:44,448 [INFO] ProducerId set to 3009 with epoch 0
+[2026-12-14T23:30:49.148+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:49,145 [INFO] Station 2178 : 8 capteurs enregistrés dans sensors_reference.
+[2026-12-14T23:30:49.450+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:49,450 [INFO] Updated metadata: ClusterMetadata(brokers: 1, topics: 1, coordinators: 0)
+[2026-12-14T23:30:49.455+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:49,451 [INFO] Station 2178 (Del Norte) : 8 mesures envoyées à 'air_data'.
+[2026-12-14T23:30:50.452+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:50,452 [INFO] --- Traitement de la station 2179 ---
+[2026-12-14T23:30:51.291+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:51,291 [INFO] Station 2179 : 1 capteurs enregistrés dans sensors_reference.
+[2026-12-14T23:30:51.602+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:51,601 [INFO] Station 2179 (Delaware) : 1 mesures envoyées à 'air_data'.
+[2026-12-14T23:30:52.602+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:52,602 [INFO] --- Traitement de la station 2180 ---
+[2026-12-14T23:30:56.960+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:56,960 [ERROR] Station 2180 : erreur inattendue : HTTPSConnectionPool(host='api.openaq.org', port=443): Max retries exceeded with url: /v3/locations/2180/sensors (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x7f3ab237bbd0>: Failed to resolve 'api.openaq.org' ([Errno -5] No address associated with hostname)"))
+[2026-12-14T23:30:56.961+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:56,960 [INFO] --- Traitement de la station 2181 ---
+[2026-12-14T23:30:59.285+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:59,285 [INFO] Station 2181 : 1 capteurs enregistrés dans sensors_reference.
+[2026-12-14T23:30:59.573+0000] {subprocess.py:106} INFO - 2026-12-14 23:30:59,572 [INFO] Station 2181 (Emporia) : 1 mesures envoyées à 'air_data'.
+[2026-12-14T23:31:00.573+0000] {subprocess.py:106} INFO - 2026-12-14 23:31:00,573 [INFO] --- Traitement de la station 2182 ---
+[2026-12-14T23:31:04.579+0000] {subprocess.py:106} INFO - 2026-12-14 23:31:04,578 [ERROR] Station 2182 : erreur inattendue : HTTPSConnectionPool(host='api.openaq.org', port=443): Max retries exceeded with url: /v3/locations/2182 (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x7f3ab2395b10>: Failed to resolve 'api.openaq.org' ([Errno -5] No address associated with hostname)"))
+[2026-12-14T23:31:04.586+0000] {subprocess.py:106} INFO - 2026-12-14 23:31:04,579 [INFO] <KafkaProducer client_id=kafka-python-producer-1 transactional_id=None>: Closing the Kafka producer with 9223372036.0 secs timeout.
+[2026-12-14T23:31:04.591+0000] {subprocess.py:106} INFO - 2026-12-14 23:31:04,580 [INFO] <KafkaTCPTransport [172.18.0.2:29092<-45740]>: Closing transport
+[2026-12-14T23:31:04.605+0000] {subprocess.py:106} INFO - 2026-12-14 23:31:04,580 [INFO] <KafkaConnection node_id=1 broker_version=(3, 9) (disconnected)>: Connection closed
+[2026-12-14T23:31:04.612+0000] {subprocess.py:106} INFO - 2026-12-14 23:31:04,581 [INFO] Stopping metadata refresh loop
+[2026-12-14T23:31:04.618+0000] {subprocess.py:106} INFO - 2026-12-14 23:31:04,582 [INFO] === Terminé : 10 mesures envoyées, 2 erreurs ===
+[2026-12-14T23:31:04.712+0000] {subprocess.py:110} INFO - Command exited with return code 1
+[2026-12-14T23:31:04.740+0000] {taskinstance.py:3313} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-14T23:31:04.759+0000] {taskinstance.py:1226} INFO - Marking task as UP_FOR_RETRY. dag_id=airsense_etl_pipeline, task_id=collect_openaq_data, run_id=manual__2026-12-14T23:26:08.170827+00:00, execution_date=20261214T232608, start_date=20261214T233042, end_date=20261214T233104
+[2026-12-14T23:31:04.850+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-14T23:31:04.853+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 179 for task collect_openaq_data (Bash command failed. The command returned a non-zero exit code 1.; 2918)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3006, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 274, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3161, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3185, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-14T23:31:04.898+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-12-14T23:31:04.960+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-14T23:31:04.964+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
