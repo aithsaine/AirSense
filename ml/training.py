@@ -201,7 +201,10 @@ def run_experiment(
         mlflow.sklearn.log_model(
     sk_model=pipeline,
     name="model",
-    skops_trusted_types=["numpy.dtype"]
+    skops_trusted_types=[
+        "numpy.dtype",
+        "sklearn.tree._tree.Tree"
+    ]
         )
 
         print(f"\nModel: {model_name}")
