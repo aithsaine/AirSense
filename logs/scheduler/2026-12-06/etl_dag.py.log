@@ -1,0 +1,505 @@
+[2026-12-06T23:19:02.135+0000] {processor.py:186} INFO - Started process (PID=176) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:19:02.138+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:19:02.140+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:19:02.140+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:19:02.157+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:19:02.334+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:19:02.333+0000] {override.py:1912} INFO - Created Permission View: can delete on DAG:airsense_etl_pipeline
+[2026-12-06T23:19:02.349+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:19:02.348+0000] {override.py:1912} INFO - Created Permission View: can edit on DAG:airsense_etl_pipeline
+[2026-12-06T23:19:02.360+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:19:02.360+0000] {override.py:1912} INFO - Created Permission View: can read on DAG:airsense_etl_pipeline
+[2026-12-06T23:19:02.371+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:19:02.371+0000] {override.py:1912} INFO - Created Permission View: menu access on DAG Run:airsense_etl_pipeline
+[2026-12-06T23:19:02.387+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:19:02.387+0000] {override.py:1912} INFO - Created Permission View: can delete on DAG Run:airsense_etl_pipeline
+[2026-12-06T23:19:02.396+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:19:02.395+0000] {override.py:1912} INFO - Created Permission View: can create on DAG Run:airsense_etl_pipeline
+[2026-12-06T23:19:02.405+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:19:02.405+0000] {override.py:1912} INFO - Created Permission View: can read on DAG Run:airsense_etl_pipeline
+[2026-12-06T23:19:02.406+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:19:02.406+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:19:02.418+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:19:02.418+0000] {dag.py:3262} INFO - Creating ORM DAG for airsense_etl_pipeline
+[2026-12-06T23:19:02.432+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:19:02.432+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:18:00+00:00, run_after=2026-12-06 23:19:00+00:00
+[2026-12-06T23:19:02.457+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.334 seconds
+[2026-12-06T23:19:32.682+0000] {processor.py:186} INFO - Started process (PID=182) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:19:32.683+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:19:32.689+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:19:32.689+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:19:32.710+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:19:32.745+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:19:32.745+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:19:32.790+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:19:32.789+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:18:00+00:00, run_after=2026-12-06 23:19:00+00:00
+[2026-12-06T23:19:32.823+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.150 seconds
+[2026-12-06T23:20:02.874+0000] {processor.py:186} INFO - Started process (PID=187) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:20:02.875+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:20:02.880+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:20:02.879+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:20:02.899+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:20:02.944+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:20:02.944+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:20:02.981+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:20:02.981+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:19:00+00:00, run_after=2026-12-06 23:20:00+00:00
+[2026-12-06T23:20:03.006+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.139 seconds
+[2026-12-06T23:20:33.230+0000] {processor.py:186} INFO - Started process (PID=192) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:20:33.231+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:20:33.235+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:20:33.234+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:20:33.254+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:20:33.295+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:20:33.295+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:20:33.348+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:20:33.347+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:19:00+00:00, run_after=2026-12-06 23:20:00+00:00
+[2026-12-06T23:20:33.376+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.155 seconds
+[2026-12-06T23:21:03.435+0000] {processor.py:186} INFO - Started process (PID=197) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:21:03.437+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:21:03.440+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:21:03.440+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:21:03.457+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:21:03.499+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:21:03.498+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:21:03.542+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:21:03.542+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:20:00+00:00, run_after=2026-12-06 23:21:00+00:00
+[2026-12-06T23:21:03.571+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.144 seconds
+[2026-12-06T23:21:33.780+0000] {processor.py:186} INFO - Started process (PID=202) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:21:33.781+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:21:33.784+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:21:33.784+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:21:33.797+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:21:33.830+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:21:33.830+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:21:33.863+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:21:33.863+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:20:00+00:00, run_after=2026-12-06 23:21:00+00:00
+[2026-12-06T23:21:33.884+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.114 seconds
+[2026-12-06T23:22:04.031+0000] {processor.py:186} INFO - Started process (PID=207) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:22:04.032+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:22:04.036+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:22:04.036+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:22:04.056+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:22:04.100+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:22:04.099+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:22:04.146+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:22:04.146+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:21:00+00:00, run_after=2026-12-06 23:22:00+00:00
+[2026-12-06T23:22:04.175+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.155 seconds
+[2026-12-06T23:22:34.301+0000] {processor.py:186} INFO - Started process (PID=212) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:22:34.302+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:22:34.306+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:22:34.305+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:22:34.319+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:22:34.354+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:22:34.354+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:22:34.395+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:22:34.395+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:21:00+00:00, run_after=2026-12-06 23:22:00+00:00
+[2026-12-06T23:22:34.417+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.123 seconds
+[2026-12-06T23:23:04.567+0000] {processor.py:186} INFO - Started process (PID=217) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:23:04.567+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:23:04.571+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:23:04.570+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:23:04.584+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:23:04.619+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:23:04.619+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:23:04.650+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:23:04.650+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:22:00+00:00, run_after=2026-12-06 23:23:00+00:00
+[2026-12-06T23:23:04.671+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.112 seconds
+[2026-12-06T23:23:34.829+0000] {processor.py:186} INFO - Started process (PID=222) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:23:34.830+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:23:34.836+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:23:34.834+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:23:34.851+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:23:34.883+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:23:34.882+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:23:34.920+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:23:34.920+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:22:00+00:00, run_after=2026-12-06 23:23:00+00:00
+[2026-12-06T23:23:34.943+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.122 seconds
+[2026-12-06T23:24:05.117+0000] {processor.py:186} INFO - Started process (PID=227) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:24:05.118+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:24:05.123+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:24:05.122+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:24:05.139+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:24:05.178+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:24:05.177+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:24:05.209+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:24:05.209+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:23:00+00:00, run_after=2026-12-06 23:24:00+00:00
+[2026-12-06T23:24:05.231+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.121 seconds
+[2026-12-06T23:24:35.367+0000] {processor.py:186} INFO - Started process (PID=232) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:24:35.369+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:24:35.373+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:24:35.372+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:24:35.394+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:24:35.455+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:24:35.454+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:24:35.511+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:24:35.511+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:23:00+00:00, run_after=2026-12-06 23:24:00+00:00
+[2026-12-06T23:24:35.543+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.186 seconds
+[2026-12-06T23:25:05.621+0000] {processor.py:186} INFO - Started process (PID=237) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:25:05.622+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:25:05.625+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:25:05.625+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:25:05.639+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:25:05.672+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:25:05.671+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:25:05.718+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:25:05.718+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:24:00+00:00, run_after=2026-12-06 23:25:00+00:00
+[2026-12-06T23:25:05.746+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.134 seconds
+[2026-12-06T23:25:36.012+0000] {processor.py:186} INFO - Started process (PID=242) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:25:36.014+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:25:36.018+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:25:36.017+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:25:36.044+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:25:36.107+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:25:36.106+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:25:36.180+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:25:36.180+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:24:00+00:00, run_after=2026-12-06 23:25:00+00:00
+[2026-12-06T23:25:36.223+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.228 seconds
+[2026-12-06T23:26:06.496+0000] {processor.py:186} INFO - Started process (PID=247) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:26:06.497+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:26:06.501+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:26:06.501+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:26:06.518+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:26:06.560+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:26:06.559+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:26:06.602+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:26:06.601+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:25:00+00:00, run_after=2026-12-06 23:26:00+00:00
+[2026-12-06T23:26:06.643+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.157 seconds
+[2026-12-06T23:26:36.704+0000] {processor.py:186} INFO - Started process (PID=252) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:26:36.705+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:26:36.709+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:26:36.708+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:26:36.724+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:26:36.761+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:26:36.761+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:26:36.805+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:26:36.805+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:25:00+00:00, run_after=2026-12-06 23:26:00+00:00
+[2026-12-06T23:26:36.826+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.129 seconds
+[2026-12-06T23:27:06.928+0000] {processor.py:186} INFO - Started process (PID=257) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:27:06.929+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:27:06.933+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:27:06.932+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:27:06.954+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:27:06.989+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:27:06.989+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:27:07.023+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:27:07.022+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:26:00+00:00, run_after=2026-12-06 23:27:00+00:00
+[2026-12-06T23:27:07.045+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.129 seconds
+[2026-12-06T23:28:38.666+0000] {processor.py:186} INFO - Started process (PID=176) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:28:38.668+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:28:38.672+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:28:38.672+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:28:38.687+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:28:38.736+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:28:38.736+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:28:38.770+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:28:38.770+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:27:00+00:00, run_after=2026-12-06 23:28:00+00:00
+[2026-12-06T23:28:38.792+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.134 seconds
+[2026-12-06T23:29:08.881+0000] {processor.py:186} INFO - Started process (PID=181) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:29:08.882+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:29:08.886+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:29:08.886+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:29:08.900+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:29:08.947+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:29:08.947+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:29:08.997+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:29:08.997+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:28:00+00:00, run_after=2026-12-06 23:29:00+00:00
+[2026-12-06T23:29:09.023+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.150 seconds
+[2026-12-06T23:29:39.242+0000] {processor.py:186} INFO - Started process (PID=186) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:29:39.243+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:29:39.247+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:29:39.247+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:29:39.261+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:29:39.297+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:29:39.296+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:29:39.327+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:29:39.327+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:28:00+00:00, run_after=2026-12-06 23:29:00+00:00
+[2026-12-06T23:29:39.351+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.118 seconds
+[2026-12-06T23:30:09.520+0000] {processor.py:186} INFO - Started process (PID=191) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:30:09.521+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:30:09.525+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:30:09.525+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:30:09.544+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:30:09.610+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:30:09.610+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:30:09.657+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:30:09.657+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:29:00+00:00, run_after=2026-12-06 23:30:00+00:00
+[2026-12-06T23:30:09.706+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.198 seconds
+[2026-12-06T23:30:39.796+0000] {processor.py:186} INFO - Started process (PID=196) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:30:39.797+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:30:39.801+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:30:39.800+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:30:39.820+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:30:39.863+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:30:39.862+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:30:39.899+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:30:39.899+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:29:00+00:00, run_after=2026-12-06 23:30:00+00:00
+[2026-12-06T23:30:39.929+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.141 seconds
+[2026-12-06T23:31:10.188+0000] {processor.py:186} INFO - Started process (PID=201) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:31:10.189+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:31:10.192+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:31:10.192+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:31:10.206+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:31:10.237+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:31:10.237+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:31:10.267+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:31:10.266+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:30:00+00:00, run_after=2026-12-06 23:31:00+00:00
+[2026-12-06T23:31:10.294+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.113 seconds
+[2026-12-06T23:31:40.393+0000] {processor.py:186} INFO - Started process (PID=206) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:31:40.395+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:31:40.401+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:31:40.400+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:31:40.422+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:31:40.470+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:31:40.470+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:31:40.515+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:31:40.515+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:30:00+00:00, run_after=2026-12-06 23:31:00+00:00
+[2026-12-06T23:31:40.544+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.159 seconds
+[2026-12-06T23:32:10.774+0000] {processor.py:186} INFO - Started process (PID=211) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:32:10.775+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:32:10.778+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:32:10.778+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:32:10.794+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:32:10.829+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:32:10.828+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:32:10.869+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:32:10.868+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:31:00+00:00, run_after=2026-12-06 23:32:00+00:00
+[2026-12-06T23:32:10.895+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.131 seconds
+[2026-12-06T23:33:18.558+0000] {processor.py:186} INFO - Started process (PID=177) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:33:18.560+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:33:18.566+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:33:18.565+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:33:18.591+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:33:18.659+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:33:18.658+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:33:18.697+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:33:18.697+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:32:00+00:00, run_after=2026-12-06 23:33:00+00:00
+[2026-12-06T23:33:18.727+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.182 seconds
+[2026-12-06T23:33:48.792+0000] {processor.py:186} INFO - Started process (PID=182) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:33:48.793+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:33:48.797+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:33:48.797+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:33:48.816+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:33:48.860+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:33:48.860+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:33:48.898+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:33:48.898+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:32:00+00:00, run_after=2026-12-06 23:33:00+00:00
+[2026-12-06T23:33:48.923+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.139 seconds
+[2026-12-06T23:34:19.081+0000] {processor.py:186} INFO - Started process (PID=187) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:34:19.082+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:34:19.086+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:34:19.085+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:34:19.099+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:34:19.131+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:34:19.131+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:34:19.161+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:34:19.161+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:33:00+00:00, run_after=2026-12-06 23:34:00+00:00
+[2026-12-06T23:34:19.181+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.107 seconds
+[2026-12-06T23:34:49.286+0000] {processor.py:186} INFO - Started process (PID=196) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:34:49.287+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:34:49.292+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:34:49.291+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:34:49.310+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:34:49.350+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:34:49.350+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:34:49.419+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.148 seconds
+[2026-12-06T23:35:19.592+0000] {processor.py:186} INFO - Started process (PID=201) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:35:19.594+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:35:19.600+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:35:19.599+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:35:19.618+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:35:19.656+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:35:19.656+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:35:19.707+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.126 seconds
+[2026-12-06T23:35:49.807+0000] {processor.py:186} INFO - Started process (PID=210) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:35:49.808+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:35:49.812+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:35:49.811+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:35:49.825+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:35:49.857+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:35:49.856+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:35:49.912+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.112 seconds
+[2026-12-06T23:36:20.069+0000] {processor.py:186} INFO - Started process (PID=215) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:36:20.070+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:36:20.075+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:36:20.074+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:36:20.095+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:36:20.132+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:36:20.131+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:36:20.183+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.123 seconds
+[2026-12-06T23:36:50.294+0000] {processor.py:186} INFO - Started process (PID=228) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:36:50.295+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:36:50.300+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:36:50.299+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:36:50.318+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:36:50.363+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:36:50.363+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:36:50.428+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.143 seconds
+[2026-12-06T23:37:20.598+0000] {processor.py:186} INFO - Started process (PID=233) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:37:20.600+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:37:20.607+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:37:20.606+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:37:20.636+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:37:20.690+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:37:20.690+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:37:20.777+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.189 seconds
+[2026-12-06T23:37:50.836+0000] {processor.py:186} INFO - Started process (PID=242) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:37:50.837+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:37:50.841+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:37:50.840+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:37:50.858+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:37:50.908+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:37:50.907+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:37:50.965+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.137 seconds
+[2026-12-06T23:38:09.961+0000] {processor.py:186} INFO - Started process (PID=247) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:38:09.963+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:38:09.967+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:38:09.966+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:38:09.981+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:38:10.011+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:38:10.011+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:38:10.058+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.106 seconds
+[2026-12-06T23:38:16.010+0000] {processor.py:186} INFO - Started process (PID=252) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:38:16.012+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:38:16.016+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:38:16.016+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:38:16.039+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:38:16.081+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:38:16.081+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:38:16.143+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.140 seconds
+[2026-12-06T23:38:46.365+0000] {processor.py:186} INFO - Started process (PID=258) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:38:46.367+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:38:46.376+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:38:46.375+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:38:46.404+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:38:46.476+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:38:46.476+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:38:46.563+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.209 seconds
+[2026-12-06T23:39:16.736+0000] {processor.py:186} INFO - Started process (PID=266) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:39:16.738+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:39:16.742+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:39:16.741+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:39:16.759+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:39:16.807+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:39:16.807+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:39:16.851+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:39:16.850+0000] {dag.py:4180} INFO - Setting next_dagrun for airsense_etl_pipeline to 2026-12-06 23:38:00+00:00, run_after=2026-12-06 23:39:00+00:00
+[2026-12-06T23:39:16.874+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.146 seconds
+[2026-12-06T23:39:46.936+0000] {processor.py:186} INFO - Started process (PID=275) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:39:46.937+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:39:46.941+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:39:46.940+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:39:46.953+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:39:46.984+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:39:46.984+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:39:47.033+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.104 seconds
+[2026-12-06T23:40:17.149+0000] {processor.py:186} INFO - Started process (PID=280) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:40:17.151+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:40:17.159+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:40:17.158+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:40:17.187+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:40:17.231+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:40:17.230+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:40:17.287+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.151 seconds
+[2026-12-06T23:40:47.420+0000] {processor.py:186} INFO - Started process (PID=289) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:40:47.422+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:40:47.425+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:40:47.425+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:40:47.438+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:40:47.474+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:40:47.474+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:40:47.522+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.109 seconds
+[2026-12-06T23:41:17.653+0000] {processor.py:186} INFO - Started process (PID=294) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:41:17.654+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:41:17.660+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:41:17.659+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:41:17.681+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:41:17.723+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:41:17.723+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:41:17.788+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.144 seconds
+[2026-12-06T23:41:47.873+0000] {processor.py:186} INFO - Started process (PID=307) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:41:47.875+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:41:47.878+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:41:47.878+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:41:47.891+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:41:47.921+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:41:47.921+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:41:47.976+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.110 seconds
+[2026-12-06T23:42:18.151+0000] {processor.py:186} INFO - Started process (PID=312) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:42:18.153+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:42:18.156+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:42:18.155+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:42:18.170+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:42:18.206+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:42:18.206+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:42:18.250+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.105 seconds
+[2026-12-06T23:42:48.325+0000] {processor.py:186} INFO - Started process (PID=321) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:42:48.326+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:42:48.330+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:42:48.329+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:42:48.342+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:42:48.374+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:42:48.374+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:42:48.426+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.107 seconds
+[2026-12-06T23:43:18.593+0000] {processor.py:186} INFO - Started process (PID=326) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:43:18.595+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:43:18.598+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:43:18.597+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:43:18.611+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:43:18.649+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:43:18.648+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:43:18.697+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.112 seconds
+[2026-12-06T23:43:48.777+0000] {processor.py:186} INFO - Started process (PID=339) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:43:48.779+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:43:48.784+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:43:48.783+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:43:48.801+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:43:48.850+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:43:48.849+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:43:48.913+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.145 seconds
+[2026-12-06T23:44:19.051+0000] {processor.py:186} INFO - Started process (PID=344) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:44:19.052+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:44:19.055+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:44:19.054+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:44:19.068+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:44:19.101+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:44:19.100+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:44:19.144+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.101 seconds
+[2026-12-06T23:44:49.308+0000] {processor.py:186} INFO - Started process (PID=353) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:44:49.309+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:44:49.315+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:44:49.314+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:44:49.329+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:44:49.361+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:44:49.360+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:44:49.408+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.110 seconds
+[2026-12-06T23:45:19.507+0000] {processor.py:186} INFO - Started process (PID=358) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:45:19.508+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:45:19.512+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:45:19.512+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:45:19.528+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:45:19.565+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:45:19.565+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:45:19.614+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.115 seconds
+[2026-12-06T23:45:49.763+0000] {processor.py:186} INFO - Started process (PID=371) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:45:49.765+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:45:49.769+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:45:49.768+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:45:49.788+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:45:49.840+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:45:49.840+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:45:49.917+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.168 seconds
+[2026-12-06T23:46:20.091+0000] {processor.py:186} INFO - Started process (PID=376) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:46:20.093+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:46:20.096+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:46:20.096+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:46:20.110+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:46:20.145+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:46:20.144+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:46:20.195+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.116 seconds
+[2026-12-06T23:46:50.266+0000] {processor.py:186} INFO - Started process (PID=385) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:46:50.268+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:46:50.275+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:46:50.273+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:46:50.299+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:46:50.338+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:46:50.338+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:46:50.385+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.132 seconds
+[2026-12-06T23:47:20.566+0000] {processor.py:186} INFO - Started process (PID=390) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:47:20.567+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:47:20.571+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:47:20.571+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:47:20.586+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:47:20.631+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:47:20.630+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:47:20.685+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.128 seconds
+[2026-12-06T23:47:50.776+0000] {processor.py:186} INFO - Started process (PID=399) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:47:50.778+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:47:50.781+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:47:50.781+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:47:50.794+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:47:50.826+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:47:50.825+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:47:50.877+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.108 seconds
+[2026-12-06T23:48:21.103+0000] {processor.py:186} INFO - Started process (PID=421) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:48:21.105+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:48:21.109+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:48:21.108+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:48:21.129+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:48:21.180+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:48:21.179+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:48:21.238+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.142 seconds
+[2026-12-06T23:48:51.316+0000] {processor.py:186} INFO - Started process (PID=426) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:48:51.318+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:48:51.322+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:48:51.321+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:48:51.339+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:48:51.372+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:48:51.372+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:48:51.423+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.117 seconds
+[2026-12-06T23:49:21.619+0000] {processor.py:186} INFO - Started process (PID=459) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:49:21.620+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:49:21.624+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:49:21.624+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:49:21.640+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:49:21.677+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:49:21.676+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:49:21.734+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.123 seconds
+[2026-12-06T23:49:51.798+0000] {processor.py:186} INFO - Started process (PID=471) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:49:51.799+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:49:51.803+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:49:51.802+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:49:51.821+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:49:51.861+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:49:51.861+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:49:51.913+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.122 seconds
+[2026-12-06T23:50:22.101+0000] {processor.py:186} INFO - Started process (PID=484) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:50:22.103+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:50:22.106+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:50:22.106+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:50:22.120+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:50:22.162+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:50:22.161+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:50:22.218+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.123 seconds
+[2026-12-06T23:50:52.311+0000] {processor.py:186} INFO - Started process (PID=489) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:50:52.313+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:50:52.317+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:50:52.317+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:50:52.333+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:50:52.376+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:50:52.376+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:50:52.429+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.126 seconds
+[2026-12-06T23:52:23.359+0000] {processor.py:186} INFO - Started process (PID=176) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:52:23.360+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:52:23.364+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:52:23.363+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:52:23.385+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:52:23.488+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:52:23.488+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:52:23.584+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.235 seconds
+[2026-12-06T23:52:53.818+0000] {processor.py:186} INFO - Started process (PID=186) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:52:53.820+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:52:53.825+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:52:53.824+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:52:53.838+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:52:53.873+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:52:53.872+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:52:53.923+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.113 seconds
+[2026-12-06T23:53:24.008+0000] {processor.py:186} INFO - Started process (PID=191) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:53:24.009+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:53:24.013+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:53:24.012+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:53:24.029+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:53:24.064+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:53:24.064+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:53:24.114+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.116 seconds
+[2026-12-06T23:53:54.293+0000] {processor.py:186} INFO - Started process (PID=204) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:53:54.294+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:53:54.298+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:53:54.297+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:53:54.310+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:53:54.350+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:53:54.350+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:53:54.418+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.132 seconds
+[2026-12-06T23:54:24.537+0000] {processor.py:186} INFO - Started process (PID=209) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:54:24.540+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:54:24.545+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:54:24.544+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:54:24.572+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:54:24.608+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:54:24.608+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:54:24.664+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.138 seconds
+[2026-12-06T23:54:54.823+0000] {processor.py:186} INFO - Started process (PID=218) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:54:54.824+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:54:54.828+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:54:54.827+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:54:54.850+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:54:54.886+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:54:54.886+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:54:54.960+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.147 seconds
+[2026-12-06T23:55:25.096+0000] {processor.py:186} INFO - Started process (PID=223) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:55:25.097+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:55:25.102+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:55:25.101+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:55:25.117+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:55:25.163+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:55:25.162+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:55:25.244+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.156 seconds
+[2026-12-06T23:55:55.386+0000] {processor.py:186} INFO - Started process (PID=236) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:55:55.387+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:55:55.391+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:55:55.390+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:55:55.411+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:55:55.453+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:55:55.453+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:55:55.541+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.164 seconds
+[2026-12-06T23:56:25.663+0000] {processor.py:186} INFO - Started process (PID=241) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:56:25.664+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:56:25.668+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:56:25.668+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:56:25.684+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:56:25.734+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:56:25.734+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:56:25.812+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.159 seconds
+[2026-12-06T23:56:55.950+0000] {processor.py:186} INFO - Started process (PID=250) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:56:55.951+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:56:55.956+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:56:55.954+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:56:55.975+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:56:56.034+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:56:56.034+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:56:56.111+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.171 seconds
+[2026-12-06T23:57:26.225+0000] {processor.py:186} INFO - Started process (PID=255) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:57:26.227+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:57:26.233+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:57:26.232+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:57:26.256+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:57:26.316+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:57:26.316+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:57:26.387+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.172 seconds
+[2026-12-06T23:57:56.539+0000] {processor.py:186} INFO - Started process (PID=273) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:57:56.540+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:57:56.544+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:57:56.543+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:57:56.564+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:57:56.609+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:57:56.608+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:57:56.655+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.124 seconds
+[2026-12-06T23:58:26.760+0000] {processor.py:186} INFO - Started process (PID=278) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:58:26.764+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:58:26.770+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:58:26.769+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:58:26.792+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:58:26.859+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:58:26.859+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:58:26.934+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.182 seconds
+[2026-12-06T23:58:57.113+0000] {processor.py:186} INFO - Started process (PID=283) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:58:57.114+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:58:57.117+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:58:57.116+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:58:57.134+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:58:57.177+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:58:57.177+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:58:57.221+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.121 seconds
+[2026-12-06T23:59:27.362+0000] {processor.py:186} INFO - Started process (PID=292) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:59:27.363+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:59:27.366+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:59:27.365+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:59:27.389+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:59:27.432+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:59:27.431+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:59:27.477+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.122 seconds
+[2026-12-06T23:59:57.622+0000] {processor.py:186} INFO - Started process (PID=297) to work on /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:59:57.623+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/etl_dag.py for tasks to queue
+[2026-12-06T23:59:57.627+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:59:57.626+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:59:57.648+0000] {processor.py:925} INFO - DAG(s) 'airsense_etl_pipeline' retrieved from /opt/airflow/dags/etl_dag.py
+[2026-12-06T23:59:57.693+0000] {logging_mixin.py:190} INFO - [2026-12-06T23:59:57.692+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-06T23:59:57.749+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/etl_dag.py took 0.133 seconds

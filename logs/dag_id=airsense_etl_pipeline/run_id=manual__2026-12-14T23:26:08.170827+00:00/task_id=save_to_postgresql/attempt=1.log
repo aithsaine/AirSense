@@ -1,0 +1,73 @@
+[2026-12-14T23:33:43.857+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-14T23:33:43.913+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: airsense_etl_pipeline.save_to_postgresql manual__2026-12-14T23:26:08.170827+00:00 [queued]>
+[2026-12-14T23:33:43.946+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: airsense_etl_pipeline.save_to_postgresql manual__2026-12-14T23:26:08.170827+00:00 [queued]>
+[2026-12-14T23:33:43.947+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-12-14T23:33:43.980+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): save_to_postgresql> on 2026-12-14 23:26:08.170827+00:00
+[2026-12-14T23:33:43.991+0000] {standard_task_runner.py:72} INFO - Started process 3413 to run task
+[2026-12-14T23:33:44.000+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'airsense_etl_pipeline', 'save_to_postgresql', 'manual__2026-12-14T23:26:08.170827+00:00', '--job-id', '182', '--raw', '--subdir', 'DAGS_FOLDER/etl_dag.py', '--cfg-path', '/tmp/tmp_zfthlr9']
+[2026-12-14T23:33:44.007+0000] {standard_task_runner.py:105} INFO - Job 182: Subtask save_to_postgresql
+[2026-12-14T23:33:44.136+0000] {task_command.py:467} INFO - Running <TaskInstance: airsense_etl_pipeline.save_to_postgresql manual__2026-12-14T23:26:08.170827+00:00 [running]> on host b743434b3322
+[2026-12-14T23:33:44.413+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airsense' AIRFLOW_CTX_DAG_ID='airsense_etl_pipeline' AIRFLOW_CTX_TASK_ID='save_to_postgresql' AIRFLOW_CTX_EXECUTION_DATE='2026-12-14T23:26:08.170827+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-14T23:26:08.170827+00:00'
+[2026-12-14T23:33:44.416+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-14T23:33:44.454+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-14T23:33:44.456+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'python3 /opt/airflow/dev/consumer/save_to_database.py']
+[2026-12-14T23:33:44.476+0000] {subprocess.py:99} INFO - Output:
+[2026-12-14T23:33:46.386+0000] {subprocess.py:106} INFO - WARNING: Using incubator modules: jdk.incubator.vector
+[2026-12-14T23:33:49.735+0000] {subprocess.py:106} INFO - :: loading settings :: url = jar:file:/home/airflow/.local/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+[2026-12-14T23:33:49.894+0000] {subprocess.py:106} INFO - Ivy Default Cache set to: /home/airflow/.ivy2.5.2/cache
+[2026-12-14T23:33:49.895+0000] {subprocess.py:106} INFO - The jars for the packages stored in: /home/airflow/.ivy2.5.2/jars
+[2026-12-14T23:33:49.905+0000] {subprocess.py:106} INFO - org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
+[2026-12-14T23:33:49.906+0000] {subprocess.py:106} INFO - org.postgresql#postgresql added as a dependency
+[2026-12-14T23:33:49.907+0000] {subprocess.py:106} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-054d6255-15bd-43a9-994e-6a2265445ff7;1.0
+[2026-12-14T23:33:49.908+0000] {subprocess.py:106} INFO - 	confs: [default]
+[2026-12-14T23:33:50.449+0000] {subprocess.py:106} INFO - 	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.3.0 in central
+[2026-12-14T23:33:50.761+0000] {subprocess.py:106} INFO - 	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.3.0 in central
+[2026-12-14T23:33:50.870+0000] {subprocess.py:106} INFO - 	found org.apache.kafka#kafka-clients;3.9.2 in central
+[2026-12-14T23:33:51.116+0000] {subprocess.py:106} INFO - 	found at.yawk.lz4#lz4-java;1.11.0 in central
+[2026-12-14T23:33:51.275+0000] {subprocess.py:106} INFO - 	found org.xerial.snappy#snappy-java;1.1.10.8 in central
+[2026-12-14T23:33:51.423+0000] {subprocess.py:106} INFO - 	found org.slf4j#slf4j-api;2.0.17 in central
+[2026-12-14T23:33:51.521+0000] {subprocess.py:106} INFO - 	found org.apache.hadoop#hadoop-client-runtime;3.5.0 in central
+[2026-12-14T23:33:51.616+0000] {subprocess.py:106} INFO - 	found org.apache.hadoop#hadoop-client-api;3.5.0 in central
+[2026-12-14T23:33:51.677+0000] {subprocess.py:106} INFO - 	found com.google.code.findbugs#jsr305;3.0.0 in central
+[2026-12-14T23:33:51.714+0000] {subprocess.py:106} INFO - 	found org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 in central
+[2026-12-14T23:33:51.752+0000] {subprocess.py:106} INFO - 	found org.apache.commons#commons-pool2;2.13.1 in central
+[2026-12-14T23:33:51.802+0000] {subprocess.py:106} INFO - 	found org.postgresql#postgresql;42.6.0 in central
+[2026-12-14T23:33:51.834+0000] {subprocess.py:106} INFO - 	found org.checkerframework#checker-qual;3.31.0 in central
+[2026-12-14T23:33:51.905+0000] {subprocess.py:106} INFO - :: resolution report :: resolve 1953ms :: artifacts dl 44ms
+[2026-12-14T23:33:51.930+0000] {subprocess.py:106} INFO - 	:: modules in use:
+[2026-12-14T23:33:51.935+0000] {subprocess.py:106} INFO - 	at.yawk.lz4#lz4-java;1.11.0 from central in [default]
+[2026-12-14T23:33:51.948+0000] {subprocess.py:106} INFO - 	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+[2026-12-14T23:33:51.958+0000] {subprocess.py:106} INFO - 	org.apache.commons#commons-pool2;2.13.1 from central in [default]
+[2026-12-14T23:33:51.963+0000] {subprocess.py:106} INFO - 	org.apache.hadoop#hadoop-client-api;3.5.0 from central in [default]
+[2026-12-14T23:33:51.968+0000] {subprocess.py:106} INFO - 	org.apache.hadoop#hadoop-client-runtime;3.5.0 from central in [default]
+[2026-12-14T23:33:51.973+0000] {subprocess.py:106} INFO - 	org.apache.kafka#kafka-clients;3.9.2 from central in [default]
+[2026-12-14T23:33:51.976+0000] {subprocess.py:106} INFO - 	org.apache.spark#spark-sql-kafka-0-10_2.13;4.3.0 from central in [default]
+[2026-12-14T23:33:51.978+0000] {subprocess.py:106} INFO - 	org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.3.0 from central in [default]
+[2026-12-14T23:33:51.981+0000] {subprocess.py:106} INFO - 	org.checkerframework#checker-qual;3.31.0 from central in [default]
+[2026-12-14T23:33:51.986+0000] {subprocess.py:106} INFO - 	org.postgresql#postgresql;42.6.0 from central in [default]
+[2026-12-14T23:33:51.988+0000] {subprocess.py:106} INFO - 	org.scala-lang.modules#scala-parallel-collections_2.13;1.2.0 from central in [default]
+[2026-12-14T23:33:51.989+0000] {subprocess.py:106} INFO - 	org.slf4j#slf4j-api;2.0.17 from central in [default]
+[2026-12-14T23:33:51.992+0000] {subprocess.py:106} INFO - 	org.xerial.snappy#snappy-java;1.1.10.8 from central in [default]
+[2026-12-14T23:33:51.998+0000] {subprocess.py:106} INFO - 	---------------------------------------------------------------------
+[2026-12-14T23:33:52.003+0000] {subprocess.py:106} INFO - 	|                  |            modules            ||   artifacts   |
+[2026-12-14T23:33:52.005+0000] {subprocess.py:106} INFO - 	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-12-14T23:33:52.011+0000] {subprocess.py:106} INFO - 	---------------------------------------------------------------------
+[2026-12-14T23:33:52.015+0000] {subprocess.py:106} INFO - 	|      default     |   13  |   0   |   0   |   0   ||   13  |   0   |
+[2026-12-14T23:33:52.037+0000] {subprocess.py:106} INFO - 	---------------------------------------------------------------------
+[2026-12-14T23:33:52.048+0000] {subprocess.py:106} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-054d6255-15bd-43a9-994e-6a2265445ff7
+[2026-12-14T23:33:52.058+0000] {subprocess.py:106} INFO - 	confs: [default]
+[2026-12-14T23:33:52.065+0000] {subprocess.py:106} INFO - 	0 artifacts copied, 13 already retrieved (0kB/46ms)
+[2026-12-14T23:33:52.977+0000] {subprocess.py:106} INFO - 26/12/14 23:33:52 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-12-14T23:33:53.693+0000] {subprocess.py:106} INFO - Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+[2026-12-14T23:33:53.696+0000] {subprocess.py:106} INFO - Setting default log level to "WARN".
+[2026-12-14T23:33:53.699+0000] {subprocess.py:106} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2026-12-14T23:34:27.650+0000] {subprocess.py:106} INFO - [Stage 0:>                                                          (0 + 6) / 6][Stage 0:=================================================>         (5 + 1) / 6]                                                                                [Stage 2:>                                                          (0 + 6) / 6][Stage 2:=============================>                             (3 + 3) / 6][Stage 2:=======================================>                   (4 + 2) / 6][Stage 3:=====>                                                  (21 + 8) / 200][Stage 3:========>                                               (32 + 8) / 200][Stage 3:===========>                                            (42 + 8) / 200][Stage 3:================>                                       (58 + 9) / 200][Stage 3:======================>                                 (80 + 9) / 200][Stage 3:===========================>                           (100 + 7) / 200][Stage 3:============================>                          (105 + 9) / 200][Stage 3:=================================>                     (120 + 8) / 200][Stage 3:=================================>                    (125 + 10) / 200][Stage 3:======================================>                (140 + 8) / 200][Stage 3:========================================>             (151 + 10) / 200][Stage 3:=============================================>         (167 + 8) / 200][Stage 3:=================================================>     (180 + 8) / 200][Stage 3:=====================================================> (193 + 7) / 200]                                                                                26/12/14 23:34:27 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[2026-12-14T23:34:32.247+0000] {subprocess.py:106} INFO - [Stage 5:>                                                          (0 + 6) / 6][Stage 5:===================>                                       (2 + 4) / 6][Stage 6:==>                                                      (9 + 9) / 200][Stage 6:====>                                                   (16 + 8) / 200][Stage 6:=====>                                                  (19 + 8) / 200][Stage 6:=======>                                                (25 + 8) / 200][Stage 6:===========>                                            (41 + 9) / 200][Stage 6:================>                                       (59 + 9) / 200][Stage 6:===================>                                   (70 + 10) / 200][Stage 6:==========================>                             (93 + 8) / 200][Stage 6:==============================>                        (112 + 8) / 200][Stage 6:=================================>                    (125 + 10) / 200][Stage 6:==========================================>            (153 + 8) / 200][Stage 6:==================================================>    (182 + 8) / 200]                                                                                2026-12-14 23:34:32,246 [INFO] 36 lignes → airsense_processed_data
+[2026-12-14T23:34:40.067+0000] {subprocess.py:106} INFO - [Stage 9:>                                                          (0 + 6) / 6][Stage 10:===========>                                           (42 + 8) / 200][Stage 10:==============>                                        (54 + 8) / 200][Stage 10:===================>                                  (71 + 11) / 200][Stage 10:========================>                             (90 + 11) / 200][Stage 10:================================>                     (120 + 8) / 200][Stage 10:======================================>               (142 + 8) / 200][Stage 10:============================================>         (166 + 8) / 200][Stage 10:===================================================>  (192 + 8) / 200]                                                                                [Stage 12:>                                                         (0 + 6) / 6][Stage 12:=============================>                            (3 + 3) / 6][Stage 13:=====>                                                 (20 + 8) / 200][Stage 13:=========>                                             (34 + 8) / 200][Stage 13:================>                                      (61 + 9) / 200][Stage 13:=======================>                               (87 + 8) / 200][Stage 13:===========================>                          (102 + 8) / 200][Stage 13:==================================>                  (132 + 10) / 200][Stage 13:===========================================>          (161 + 8) / 200][Stage 13:===================================================>  (190 + 8) / 200]                                                                                2026-12-14 23:34:40,066 [INFO] 36 lignes → airsense_metrics
+[2026-12-14T23:34:40.553+0000] {subprocess.py:106} INFO - 2026-12-14 23:34:40,552 [INFO] Closing down clientserver connection
+[2026-12-14T23:34:41.664+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-14T23:34:41.737+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-14T23:34:41.739+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=airsense_etl_pipeline, task_id=save_to_postgresql, run_id=manual__2026-12-14T23:26:08.170827+00:00, execution_date=20261214T232608, start_date=20261214T233343, end_date=20261214T233441
+[2026-12-14T23:34:41.837+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-14T23:34:41.880+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-14T23:34:41.889+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
