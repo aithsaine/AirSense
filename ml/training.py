@@ -199,8 +199,9 @@ def run_experiment(
 
         # Log model
         mlflow.sklearn.log_model(
-            sk_model=pipeline,
-            artifact_path="model"
+    sk_model=pipeline,
+    name="model",
+    skops_trusted_types=["numpy.dtype"]
         )
 
         print(f"\nModel: {model_name}")
