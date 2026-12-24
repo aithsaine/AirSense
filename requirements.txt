@@ -5,4 +5,5 @@ kafka-python
 psycopg2-binary
 apache-airflow
 pandas
-sklearn
+scikit-learn
+mlflow
