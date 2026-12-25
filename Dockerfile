@@ -1,17 +1,29 @@
-FROM apache/airflow:latest
+
+FROM apache/airflow:2.10.5-python3.11
+
 USER root
 
-# Installer Java (OpenJDK 17, compatible avec Spark 3.x/4.x)
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends openjdk-17-jre-headless && \
-    apt-get clean && rm -rf /var/lib/apt/lists/*
+    apt-get install -y --no-install-recommends \
+    openjdk-17-jre-headless \
+    curl && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 
-# Définir JAVA_HOME (chemin standard sur Debian)
 ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
-ENV PATH="$JAVA_HOME/bin:${PATH}"
+ENV PATH="${JAVA_HOME}/bin:${PATH}"
 
 USER airflow
 
-# Installer les dépendances Python
+ENV PIP_DEFAULT_TIMEOUT=300
+ENV PIP_RETRIES=10
+
 COPY requirements.txt /requirements.txt
-RUN pip install --no-cache-dir -r /requirements.txt
+
+RUN pip install --no-cache-dir \
+    --default-timeout=300 \
+    --retries=10 \
+    "apache-airflow==2.10.5" \
+    "apache-airflow-providers-postgres" \
+    -r /requirements.txt \
+    --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.11.txt"

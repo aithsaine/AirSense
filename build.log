@@ -1,0 +1,439 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+ Image airsense-airflow:2.10.5 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.17kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 740B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/apache/airflow:2.10.5-python3.11
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 115B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/apache/airflow:2.10.5-python3.11@sha256:b16e19f925ae0dcabaa2271b37212891ed68bf74e26c2db61f46dddd7d502937
+#5 resolve docker.io/apache/airflow:2.10.5-python3.11@sha256:b16e19f925ae0dcabaa2271b37212891ed68bf74e26c2db61f46dddd7d502937 0.0s done
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 38B done
+#6 DONE 0.0s
+
+#7 [2/4] RUN apt-get update &&     apt-get install -y --no-install-recommends     openjdk-17-jre-headless     curl &&     apt-get clean &&     rm -rf /var/lib/apt/lists/*
+#7 14.06 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#7 14.21 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#7 14.26 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#7 14.33 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#7 16.30 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#7 16.30 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [388 kB]
+#7 19.92 Ign:8 https://packages.microsoft.com/debian/12/prod bookworm InRelease
+#7 20.29 Ign:9 https://apt.postgresql.org/pub/repos/apt bookworm-pgdg InRelease
+#7 20.29 Ign:10 https://download.docker.com/linux/debian bookworm InRelease
+#7 30.95 Ign:8 https://packages.microsoft.com/debian/12/prod bookworm InRelease
+#7 31.31 Ign:9 https://apt.postgresql.org/pub/repos/apt bookworm-pgdg InRelease
+#7 31.31 Ign:10 https://download.docker.com/linux/debian bookworm InRelease
+#7 34.81 Get:10 https://download.docker.com/linux/debian bookworm InRelease [46.6 kB]
+#7 34.94 Get:11 https://download.docker.com/linux/debian bookworm/stable amd64 Packages [91.1 kB]
+#7 42.58 Get:9 https://apt.postgresql.org/pub/repos/apt bookworm-pgdg InRelease [189 kB]
+#7 42.91 Get:12 https://apt.postgresql.org/pub/repos/apt bookworm-pgdg/main arm64 Packages [1306 kB]
+#7 42.97 Ign:8 https://packages.microsoft.com/debian/12/prod bookworm InRelease
+#7 43.20 Get:13 https://apt.postgresql.org/pub/repos/apt bookworm-pgdg/main amd64 Packages [1319 kB]
+#7 58.66 Ign:7 https://mirror.marwan.ma/mariadb/mariadb-10.11.20/repo/debian bookworm InRelease
+#7 61.31 Err:8 https://packages.microsoft.com/debian/12/prod bookworm InRelease
+#7 61.31   Temporary failure resolving 'packages.microsoft.com'
+#7 69.68 Ign:7 https://mirror.marwan.ma/mariadb/mariadb-10.11.20/repo/debian bookworm InRelease
+#7 81.72 Ign:7 https://mirror.marwan.ma/mariadb/mariadb-10.11.20/repo/debian bookworm InRelease
+#7 87.85 Get:7 https://mirror.marwan.ma/mariadb/mariadb-10.11.20/repo/debian bookworm InRelease [15.6 kB]
+#7 88.02 Get:14 https://mirror.marwan.ma/mariadb/mariadb-10.11.20/repo/debian bookworm/main amd64 Packages [34.3 kB]
+#7 88.06 Get:15 https://mirror.marwan.ma/mariadb/mariadb-10.11.20/repo/debian bookworm/main arm64 Packages [30.1 kB]
+#7 88.09 Fetched 12.5 MB in 1min 28s (142 kB/s)
+#7 88.09 Reading package lists...
+#7 88.63 W: Failed to fetch https://packages.microsoft.com/debian/12/prod/dists/bookworm/InRelease  Temporary failure resolving 'packages.microsoft.com'
+#7 88.63 W: Some index files failed to download. They have been ignored, or old ones used instead.
+#7 88.64 Reading package lists...
+#7 89.16 Building dependency tree...
+#7 89.29 Reading state information...
+#7 89.45 The following additional packages will be installed:
+#7 89.45   ca-certificates-java fontconfig-config fonts-dejavu-core java-common
+#7 89.45   libasound2 libasound2-data libavahi-client3 libavahi-common-data
+#7 89.45   libavahi-common3 libcups2 libcurl4 libdbus-1-3 libfontconfig1 libfreetype6
+#7 89.45   libglib2.0-0 libgraphite2-3 libharfbuzz0b libjpeg62-turbo liblcms2-2
+#7 89.45   libnspr4 libnss3 libpcsclite1 libpng16-16
+#7 89.46 Suggested packages:
+#7 89.46   default-jre libasound2-plugins alsa-utils cups-common low-memory-monitor
+#7 89.46   liblcms2-utils pcscd libnss-mdns fonts-dejavu-extra fonts-ipafont-gothic
+#7 89.46   fonts-ipafont-mincho fonts-wqy-microhei | fonts-wqy-zenhei fonts-indic
+#7 89.46 Recommended packages:
+#7 89.46   alsa-ucm-conf alsa-topology-conf dbus libglib2.0-data shared-mime-info
+#7 89.46   xdg-user-dirs
+#7 89.52 The following NEW packages will be installed:
+#7 89.52   ca-certificates-java fontconfig-config fonts-dejavu-core java-common
+#7 89.52   libasound2 libasound2-data libavahi-client3 libavahi-common-data
+#7 89.52   libavahi-common3 libcups2 libdbus-1-3 libfontconfig1 libfreetype6
+#7 89.52   libglib2.0-0 libgraphite2-3 libharfbuzz0b libjpeg62-turbo liblcms2-2
+#7 89.52   libnspr4 libnss3 libpcsclite1 libpng16-16 openjdk-17-jre-headless
+#7 89.52 The following packages will be upgraded:
+#7 89.52   curl libcurl4
+#7 109.6 2 upgraded, 23 newly installed, 0 to remove and 108 not upgraded.
+#7 109.6 Need to get 53.4 MB of archives.
+#7 109.6 After this operation, 215 MB of additional disk space will be used.
+#7 109.6 Ign:1 http://deb.debian.org/debian bookworm/main amd64 ca-certificates-java all 20230710~deb12u1
+#7 117.6 Get:2 http://deb.debian.org/debian bookworm/main amd64 curl amd64 7.88.1-10+deb12u15 [316 kB]
+#7 117.8 Get:3 http://deb.debian.org/debian bookworm/main amd64 libcurl4 amd64 7.88.1-10+deb12u15 [392 kB]
+#7 117.9 Get:4 http://deb.debian.org/debian bookworm/main amd64 fonts-dejavu-core all 2.37-6 [1068 kB]
+#7 118.0 Get:5 http://deb.debian.org/debian bookworm/main amd64 fontconfig-config amd64 2.14.1-4 [315 kB]
+#7 118.0 Get:6 http://deb.debian.org/debian bookworm/main amd64 java-common all 0.74 [6388 B]
+#7 118.0 Get:7 http://deb.debian.org/debian bookworm/main amd64 libasound2-data all 1.2.8-1 [20.5 kB]
+#7 118.0 Get:8 http://deb.debian.org/debian bookworm/main amd64 libasound2 amd64 1.2.8-1+b1 [362 kB]
+#7 118.1 Get:9 http://deb.debian.org/debian bookworm/main amd64 libavahi-common-data amd64 0.8-10+deb12u1 [107 kB]
+#7 118.1 Get:10 http://deb.debian.org/debian bookworm/main amd64 libavahi-common3 amd64 0.8-10+deb12u1 [42.1 kB]
+#7 118.1 Get:11 http://deb.debian.org/debian-security bookworm-security/main amd64 libdbus-1-3 amd64 1.14.10-1~deb12u2 [202 kB]
+#7 118.1 Get:12 http://deb.debian.org/debian bookworm/main amd64 libavahi-client3 amd64 0.8-10+deb12u1 [45.8 kB]
+#7 118.1 Get:13 http://deb.debian.org/debian-security bookworm-security/main amd64 libcups2 amd64 2.4.2-3+deb12u11 [246 kB]
+#7 118.2 Get:14 http://deb.debian.org/debian-security bookworm-security/main amd64 libpng16-16 amd64 1.6.39-2+deb12u6 [277 kB]
+#7 118.2 Get:15 http://deb.debian.org/debian bookworm/main amd64 libfreetype6 amd64 2.12.1+dfsg-5+deb12u4 [398 kB]
+#7 118.3 Get:16 http://deb.debian.org/debian bookworm/main amd64 libfontconfig1 amd64 2.14.1-4 [386 kB]
+#7 118.3 Get:17 http://deb.debian.org/debian bookworm/main amd64 libglib2.0-0 amd64 2.74.6-2+deb12u9 [1403 kB]
+#7 118.6 Get:18 http://deb.debian.org/debian bookworm/main amd64 libgraphite2-3 amd64 1.3.14-1+deb12u1 [74.6 kB]
+#7 118.6 Get:19 http://deb.debian.org/debian bookworm/main amd64 libharfbuzz0b amd64 6.0.0+dfsg-3 [1945 kB]
+#7 118.8 Get:20 http://deb.debian.org/debian bookworm/main amd64 libjpeg62-turbo amd64 1:2.1.5-2 [166 kB]
+#7 118.9 Get:21 http://deb.debian.org/debian bookworm/main amd64 liblcms2-2 amd64 2.14-2+deb12u1 [154 kB]
+#7 118.9 Get:22 http://deb.debian.org/debian bookworm/main amd64 libnspr4 amd64 2:4.35-1 [113 kB]
+#7 119.0 Get:23 http://deb.debian.org/debian-security bookworm-security/main amd64 libnss3 amd64 2:3.87.1-1+deb12u4 [1331 kB]
+#7 119.2 Get:24 http://deb.debian.org/debian bookworm/main amd64 libpcsclite1 amd64 1.9.9-2 [49.7 kB]
+#7 119.2 Get:25 http://deb.debian.org/debian-security bookworm-security/main amd64 openjdk-17-jre-headless amd64 17.0.21.1+2-1~deb12u1 [44.0 MB]
+#7 130.4 Get:1 http://deb.debian.org/debian bookworm/main amd64 ca-certificates-java all 20230710~deb12u1 [11.9 kB]
+#7 131.1 Preconfiguring packages ...
+#7 131.2 Fetched 53.4 MB in 41s (1308 kB/s)
+#7 131.2 Selecting previously unselected package ca-certificates-java.
+#7 131.2 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 12145 files and directories currently installed.)
+#7 131.2 Preparing to unpack .../00-ca-certificates-java_20230710~deb12u1_all.deb ...
+#7 131.3 Unpacking ca-certificates-java (20230710~deb12u1) ...
+#7 131.3 Preparing to unpack .../01-curl_7.88.1-10+deb12u15_amd64.deb ...
+#7 131.3 Unpacking curl (7.88.1-10+deb12u15) over (7.88.1-10+deb12u8) ...
+#7 131.4 Preparing to unpack .../02-libcurl4_7.88.1-10+deb12u15_amd64.deb ...
+#7 131.4 Unpacking libcurl4:amd64 (7.88.1-10+deb12u15) over (7.88.1-10+deb12u8) ...
+#7 131.5 Selecting previously unselected package fonts-dejavu-core.
+#7 131.5 Preparing to unpack .../03-fonts-dejavu-core_2.37-6_all.deb ...
+#7 131.5 Unpacking fonts-dejavu-core (2.37-6) ...
+#7 131.6 Selecting previously unselected package fontconfig-config.
+#7 131.6 Preparing to unpack .../04-fontconfig-config_2.14.1-4_amd64.deb ...
+#7 131.8 Unpacking fontconfig-config (2.14.1-4) ...
+#7 131.8 Selecting previously unselected package java-common.
+#7 131.8 Preparing to unpack .../05-java-common_0.74_all.deb ...
+#7 131.8 Unpacking java-common (0.74) ...
+#7 131.9 Selecting previously unselected package libasound2-data.
+#7 131.9 Preparing to unpack .../06-libasound2-data_1.2.8-1_all.deb ...
+#7 131.9 Unpacking libasound2-data (1.2.8-1) ...
+#7 131.9 Selecting previously unselected package libasound2:amd64.
+#7 131.9 Preparing to unpack .../07-libasound2_1.2.8-1+b1_amd64.deb ...
+#7 131.9 Unpacking libasound2:amd64 (1.2.8-1+b1) ...
+#7 132.0 Selecting previously unselected package libavahi-common-data:amd64.
+#7 132.0 Preparing to unpack .../08-libavahi-common-data_0.8-10+deb12u1_amd64.deb ...
+#7 132.0 Unpacking libavahi-common-data:amd64 (0.8-10+deb12u1) ...
+#7 132.0 Selecting previously unselected package libavahi-common3:amd64.
+#7 132.0 Preparing to unpack .../09-libavahi-common3_0.8-10+deb12u1_amd64.deb ...
+#7 132.0 Unpacking libavahi-common3:amd64 (0.8-10+deb12u1) ...
+#7 132.1 Selecting previously unselected package libdbus-1-3:amd64.
+#7 132.1 Preparing to unpack .../10-libdbus-1-3_1.14.10-1~deb12u2_amd64.deb ...
+#7 132.1 Unpacking libdbus-1-3:amd64 (1.14.10-1~deb12u2) ...
+#7 132.1 Selecting previously unselected package libavahi-client3:amd64.
+#7 132.1 Preparing to unpack .../11-libavahi-client3_0.8-10+deb12u1_amd64.deb ...
+#7 132.1 Unpacking libavahi-client3:amd64 (0.8-10+deb12u1) ...
+#7 132.2 Selecting previously unselected package libcups2:amd64.
+#7 132.2 Preparing to unpack .../12-libcups2_2.4.2-3+deb12u11_amd64.deb ...
+#7 132.2 Unpacking libcups2:amd64 (2.4.2-3+deb12u11) ...
+#7 132.2 Selecting previously unselected package libpng16-16:amd64.
+#7 132.2 Preparing to unpack .../13-libpng16-16_1.6.39-2+deb12u6_amd64.deb ...
+#7 132.2 Unpacking libpng16-16:amd64 (1.6.39-2+deb12u6) ...
+#7 132.3 Selecting previously unselected package libfreetype6:amd64.
+#7 132.3 Preparing to unpack .../14-libfreetype6_2.12.1+dfsg-5+deb12u4_amd64.deb ...
+#7 132.3 Unpacking libfreetype6:amd64 (2.12.1+dfsg-5+deb12u4) ...
+#7 132.3 Selecting previously unselected package libfontconfig1:amd64.
+#7 132.3 Preparing to unpack .../15-libfontconfig1_2.14.1-4_amd64.deb ...
+#7 132.3 Unpacking libfontconfig1:amd64 (2.14.1-4) ...
+#7 132.4 Selecting previously unselected package libglib2.0-0:amd64.
+#7 132.4 Preparing to unpack .../16-libglib2.0-0_2.74.6-2+deb12u9_amd64.deb ...
+#7 132.4 Unpacking libglib2.0-0:amd64 (2.74.6-2+deb12u9) ...
+#7 132.5 Selecting previously unselected package libgraphite2-3:amd64.
+#7 132.5 Preparing to unpack .../17-libgraphite2-3_1.3.14-1+deb12u1_amd64.deb ...
+#7 132.5 Unpacking libgraphite2-3:amd64 (1.3.14-1+deb12u1) ...
+#7 132.6 Selecting previously unselected package libharfbuzz0b:amd64.
+#7 132.6 Preparing to unpack .../18-libharfbuzz0b_6.0.0+dfsg-3_amd64.deb ...
+#7 132.6 Unpacking libharfbuzz0b:amd64 (6.0.0+dfsg-3) ...
+#7 132.6 Selecting previously unselected package libjpeg62-turbo:amd64.
+#7 132.6 Preparing to unpack .../19-libjpeg62-turbo_1%3a2.1.5-2_amd64.deb ...
+#7 132.6 Unpacking libjpeg62-turbo:amd64 (1:2.1.5-2) ...
+#7 132.7 Selecting previously unselected package liblcms2-2:amd64.
+#7 132.7 Preparing to unpack .../20-liblcms2-2_2.14-2+deb12u1_amd64.deb ...
+#7 132.7 Unpacking liblcms2-2:amd64 (2.14-2+deb12u1) ...
+#7 132.7 Selecting previously unselected package libnspr4:amd64.
+#7 132.7 Preparing to unpack .../21-libnspr4_2%3a4.35-1_amd64.deb ...
+#7 132.7 Unpacking libnspr4:amd64 (2:4.35-1) ...
+#7 132.8 Selecting previously unselected package libnss3:amd64.
+#7 132.8 Preparing to unpack .../22-libnss3_2%3a3.87.1-1+deb12u4_amd64.deb ...
+#7 132.8 Unpacking libnss3:amd64 (2:3.87.1-1+deb12u4) ...
+#7 132.9 Selecting previously unselected package libpcsclite1:amd64.
+#7 132.9 Preparing to unpack .../23-libpcsclite1_1.9.9-2_amd64.deb ...
+#7 132.9 Unpacking libpcsclite1:amd64 (1.9.9-2) ...
+#7 133.0 Selecting previously unselected package openjdk-17-jre-headless:amd64.
+#7 133.0 Preparing to unpack .../24-openjdk-17-jre-headless_17.0.21.1+2-1~deb12u1_amd64.deb ...
+#7 133.0 Unpacking openjdk-17-jre-headless:amd64 (17.0.21.1+2-1~deb12u1) ...
+#7 134.2 Setting up libgraphite2-3:amd64 (1.3.14-1+deb12u1) ...
+#7 134.2 Setting up liblcms2-2:amd64 (2.14-2+deb12u1) ...
+#7 134.3 Setting up java-common (0.74) ...
+#7 134.3 Setting up libglib2.0-0:amd64 (2.74.6-2+deb12u9) ...
+#7 134.3 No schema files found: doing nothing.
+#7 134.3 Setting up libasound2-data (1.2.8-1) ...
+#7 134.3 Setting up libjpeg62-turbo:amd64 (1:2.1.5-2) ...
+#7 134.3 Setting up libnspr4:amd64 (2:4.35-1) ...
+#7 134.3 Setting up libavahi-common-data:amd64 (0.8-10+deb12u1) ...
+#7 134.3 Setting up libdbus-1-3:amd64 (1.14.10-1~deb12u2) ...
+#7 134.3 Setting up libpng16-16:amd64 (1.6.39-2+deb12u6) ...
+#7 134.4 Setting up fonts-dejavu-core (2.37-6) ...
+#7 134.4 Setting up libpcsclite1:amd64 (1.9.9-2) ...
+#7 134.4 Setting up libasound2:amd64 (1.2.8-1+b1) ...
+#7 134.4 Setting up libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#7 134.4 Setting up curl (7.88.1-10+deb12u15) ...
+#7 134.4 Setting up ca-certificates-java (20230710~deb12u1) ...
+#7 134.5 No JRE found. Skipping Java certificates setup.
+#7 134.5 Setting up fontconfig-config (2.14.1-4) ...
+#7 134.7 Setting up libavahi-common3:amd64 (0.8-10+deb12u1) ...
+#7 134.7 Setting up libnss3:amd64 (2:3.87.1-1+deb12u4) ...
+#7 134.7 Setting up libfreetype6:amd64 (2.12.1+dfsg-5+deb12u4) ...
+#7 134.8 Setting up libharfbuzz0b:amd64 (6.0.0+dfsg-3) ...
+#7 134.8 Setting up libfontconfig1:amd64 (2.14.1-4) ...
+#7 134.8 Setting up libavahi-client3:amd64 (0.8-10+deb12u1) ...
+#7 134.8 Setting up libcups2:amd64 (2.4.2-3+deb12u11) ...
+#7 134.8 Setting up openjdk-17-jre-headless:amd64 (17.0.21.1+2-1~deb12u1) ...
+#7 134.9 update-alternatives: using /usr/lib/jvm/java-17-openjdk-amd64/bin/java to provide /usr/bin/java (java) in auto mode
+#7 134.9 update-alternatives: using /usr/lib/jvm/java-17-openjdk-amd64/bin/jpackage to provide /usr/bin/jpackage (jpackage) in auto mode
+#7 134.9 update-alternatives: using /usr/lib/jvm/java-17-openjdk-amd64/bin/keytool to provide /usr/bin/keytool (keytool) in auto mode
+#7 134.9 update-alternatives: using /usr/lib/jvm/java-17-openjdk-amd64/bin/rmiregistry to provide /usr/bin/rmiregistry (rmiregistry) in auto mode
+#7 134.9 update-alternatives: using /usr/lib/jvm/java-17-openjdk-amd64/lib/jexec to provide /usr/bin/jexec (jexec) in auto mode
+#7 135.0 Processing triggers for libc-bin (2.36-9+deb12u9) ...
+#7 135.2 Processing triggers for ca-certificates-java (20230710~deb12u1) ...
+#7 135.5 Adding debian:ACCVRAIZ1.pem
+#7 135.5 Adding debian:AC_RAIZ_FNMT-RCM.pem
+#7 135.6 Adding debian:AC_RAIZ_FNMT-RCM_SERVIDORES_SEGUROS.pem
+#7 135.6 Adding debian:ANF_Secure_Server_Root_CA.pem
+#7 135.6 Adding debian:Actalis_Authentication_Root_CA.pem
+#7 135.6 Adding debian:AffirmTrust_Commercial.pem
+#7 135.6 Adding debian:AffirmTrust_Networking.pem
+#7 135.6 Adding debian:AffirmTrust_Premium.pem
+#7 135.6 Adding debian:AffirmTrust_Premium_ECC.pem
+#7 135.6 Adding debian:Amazon_Root_CA_1.pem
+#7 135.6 Adding debian:Amazon_Root_CA_2.pem
+#7 135.6 Adding debian:Amazon_Root_CA_3.pem
+#7 135.6 Adding debian:Amazon_Root_CA_4.pem
+#7 135.6 Adding debian:Atos_TrustedRoot_2011.pem
+#7 135.6 Adding debian:Autoridad_de_Certificacion_Firmaprofesional_CIF_A62634068.pem
+#7 135.6 Adding debian:Autoridad_de_Certificacion_Firmaprofesional_CIF_A62634068_2.pem
+#7 135.6 Adding debian:Baltimore_CyberTrust_Root.pem
+#7 135.6 Adding debian:Buypass_Class_2_Root_CA.pem
+#7 135.6 Adding debian:Buypass_Class_3_Root_CA.pem
+#7 135.6 Adding debian:CA_Disig_Root_R2.pem
+#7 135.6 Adding debian:CFCA_EV_ROOT.pem
+#7 135.6 Adding debian:COMODO_Certification_Authority.pem
+#7 135.6 Adding debian:COMODO_ECC_Certification_Authority.pem
+#7 135.6 Adding debian:COMODO_RSA_Certification_Authority.pem
+#7 135.6 Adding debian:Certainly_Root_E1.pem
+#7 135.6 Adding debian:Certainly_Root_R1.pem
+#7 135.6 Adding debian:Certigna.pem
+#7 135.6 Adding debian:Certigna_Root_CA.pem
+#7 135.6 Adding debian:Certum_EC-384_CA.pem
+#7 135.6 Adding debian:Certum_Trusted_Network_CA.pem
+#7 135.6 Adding debian:Certum_Trusted_Network_CA_2.pem
+#7 135.6 Adding debian:Certum_Trusted_Root_CA.pem
+#7 135.6 Adding debian:Comodo_AAA_Services_root.pem
+#7 135.6 Adding debian:D-TRUST_BR_Root_CA_1_2020.pem
+#7 135.6 Adding debian:D-TRUST_EV_Root_CA_1_2020.pem
+#7 135.6 Adding debian:D-TRUST_Root_Class_3_CA_2_2009.pem
+#7 135.6 Adding debian:D-TRUST_Root_Class_3_CA_2_EV_2009.pem
+#7 135.6 Adding debian:DigiCert_Assured_ID_Root_CA.pem
+#7 135.6 Adding debian:DigiCert_Assured_ID_Root_G2.pem
+#7 135.6 Adding debian:DigiCert_Assured_ID_Root_G3.pem
+#7 135.6 Adding debian:DigiCert_Global_Root_CA.pem
+#7 135.6 Adding debian:DigiCert_Global_Root_G2.pem
+#7 135.6 Adding debian:DigiCert_Global_Root_G3.pem
+#7 135.6 Adding debian:DigiCert_High_Assurance_EV_Root_CA.pem
+#7 135.6 Adding debian:DigiCert_TLS_ECC_P384_Root_G5.pem
+#7 135.6 Adding debian:DigiCert_TLS_RSA4096_Root_G5.pem
+#7 135.6 Adding debian:DigiCert_Trusted_Root_G4.pem
+#7 135.6 Adding debian:E-Tugra_Certification_Authority.pem
+#7 135.6 Adding debian:E-Tugra_Global_Root_CA_ECC_v3.pem
+#7 135.6 Adding debian:E-Tugra_Global_Root_CA_RSA_v3.pem
+#7 135.6 Adding debian:Entrust.net_Premium_2048_Secure_Server_CA.pem
+#7 135.6 Adding debian:Entrust_Root_Certification_Authority.pem
+#7 135.6 Adding debian:Entrust_Root_Certification_Authority_-_EC1.pem
+#7 135.7 Adding debian:Entrust_Root_Certification_Authority_-_G2.pem
+#7 135.7 Adding debian:Entrust_Root_Certification_Authority_-_G4.pem
+#7 135.7 Adding debian:GDCA_TrustAUTH_R5_ROOT.pem
+#7 135.7 Adding debian:GLOBALTRUST_2020.pem
+#7 135.7 Adding debian:GTS_Root_R1.pem
+#7 135.7 Adding debian:GTS_Root_R2.pem
+#7 135.7 Adding debian:GTS_Root_R3.pem
+#7 135.7 Adding debian:GTS_Root_R4.pem
+#7 135.7 Adding debian:GlobalSign_ECC_Root_CA_-_R4.pem
+#7 135.7 Adding debian:GlobalSign_ECC_Root_CA_-_R5.pem
+#7 135.7 Adding debian:GlobalSign_Root_CA.pem
+#7 135.7 Adding debian:GlobalSign_Root_CA_-_R3.pem
+#7 135.7 Adding debian:GlobalSign_Root_CA_-_R6.pem
+#7 135.7 Adding debian:GlobalSign_Root_E46.pem
+#7 135.7 Adding debian:GlobalSign_Root_R46.pem
+#7 135.7 Adding debian:Go_Daddy_Class_2_CA.pem
+#7 135.7 Adding debian:Go_Daddy_Root_Certificate_Authority_-_G2.pem
+#7 135.7 Adding debian:HARICA_TLS_ECC_Root_CA_2021.pem
+#7 135.7 Adding debian:HARICA_TLS_RSA_Root_CA_2021.pem
+#7 135.7 Adding debian:Hellenic_Academic_and_Research_Institutions_ECC_RootCA_2015.pem
+#7 135.7 Adding debian:Hellenic_Academic_and_Research_Institutions_RootCA_2015.pem
+#7 135.7 Adding debian:HiPKI_Root_CA_-_G1.pem
+#7 135.7 Adding debian:Hongkong_Post_Root_CA_1.pem
+#7 135.7 Adding debian:Hongkong_Post_Root_CA_3.pem
+#7 135.7 Adding debian:ISRG_Root_X1.pem
+#7 135.7 Adding debian:ISRG_Root_X2.pem
+#7 135.7 Adding debian:IdenTrust_Commercial_Root_CA_1.pem
+#7 135.7 Adding debian:IdenTrust_Public_Sector_Root_CA_1.pem
+#7 135.7 Adding debian:Izenpe.com.pem
+#7 135.7 Adding debian:Microsec_e-Szigno_Root_CA_2009.pem
+#7 135.7 Adding debian:Microsoft_ECC_Root_Certificate_Authority_2017.pem
+#7 135.7 Adding debian:Microsoft_RSA_Root_Certificate_Authority_2017.pem
+#7 135.7 Adding debian:NAVER_Global_Root_Certification_Authority.pem
+#7 135.7 Adding debian:NetLock_Arany_=Class_Gold=_Főtanúsítvány.pem
+#7 135.7 Adding debian:OISTE_WISeKey_Global_Root_GB_CA.pem
+#7 135.7 Adding debian:OISTE_WISeKey_Global_Root_GC_CA.pem
+#7 135.7 Adding debian:QuoVadis_Root_CA_1_G3.pem
+#7 135.7 Adding debian:QuoVadis_Root_CA_2.pem
+#7 135.7 Adding debian:QuoVadis_Root_CA_2_G3.pem
+#7 135.7 Adding debian:QuoVadis_Root_CA_3.pem
+#7 135.7 Adding debian:QuoVadis_Root_CA_3_G3.pem
+#7 135.7 Adding debian:SSL.com_EV_Root_Certification_Authority_ECC.pem
+#7 135.7 Adding debian:SSL.com_EV_Root_Certification_Authority_RSA_R2.pem
+#7 135.7 Adding debian:SSL.com_Root_Certification_Authority_ECC.pem
+#7 135.7 Adding debian:SSL.com_Root_Certification_Authority_RSA.pem
+#7 135.7 Adding debian:SZAFIR_ROOT_CA2.pem
+#7 135.7 Adding debian:SecureSign_RootCA11.pem
+#7 135.7 Adding debian:SecureTrust_CA.pem
+#7 135.7 Adding debian:Secure_Global_CA.pem
+#7 135.7 Adding debian:Security_Communication_ECC_RootCA1.pem
+#7 135.7 Adding debian:Security_Communication_RootCA2.pem
+#7 135.7 Adding debian:Security_Communication_RootCA3.pem
+#7 135.7 Adding debian:Security_Communication_Root_CA.pem
+#7 135.7 Adding debian:Starfield_Class_2_CA.pem
+#7 135.7 Adding debian:Starfield_Root_Certificate_Authority_-_G2.pem
+#7 135.7 Adding debian:Starfield_Services_Root_Certificate_Authority_-_G2.pem
+#7 135.8 Adding debian:SwissSign_Gold_CA_-_G2.pem
+#7 135.8 Adding debian:SwissSign_Silver_CA_-_G2.pem
+#7 135.8 Adding debian:T-TeleSec_GlobalRoot_Class_2.pem
+#7 135.8 Adding debian:T-TeleSec_GlobalRoot_Class_3.pem
+#7 135.8 Adding debian:TUBITAK_Kamu_SM_SSL_Kok_Sertifikasi_-_Surum_1.pem
+#7 135.8 Adding debian:TWCA_Global_Root_CA.pem
+#7 135.8 Adding debian:TWCA_Root_Certification_Authority.pem
+#7 135.8 Adding debian:TeliaSonera_Root_CA_v1.pem
+#7 135.8 Adding debian:Telia_Root_CA_v2.pem
+#7 135.8 Adding debian:TrustCor_ECA-1.pem
+#7 135.8 Adding debian:TrustCor_RootCert_CA-1.pem
+#7 135.8 Adding debian:TrustCor_RootCert_CA-2.pem
+#7 135.8 Adding debian:Trustwave_Global_Certification_Authority.pem
+#7 135.8 Adding debian:Trustwave_Global_ECC_P256_Certification_Authority.pem
+#7 135.8 Adding debian:Trustwave_Global_ECC_P384_Certification_Authority.pem
+#7 135.8 Adding debian:TunTrust_Root_CA.pem
+#7 135.8 Adding debian:UCA_Extended_Validation_Root.pem
+#7 135.8 Adding debian:UCA_Global_G2_Root.pem
+#7 135.8 Adding debian:USERTrust_ECC_Certification_Authority.pem
+#7 135.8 Adding debian:USERTrust_RSA_Certification_Authority.pem
+#7 135.8 Adding debian:XRamp_Global_CA_Root.pem
+#7 135.8 Adding debian:certSIGN_ROOT_CA.pem
+#7 135.8 Adding debian:certSIGN_Root_CA_G2.pem
+#7 135.8 Adding debian:e-Szigno_Root_CA_2017.pem
+#7 135.8 Adding debian:ePKI_Root_Certification_Authority.pem
+#7 135.8 Adding debian:emSign_ECC_Root_CA_-_C3.pem
+#7 135.8 Adding debian:emSign_ECC_Root_CA_-_G3.pem
+#7 135.8 Adding debian:emSign_Root_CA_-_C1.pem
+#7 135.8 Adding debian:emSign_Root_CA_-_G1.pem
+#7 135.8 Adding debian:vTrus_ECC_Root_CA.pem
+#7 135.8 Adding debian:vTrus_Root_CA.pem
+#7 135.8 done.
+#7 DONE 136.3s
+
+#8 [3/4] COPY requirements.txt /requirements.txt
+#8 DONE 0.0s
+
+#9 [4/4] RUN pip install --no-cache-dir     --default-timeout=300     --retries=10     "apache-airflow==2.10.5"     "apache-airflow-providers-postgres"     -r /requirements.txt     --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.11.txt"
+#9 1.781 Requirement already satisfied: apache-airflow==2.10.5 in /home/airflow/.local/lib/python3.11/site-packages (2.10.5)
+#9 1.782 Requirement already satisfied: apache-airflow-providers-postgres in /home/airflow/.local/lib/python3.11/site-packages (6.0.0)
+#9 1.782 Requirement already satisfied: numpy==1.26.4 in /home/airflow/.local/lib/python3.11/site-packages (from -r /requirements.txt (line 2)) (1.26.4)
+#9 1.785 Requirement already satisfied: pandas==2.1.4 in /home/airflow/.local/lib/python3.11/site-packages (from -r /requirements.txt (line 3)) (2.1.4)
+#9 2.211 Collecting scikit-learn==1.6.1 (from -r /requirements.txt (line 4))
+#9 11.58   Downloading scikit_learn-1.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+#9 11.68 Collecting xgboost==2.1.4 (from -r /requirements.txt (line 5))
+#9 11.73   Downloading xgboost-2.1.4-py3-none-manylinux_2_28_x86_64.whl.metadata (2.1 kB)
+#9 11.74 Requirement already satisfied: psycopg2-binary==2.9.10 in /home/airflow/.local/lib/python3.11/site-packages (from -r /requirements.txt (line 6)) (2.9.10)
+#9 11.83 Collecting kafka-python==2.0.2 (from -r /requirements.txt (line 7))
+#9 11.98   Downloading kafka_python-2.0.2-py2.py3-none-any.whl.metadata (7.8 kB)
+#9 11.98 Requirement already satisfied: requests==2.32.3 in /home/airflow/.local/lib/python3.11/site-packages (from -r /requirements.txt (line 8)) (2.32.3)
+#9 11.98 Requirement already satisfied: python-dotenv==1.0.1 in /home/airflow/.local/lib/python3.11/site-packages (from -r /requirements.txt (line 9)) (1.0.1)
+#9 12.07 Collecting mlflow-skinny==2.19.0 (from -r /requirements.txt (line 10))
+#9 12.12   Downloading mlflow_skinny-2.19.0-py3-none-any.whl.metadata (31 kB)
+#9 12.21 ERROR: Cannot install pyspark==3.5.3 because these package versions have conflicting dependencies.
+#9 12.21 
+#9 12.21 The conflict is caused by:
+#9 12.21     The user requested pyspark==3.5.3
+#9 12.21     The user requested (constraint) pyspark==3.5.4
+#9 12.21 
+#9 12.21 To fix this you could try to:
+#9 12.21 1. loosen the range of package versions you've specified
+#9 12.21 2. remove package versions to allow pip to attempt to solve the dependency conflict
+#9 12.21 
+#9 12.54 
+#9 12.54 [notice] A new release of pip is available: 25.0 -> 26.3.1
+#9 12.54 [notice] To update, run: pip install --upgrade pip
+#9 12.54 ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+#9 ERROR: process "/bin/bash -o pipefail -o errexit -o nounset -o nolog -c pip install --no-cache-dir     --default-timeout=300     --retries=10     \"apache-airflow==2.10.5\"     \"apache-airflow-providers-postgres\"     -r /requirements.txt     --constraint \"https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.11.txt\"" did not complete successfully: exit code: 1
+------
+ > [4/4] RUN pip install --no-cache-dir     --default-timeout=300     --retries=10     "apache-airflow==2.10.5"     "apache-airflow-providers-postgres"     -r /requirements.txt     --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.11.txt":
+12.21     The user requested (constraint) pyspark==3.5.4
+12.21 
+12.21 To fix this you could try to:
+12.21 1. loosen the range of package versions you've specified
+12.21 2. remove package versions to allow pip to attempt to solve the dependency conflict
+12.21 
+12.54 
+12.54 [notice] A new release of pip is available: 25.0 -> 26.3.1
+12.54 [notice] To update, run: pip install --upgrade pip
+12.54 ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+------
+Dockerfile:23
+
+--------------------
+
+  22 |     
+
+  23 | >>> RUN pip install --no-cache-dir \
+
+  24 | >>>     --default-timeout=300 \
+
+  25 | >>>     --retries=10 \
+
+  26 | >>>     "apache-airflow==2.10.5" \
+
+  27 | >>>     "apache-airflow-providers-postgres" \
+
+  28 | >>>     -r /requirements.txt \
+
+  29 | >>>     --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.11.txt"
+
+  30 |     
+
+--------------------
+
+failed to solve: process "/bin/bash -o pipefail -o errexit -o nounset -o nolog -c pip install --no-cache-dir     --default-timeout=300     --retries=10     \"apache-airflow==2.10.5\"     \"apache-airflow-providers-postgres\"     -r /requirements.txt     --constraint \"https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.11.txt\"" did not complete successfully: exit code: 1
+
+
+
+View build details: docker-desktop://dashboard/build/default/default/or573kci04vv1fspcb7bo8ae4
+
