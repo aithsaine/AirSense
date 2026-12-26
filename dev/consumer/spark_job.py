@@ -1,20 +1,36 @@
 
 import logging
 import os
-import json
+import sys
+
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import (
-    from_json, col, to_timestamp, when, lit, to_json, struct,
-    explode, udf, window, avg,
-    max as spark_max, min as spark_min, count
+    from_json,
+    col,
+    to_timestamp,
+    when,
+    lit,
+    to_json,
+    struct,
+    explode,
+    window,
+    avg,
+    max as spark_max,
+    min as spark_min,
+    count
 )
 from pyspark.sql.types import (
-    StructType, StructField, StringType,
-    DoubleType, LongType, ArrayType
+    StructType,
+    StructField,
+    StringType,
+    DoubleType,
+    LongType,
+    ArrayType
 )
 
+
 # ============================================================
-# CONFIGURATION
+# 1. CONFIGURATION
 # ============================================================
 
 logging.basicConfig(
@@ -38,276 +54,443 @@ CHECKPOINT_BASE = os.getenv(
     "/opt/airflow/spark-checkpoints/consumer1"
 )
 
+# Limiter le nombre de partitions et la charge de Spark
+SHUFFLE_PARTITIONS = 8
+KAFKA_WRITE_PARTITIONS = 4
+
+# Limiter la quantité de données lues par micro-batch
+MAX_OFFSETS_PER_TRIGGER = 1000
+
+
 # ============================================================
-# SCHEMA DES DONNEES OPENAQ
+# 2. SCHEMA DU MESSAGE OPENAQ
 # ============================================================
 
-schema = StructType([
-    StructField("location", StructType([
-        StructField("id", LongType(), True),
-        StructField("name", StringType(), True),
-    ]), True),
+raw_schema = StructType([
 
-    StructField("sensors", ArrayType(StructType([
-        StructField("id", LongType(), True),
-        StructField("name", StringType(), True),
+    StructField(
+        "location",
+        StructType([
+            StructField("id", LongType(), True),
+            StructField("name", StringType(), True)
+        ]),
+        True
+    ),
 
-        StructField("parameter", StructType([
-            StructField("name", StringType(), True),
-            StructField("displayName", StringType(), True),
-            StructField("units", StringType(), True),
-        ]), True),
+    StructField(
+        "sensors",
+        ArrayType(
+            StructType([
 
-        StructField("summary", StructType([
-            StructField("min", DoubleType(), True),
-            StructField("max", DoubleType(), True),
-        ]), True),
+                StructField("id", LongType(), True),
+                StructField("name", StringType(), True),
 
-    ])), True),
+                StructField(
+                    "parameter",
+                    StructType([
+                        StructField("name", StringType(), True),
+                        StructField("displayName", StringType(), True),
+                        StructField("units", StringType(), True)
+                    ]),
+                    True
+                ),
 
-    # latest est supposé être une chaîne JSON
-    StructField("latest", StringType(), True),
+                StructField(
+                    "summary",
+                    StructType([
+                        StructField("min", DoubleType(), True),
+                        StructField("max", DoubleType(), True)
+                    ]),
+                    True
+                )
+
+            ])
+        ),
+        True
+    ),
+
+    StructField("latest", StringType(), True)
+
 ])
 
 
 # ============================================================
-# PARSING DES MESURES LATEST
+# 3. SCHEMA DU TABLEAU JSON latest
 # ============================================================
 
-latest_schema = ArrayType(StructType([
-    StructField("sensor_id", LongType(), True),
-    StructField("value", DoubleType(), True),
-    StructField("datetime_utc", StringType(), True),
-]))
+# Exemple de latest :
+#
+# [
+#   {
+#     "datetime": {
+#       "utc": "2026-12-25T05:00:00Z"
+#     },
+#     "value": 2.0,
+#     "sensorsId": 3922,
+#     "locationsId": 2180
+#   }
+# ]
 
+latest_schema = ArrayType(
+    StructType([
 
-def parse_latest(json_str):
-    if not json_str:
-        return []
+        StructField(
+            "datetime",
+            StructType([
+                StructField("utc", StringType(), True)
+            ]),
+            True
+        ),
 
-    try:
-        data = json.loads(json_str)
+        StructField("value", DoubleType(), True),
 
-        if not isinstance(data, list):
-            return []
+        StructField("sensorsId", LongType(), True),
 
-        results = []
+        StructField("locationsId", LongType(), True)
 
-        for item in data:
-            if not isinstance(item, dict):
-                continue
-
-            datetime_data = item.get("datetime") or {}
-
-            if not isinstance(datetime_data, dict):
-                datetime_data = {}
-
-            results.append((
-                item.get("sensorsId"),
-                item.get("value"),
-                datetime_data.get("utc")
-            ))
-
-        return results
-
-    except Exception:
-        logger.exception("Erreur lors du parsing de latest")
-        return []
-
-
-parse_latest_udf = udf(parse_latest, latest_schema)
+    ])
+)
 
 
 # ============================================================
-# TRAITEMENT D'UN BATCH
+# 4. FONCTION D'ECRITURE KAFKA
+# ============================================================
+
+def publish_to_kafka(df, topic):
+
+    logger.info(
+        f"Publication des données dans Kafka : {topic}"
+    )
+
+    # Réduire les partitions avant l'écriture
+    df_to_write = df.coalesce(KAFKA_WRITE_PARTITIONS)
+
+    (
+        df_to_write
+        .write
+        .format("kafka")
+        .option(
+            "kafka.bootstrap.servers",
+            KAFKA_BROKER
+        )
+        .option(
+            "topic",
+            topic
+        )
+        .save()
+    )
+
+    logger.info(
+        f"Publication terminée dans {topic}"
+    )
+
+
+# ============================================================
+# 5. TRAITEMENT D'UN BATCH
 # ============================================================
 
 def process_batch(batch_df, batch_id, spark):
 
-    logger.info(f"Début du traitement du batch {batch_id}")
+    logger.info(
+        f"Début du traitement du batch {batch_id}"
+    )
 
     if batch_df.isEmpty():
-        logger.info(f"Batch {batch_id} vide")
+
+        logger.info(
+            f"Batch {batch_id} vide"
+        )
+
         return
 
     # --------------------------------------------------------
-    # 1. EXTRACTION DES INFORMATIONS
+    # ETAPE 1 : EXTRACTION DES INFORMATIONS
     # --------------------------------------------------------
 
     df_base = batch_df.select(
+
         col("location.id").alias("location_id"),
+
         col("location.name").alias("location_name"),
+
         col("sensors").alias("sensors_list"),
+
         col("latest").alias("latest_json")
+
     )
 
     # --------------------------------------------------------
-    # 2. EXTRACTION DES INFORMATIONS DES CAPTEURS
+    # ETAPE 2 : EXTRACTION DES CAPTEURS
     # --------------------------------------------------------
 
     df_sensor_map = (
-        df_base
-        .select(
-            "sensors_list"
-        )
-        .select(
-            explode(col("sensors_list")).alias("s")
-        )
-        .select(
-            col("s.id").alias("sensor_id"),
-            col("s.parameter.name").alias("parameter_name"),
-            col("s.parameter.displayName").alias("parameter_display"),
-            col("s.parameter.units").alias("units"),
-            col("s.summary.min").alias("valid_min"),
-            col("s.summary.max").alias("valid_max")
-        )
-        .filter(col("sensor_id").isNotNull())
-        .dropDuplicates(["sensor_id"])
-    )
 
-    # --------------------------------------------------------
-    # 3. EXTRACTION DES MESURES
-    # --------------------------------------------------------
-
-    df_exploded = (
         df_base
+
         .select(
-            "location_id",
-            "location_name",
             explode(
-                parse_latest_udf(col("latest_json"))
-            ).alias("m")
+                col("sensors_list")
+            ).alias("s")
         )
+
         .select(
-            "location_id",
-            "location_name",
-            col("m.sensor_id").alias("sensor_id"),
-            col("m.value").alias("value"),
-            col("m.datetime_utc").alias("datetime_utc")
-        )
-    )
 
-    # --------------------------------------------------------
-    # 4. ENRICHISSEMENT
-    # --------------------------------------------------------
+            col("s.id").alias("sensor_id"),
 
-    df_enriched = df_exploded.join(
-        df_sensor_map,
-        on="sensor_id",
-        how="left"
-    )
+            col("s.parameter.name").alias(
+                "parameter_name"
+            ),
 
-    # --------------------------------------------------------
-    # 5. VALIDATION DES DONNEES
-    # --------------------------------------------------------
+            col("s.parameter.displayName").alias(
+                "parameter_display"
+            ),
 
-    df_validated = (
-        df_enriched
+            col("s.parameter.units").alias(
+                "units"
+            ),
 
-        .withColumn(
-            "timestamp",
-            to_timestamp(col("datetime_utc"))
+            col("s.summary.min").alias(
+                "valid_min"
+            ),
+
+            col("s.summary.max").alias(
+                "valid_max"
+            )
+
         )
 
         .filter(
             col("sensor_id").isNotNull()
-            & col("value").isNotNull()
-            & col("timestamp").isNotNull()
-            & (col("value") >= 0)
         )
 
+        .dropDuplicates([
+            "sensor_id"
+        ])
+
+    )
+
+    # --------------------------------------------------------
+    # ETAPE 3 : PARSING DES MESURES latest
+    # --------------------------------------------------------
+
+    df_latest = (
+
+        df_base
+
         .withColumn(
+            "measurements",
+            from_json(
+                col("latest_json"),
+                latest_schema
+            )
+        )
+
+        .select(
+
+            "location_id",
+
+            "location_name",
+
+            explode(
+                col("measurements")
+            ).alias("m")
+
+        )
+
+        .select(
+
+            "location_id",
+
+            "location_name",
+
+            col("m.sensorsId").alias(
+                "sensor_id"
+            ),
+
+            col("m.value").alias(
+                "value"
+            ),
+
+            col("m.datetime.utc").alias(
+                "datetime_utc"
+            )
+
+        )
+
+    )
+
+    # --------------------------------------------------------
+    # ETAPE 4 : ENRICHISSEMENT
+    # --------------------------------------------------------
+
+    df_enriched = (
+
+        df_latest
+
+        .join(
+            df_sensor_map,
+            on="sensor_id",
+            how="left"
+        )
+
+    )
+
+    # --------------------------------------------------------
+    # ETAPE 5 : VALIDATION DES DONNEES
+    # --------------------------------------------------------
+
+    df_validated = (
+
+        df_enriched
+
+        # Conversion de la date
+        .withColumn(
+            "timestamp",
+            to_timestamp(
+                col("datetime_utc")
+            )
+        )
+
+        # Filtrage des données incorrectes
+        .filter(
+
+            col("sensor_id").isNotNull()
+
+            & col("value").isNotNull()
+
+            & col("timestamp").isNotNull()
+
+            & (col("value") >= 0)
+
+        )
+
+        # Validation des limites du capteur
+        .withColumn(
+
             "validation_status",
 
             when(
+
                 col("valid_min").isNull()
                 | col("valid_max").isNull(),
+
                 lit("NO_BOUNDS")
+
             )
 
             .when(
+
                 (col("value") < col("valid_min"))
                 | (col("value") > col("valid_max")),
+
                 lit("INVALID_RANGE")
+
             )
 
-            .otherwise(lit("VALID"))
+            .otherwise(
+                lit("VALID")
+            )
+
         )
 
+        # Détection des valeurs anormales
         .withColumn(
+
             "status",
 
             when(
+
                 col("validation_status") == "INVALID_RANGE",
+
                 lit("INVALID_RANGE")
+
             )
 
             .when(
+
                 col("validation_status") == "NO_BOUNDS",
+
                 lit("UNKNOWN")
+
             )
 
             .when(
+
                 col("value") >= col("valid_max") * 0.9,
+
                 lit("WARNING")
+
             )
 
-            .otherwise(lit("NORMAL"))
+            .otherwise(
+                lit("NORMAL")
+            )
+
         )
 
+        # Éliminer les doublons dans le batch
         .dropDuplicates([
             "sensor_id",
             "datetime_utc"
         ])
+
     )
 
     # --------------------------------------------------------
-    # 6. PUBLICATION DES DONNEES TRAITEES
+    # ETAPE 6 : PUBLICATION DES DONNEES TRAITEES
     # --------------------------------------------------------
 
-    df_processed = df_validated.select(
-        to_json(
-            struct(
-                "location_id",
-                "location_name",
-                "sensor_id",
-                "parameter_name",
-                "parameter_display",
-                "units",
-                "value",
-                "valid_min",
-                "valid_max",
-                "validation_status",
-                "datetime_utc",
-                "timestamp",
-                "status"
-            )
-        ).alias("value")
+    df_processed = (
+
+        df_validated
+
+        .select(
+
+            to_json(
+
+                struct(
+
+                    "location_id",
+                    "location_name",
+                    "sensor_id",
+                    "parameter_name",
+                    "parameter_display",
+                    "units",
+                    "value",
+                    "valid_min",
+                    "valid_max",
+                    "validation_status",
+                    "datetime_utc",
+                    "timestamp",
+                    "status"
+
+                )
+
+            ).alias("value")
+
+        )
+
     )
 
-    if not df_processed.isEmpty():
+    publish_to_kafka(
+        df_processed,
+        TOPIC_PROCESSED
+    )
 
-        (
-            df_processed
-            .write
-            .format("kafka")
-            .option("kafka.bootstrap.servers", KAFKA_BROKER)
-            .option("topic", TOPIC_PROCESSED)
-            .save()
-        )
-
-        logger.info(
-            f"Batch {batch_id}: données publiées dans {TOPIC_PROCESSED}"
-        )
+    logger.info(
+        f"Batch {batch_id}: données traitées publiées"
+    )
 
     # --------------------------------------------------------
-    # 7. CALCUL DES METRIQUES
+    # ETAPE 7 : CALCUL DES METRIQUES
     # --------------------------------------------------------
 
     df_metrics = (
+
         df_validated
 
         .groupBy(
+
             window(
                 col("timestamp"),
                 "5 minutes"
@@ -319,18 +502,39 @@ def process_batch(batch_df, batch_id, spark):
             "parameter_name",
             "parameter_display",
             "units"
+
         )
 
         .agg(
-            avg("value").alias("avg_value"),
-            spark_max("value").alias("max_value"),
-            spark_min("value").alias("min_value"),
-            count("*").alias("nb_measures")
+
+            avg("value").alias(
+                "avg_value"
+            ),
+
+            spark_max("value").alias(
+                "max_value"
+            ),
+
+            spark_min("value").alias(
+                "min_value"
+            ),
+
+            count("*").alias(
+                "nb_measures"
+            )
+
         )
 
         .select(
-            col("window.start").alias("window_start"),
-            col("window.end").alias("window_end"),
+
+            col("window.start").alias(
+                "window_start"
+            ),
+
+            col("window.end").alias(
+                "window_end"
+            ),
+
             "location_id",
             "location_name",
             "sensor_id",
@@ -341,62 +545,83 @@ def process_batch(batch_df, batch_id, spark):
             "max_value",
             "min_value",
             "nb_measures"
+
         )
+
     )
 
     # --------------------------------------------------------
-    # 8. PUBLICATION DES METRIQUES
+    # ETAPE 8 : PUBLICATION DES METRIQUES
     # --------------------------------------------------------
 
-    df_metrics_json = df_metrics.select(
-        to_json(
-            struct(
-                "window_start",
-                "window_end",
-                "location_id",
-                "location_name",
-                "sensor_id",
-                "parameter_name",
-                "parameter_display",
-                "units",
-                "avg_value",
-                "max_value",
-                "min_value",
-                "nb_measures"
-            )
-        ).alias("value")
+    df_metrics_json = (
+
+        df_metrics
+
+        .select(
+
+            to_json(
+
+                struct(
+
+                    "window_start",
+                    "window_end",
+                    "location_id",
+                    "location_name",
+                    "sensor_id",
+                    "parameter_name",
+                    "parameter_display",
+                    "units",
+                    "avg_value",
+                    "max_value",
+                    "min_value",
+                    "nb_measures"
+
+                )
+
+            ).alias("value")
+
+        )
+
     )
 
-    if not df_metrics_json.isEmpty():
+    publish_to_kafka(
+        df_metrics_json,
+        TOPIC_METRICS
+    )
 
-        (
-            df_metrics_json
-            .write
-            .format("kafka")
-            .option("kafka.bootstrap.servers", KAFKA_BROKER)
-            .option("topic", TOPIC_METRICS)
-            .save()
-        )
+    logger.info(
+        f"Batch {batch_id}: métriques publiées"
+    )
 
-        logger.info(
-            f"Batch {batch_id}: métriques publiées dans {TOPIC_METRICS}"
-        )
-
-    logger.info(f"Batch {batch_id} terminé")
+    logger.info(
+        f"Batch {batch_id} terminé avec succès"
+    )
 
 
 # ============================================================
-# MAIN
+# 6. MAIN
 # ============================================================
 
 def main():
 
-    logger.info("Démarrage du traitement AirSense Spark")
+    logger.info(
+        "Démarrage du traitement AirSense Spark"
+    )
+
+    # --------------------------------------------------------
+    # CREATION DE LA SESSION SPARK
+    # --------------------------------------------------------
 
     spark = (
-        SparkSession.builder
-        .appName("AirSense-SparkJob")
 
+        SparkSession.builder
+
+        .appName(
+            "AirSense-SparkJob"
+        )
+
+        # Connecteur Kafka compatible Spark 3.5.4
         .config(
             "spark.jars.packages",
             "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.4"
@@ -407,22 +632,49 @@ def main():
             "https://repo.maven.apache.org/maven2"
         )
 
+        # Réduction de la charge Spark
+        .config(
+            "spark.sql.shuffle.partitions",
+            str(SHUFFLE_PARTITIONS)
+        )
+
+        .config(
+            "spark.default.parallelism",
+            "4"
+        )
+
         .config(
             "spark.sql.adaptive.enabled",
-            "false"
+            "true"
+        )
+
+        .config(
+            "spark.sql.adaptive.coalescePartitions.enabled",
+            "true"
         )
 
         .getOrCreate()
+
     )
 
     spark.sparkContext.setLogLevel("WARN")
 
+    logger.info(
+        f"Kafka broker : {KAFKA_BROKER}"
+    )
+
+    logger.info(
+        f"Shuffle partitions : {SHUFFLE_PARTITIONS}"
+    )
+
     # --------------------------------------------------------
-    # LECTURE KAFKA
+    # LECTURE DE KAFKA
     # --------------------------------------------------------
 
     df_raw = (
+
         spark.readStream
+
         .format("kafka")
 
         .option(
@@ -437,7 +689,12 @@ def main():
 
         .option(
             "startingOffsets",
-            "latest"
+            "earliest"
+        )
+
+        .option(
+            "maxOffsetsPerTrigger",
+            MAX_OFFSETS_PER_TRIGGER
         )
 
         .option(
@@ -446,6 +703,7 @@ def main():
         )
 
         .load()
+
     )
 
     # --------------------------------------------------------
@@ -453,42 +711,63 @@ def main():
     # --------------------------------------------------------
 
     df_parsed = (
+
         df_raw
+
         .selectExpr(
             "CAST(value AS STRING) AS json_str"
         )
 
         .select(
+
             from_json(
                 col("json_str"),
-                schema
+                raw_schema
             ).alias("d")
+
         )
 
-        .filter(col("d").isNotNull())
+        .filter(
+            col("d").isNotNull()
+        )
 
-        .select("d.*")
+        .select(
+            "d.*"
+        )
+
     )
 
     # --------------------------------------------------------
     # EXECUTION AVAILABLE NOW
     # --------------------------------------------------------
 
+    checkpoint_path = (
+        f"{CHECKPOINT_BASE}/main"
+    )
+
+    logger.info(
+        f"Checkpoint : {checkpoint_path}"
+    )
+
     query = (
+
         df_parsed
+
         .writeStream
 
         .foreachBatch(
+
             lambda df, bid: process_batch(
                 df,
                 bid,
                 spark
             )
+
         )
 
         .option(
             "checkpointLocation",
-            f"{CHECKPOINT_BASE}/main"
+            checkpoint_path
         )
 
         .trigger(
@@ -496,8 +775,10 @@ def main():
         )
 
         .start()
+
     )
 
+    # Attendre la fin du traitement
     query.awaitTermination()
 
     logger.info(
@@ -509,12 +790,17 @@ def main():
     return 0
 
 
+# ============================================================
+# 7. EXECUTION
+# ============================================================
+
 if __name__ == "__main__":
 
-    import sys
-
     try:
-        sys.exit(main())
+
+        sys.exit(
+            main()
+        )
 
     except Exception:
 

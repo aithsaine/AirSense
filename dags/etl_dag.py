@@ -21,7 +21,7 @@ with DAG(
     dag_id="airsense_etl_pipeline",
     default_args=default_args,
     description="Pipeline ETL AirSense : OpenAQ → Kafka → Spark → PostgreSQL",
-    schedule="*/5 * * * *",  # Toutes les 5 minutes
+    schedule="*/30 * * * *",  # Toutes les 30 minutes
     start_date=datetime(2026, 1, 1),
     catchup=False,
     max_active_runs=1,

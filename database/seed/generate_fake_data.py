@@ -1,114 +1,659 @@
+
 #!/usr/bin/env python3
 """
-Génère des données factices pour la table `airsense_processed_data` (AirSense).
+Générateur de données factices AirSense.
 
-Reproduit exactement la logique de dev/consumer/spark_job.py :
-  - validation_status : NO_BOUNDS | INVALID_RANGE | VALID
-  - status            : INVALID_RANGE | ANOMALY_HIGH (value >= valid_max)
-                        | WARNING (value >= 0.9 * valid_max) | NORMAL
-  - value >= 0 ; unicité (sensor_id, datetime_utc) ; timestamp == datetime_utc
+Les stations, capteurs, paramètres et limites sont basés
+sur les données visibles dans la table PostgreSQL.
 
-Sorties : airsense_processed_data_fake.csv et airsense_processed_data_fake.sql
-Usage   : python generate_fake_data.py [--hours 72] [--seed 42] [--end 2026-12-16T23:00]
+Tables cible :
+    airsense_processed_data
+
+Colonnes :
+    location_id, location_name, sensor_id, parameter_name,
+    parameter_display, units, value, valid_min, valid_max,
+    validation_status, datetime_utc, timestamp, status
+
+Exemple :
+    python generate_fake_data.py
+    python generate_fake_data.py --hours 72 --seed 42
+    python generate_fake_data.py --hours 168 --seed 42
+    python generate_fake_data.py --hours 72 --end 2026-12-26T07:00:00
 """
-import argparse, csv, math, random
-from datetime import datetime, timedelta
 
-LOCATIONS = {2178: "Station 2178", 2179: "Station 2179", 2180: "Station 2180",
-             2181: "Station 2181", 2182: "Station 2182"}
+import argparse
+import csv
+import math
+import random
 
-# parameter: (display, units, base, valid_min, valid_max, pic_matin_soir, bruit)
-PARAMS = {
-    "pm25": ("PM2.5", "µg/m³", 18.0, 0.0, 80.0, 0.6, 3.0),
-    "pm10": ("PM10",  "µg/m³", 32.0, 0.0, 150.0, 0.6, 5.0),
-    "no2":  ("NO₂",   "µg/m³", 25.0, 0.0, 120.0, 0.9, 3.0),
-    "o3":   ("O₃",    "µg/m³", 45.0, 0.0, 140.0, -0.5, 4.0),   # pic l'après-midi
-    "so2":  ("SO₂",   "µg/m³", 6.0,  0.0, 40.0,  0.3, 1.0),
-    "co":   ("CO",    "ppm",   0.6,  0.0, 4.0,   0.7, 0.08),
-}
-# facteur propre à chaque station (niveau de pollution)
-LOC_FACTOR = {2178: 1.0, 2179: 1.25, 2180: 0.8, 2181: 1.5, 2182: 0.65}
+from datetime import datetime, timedelta, timezone
 
 
-def diurnal(hour, amp):
-    """Deux pics trafic (8h, 19h) si amp>0 ; pic d'après-midi (15h) si amp<0."""
-    if amp >= 0:
-        return 1 + amp * (math.exp(-((hour - 8) ** 2) / 8) + 1.1 * math.exp(-((hour - 19) ** 2) / 10))
-    return 1 + (-amp) * math.exp(-((hour - 15) ** 2) / 14) - 0.3
+# ============================================================
+# 1. STATIONS ET CAPTEURS
+# ============================================================
 
+# Données reprises de la capture pgAdmin.
+# Format :
+# (location_id, location_name, sensor_id, parameter_name,
+#  parameter_display, units, base_value, valid_min, valid_max)
+
+SENSORS = [
+
+    # --------------------------------------------------------
+    # EMMETSBURG, LLC
+    # --------------------------------------------------------
+
+    (
+        2182, "Emmetsburg, LLC",
+        3925, "o3", "O₃", "ppm",
+        0.025, -0.004, 0.091
+    ),
+
+    (
+        2182, "Emmetsburg, LLC",
+        3924, "pm25", "PM2.5", "µg/m³",
+        3.0, -4.0, 237.0
+    ),
+
+    # --------------------------------------------------------
+    # DEL NORTE
+    # --------------------------------------------------------
+
+    (
+        2178, "Del Norte",
+        3918, "so2", "SO₂", "ppm",
+        0.0001, 0.0, 0.010
+    ),
+
+    (
+        2178, "Del Norte",
+        3920, "pm25", "PM2.5", "µg/m³",
+        2.0, -4.9, 169.9
+    ),
+
+    (
+        2178, "Del Norte",
+        4272103, "nox", "NOx", "ppm",
+        0.0035, -0.007, 0.201
+    ),
+
+    (
+        2178, "Del Norte",
+        3917, "o3", "O₃", "ppm",
+        0.040, 0.0, 0.109
+    ),
+
+    (
+        2178, "Del Norte",
+        25227, "co", "CO", "ppm",
+        0.20, -0.1, 3.1
+    ),
+
+    (
+        2178, "Del Norte",
+        3916, "no2", "NO₂", "ppm",
+        0.0025, 0.0, 0.134
+    ),
+
+    (
+        2178, "Del Norte",
+        3919, "pm10", "PM10", "µg/m³",
+        4.0, -5.0, 987.0
+    ),
+
+    # --------------------------------------------------------
+    # EMPORIA
+    # --------------------------------------------------------
+
+    (
+        2181, "Emporia",
+        3923, "o3", "O₃", "ppm",
+        0.009, 0.0, 0.088
+    ),
+
+    # --------------------------------------------------------
+    # DELAWARE
+    # --------------------------------------------------------
+
+    (
+        2179, "Delaware",
+        3921, "o3", "O₃", "ppm",
+        0.018, -0.002, 0.094
+    ),
+]
+
+
+# ============================================================
+# 2. COLONNES DE LA TABLE
+# ============================================================
+
+COLUMNS = [
+    "location_id",
+    "location_name",
+    "sensor_id",
+    "parameter_name",
+    "parameter_display",
+    "units",
+    "value",
+    "valid_min",
+    "valid_max",
+    "validation_status",
+    "datetime_utc",
+    "timestamp",
+    "status"
+]
+
+
+# ============================================================
+# 3. VARIATION JOUR / NUIT
+# ============================================================
+
+def diurnal_variation(hour, parameter_name):
+
+    """
+    Simule les variations quotidiennes de pollution.
+
+    - NO2, NOx, CO, PM2.5 et PM10 :
+      activité plus importante pendant les heures de trafic.
+
+    - O3 :
+      concentration généralement plus importante
+      pendant les heures ensoleillées.
+    """
+
+    traffic_peak = (
+        math.exp(-((hour - 8) ** 2) / 12)
+        + math.exp(-((hour - 19) ** 2) / 15)
+    )
+
+    afternoon_peak = math.exp(
+        -((hour - 15) ** 2) / 20
+    )
+
+    if parameter_name == "o3":
+        return 0.75 + 0.65 * afternoon_peak
+
+    if parameter_name in ("no2", "nox", "co"):
+        return 0.85 + 0.35 * traffic_peak
+
+    if parameter_name in ("pm25", "pm10"):
+        return 0.80 + 0.30 * traffic_peak
+
+    if parameter_name == "so2":
+        return 0.90 + 0.20 * traffic_peak
+
+    return 1.0
+
+
+# ============================================================
+# 4. GÉNÉRATION D'UNE VALEUR
+# ============================================================
+
+def generate_value(
+    base_value,
+    valid_min,
+    valid_max,
+    hour,
+    parameter_name,
+    episode_state,
+    rnd
+):
+
+    """
+    Génère une mesure réaliste avec :
+
+    - variation quotidienne ;
+    - bruit aléatoire ;
+    - épisodes de pollution ;
+    - quelques valeurs anormales.
+    """
+
+    # Variation quotidienne
+    daily_factor = diurnal_variation(
+        hour,
+        parameter_name
+    )
+
+    # Variation normale
+    noise = rnd.gauss(
+        0,
+        max(base_value * 0.15, 0.00001)
+    )
+
+    # Épisode de pollution
+    episode_gain = episode_state
+
+    value = (
+        base_value * daily_factor * episode_gain
+        + noise
+    )
+
+    # Quelques anomalies hors limites
+    probability = rnd.random()
+
+    if probability < 0.012:
+
+        # Valeur supérieure à valid_max
+        value = valid_max * rnd.uniform(1.05, 1.40)
+
+    elif probability < 0.022:
+
+        # Valeur proche de la limite supérieure
+        value = valid_max * rnd.uniform(0.90, 0.99)
+
+    elif probability < 0.025:
+
+        # Valeur inférieure à valid_min
+        value = valid_min - abs(
+            rnd.uniform(0.001, 0.02)
+        )
+
+    return round(value, 6)
+
+
+# ============================================================
+# 5. VALIDATION ET CLASSIFICATION
+# ============================================================
+
+def classify_value(value, valid_min, valid_max):
+
+    """
+    Reproduit la logique de validation du pipeline AirSense.
+
+    validation_status :
+        VALID
+        INVALID_RANGE
+
+    status :
+        NORMAL
+        WARNING
+        ANOMALY_HIGH
+        INVALID_RANGE
+    """
+
+    # Vérification des limites
+    if value < valid_min or value > valid_max:
+
+        return (
+            "INVALID_RANGE",
+            "INVALID_RANGE"
+        )
+
+    # Valeur égale à la limite maximale
+    if value >= valid_max:
+
+        return (
+            "VALID",
+            "ANOMALY_HIGH"
+        )
+
+    # Valeur proche de la limite maximale
+    if value >= valid_max * 0.90:
+
+        return (
+            "VALID",
+            "WARNING"
+        )
+
+    return (
+        "VALID",
+        "NORMAL"
+    )
+
+
+# ============================================================
+# 6. GÉNÉRATION DES DONNÉES
+# ============================================================
+
+def generate_dataset(hours, seed, end):
+
+    rnd = random.Random(seed)
+
+    rows = []
+
+    start = end - timedelta(
+        hours=hours - 1
+    )
+
+    for sensor in SENSORS:
+
+        (
+            location_id,
+            location_name,
+            sensor_id,
+            parameter_name,
+            parameter_display,
+            units,
+            base_value,
+            valid_min,
+            valid_max
+        ) = sensor
+
+        # Gestion des épisodes de pollution
+        episode_left = 0
+        episode_gain = 1.0
+
+        for h in range(hours):
+
+            timestamp_dt = start + timedelta(
+                hours=h
+            )
+
+            # Début d'un épisode de pollution
+            if episode_left == 0 and rnd.random() < 0.025:
+
+                episode_left = rnd.randint(2, 6)
+
+                episode_gain = rnd.uniform(
+                    1.5,
+                    2.5
+                )
+
+            if episode_left > 0:
+
+                current_gain = episode_gain
+                episode_left -= 1
+
+            else:
+
+                current_gain = 1.0
+
+            # Génération de la mesure
+            value = generate_value(
+                base_value=base_value,
+                valid_min=valid_min,
+                valid_max=valid_max,
+                hour=timestamp_dt.hour,
+                parameter_name=parameter_name,
+                episode_state=current_gain,
+                rnd=rnd
+            )
+
+            # Validation
+            validation_status, status = classify_value(
+                value,
+                valid_min,
+                valid_max
+            )
+
+            # Format identique pour les deux colonnes
+            timestamp = timestamp_dt.strftime(
+                "%Y-%m-%d %H:%M:%S"
+            )
+
+            row = [
+                location_id,
+                location_name,
+                sensor_id,
+                parameter_name,
+                parameter_display,
+                units,
+                value,
+                valid_min,
+                valid_max,
+                validation_status,
+                timestamp,
+                timestamp,
+                status
+            ]
+
+            rows.append(row)
+
+    return rows
+
+
+# ============================================================
+# 7. EXPORT CSV
+# ============================================================
+
+def export_csv(rows, path):
+
+    with open(
+        path,
+        "w",
+        newline="",
+        encoding="utf-8"
+    ) as file:
+
+        writer = csv.writer(file)
+
+        writer.writerow(COLUMNS)
+
+        writer.writerows(rows)
+
+    print(
+        f"CSV créé : {path}"
+    )
+
+
+# ============================================================
+# 8. EXPORT SQL
+# ============================================================
+
+def sql_value(value):
+
+    if value is None:
+        return "NULL"
+
+    if isinstance(value, str):
+
+        escaped = value.replace(
+            "'",
+            "''"
+        )
+
+        return f"'{escaped}'"
+
+    return str(value)
+
+
+def export_sql(rows, path, chunk_size=500):
+
+    with open(
+        path,
+        "w",
+        encoding="utf-8"
+    ) as file:
+
+        file.write(
+            "-- Données factices AirSense\n"
+        )
+
+        file.write(
+            f"-- Nombre de lignes : {len(rows)}\n\n"
+        )
+
+        file.write(
+            "BEGIN;\n\n"
+        )
+
+        columns_sql = ", ".join(
+            COLUMNS
+        )
+
+        for i in range(
+            0,
+            len(rows),
+            chunk_size
+        ):
+
+            batch = rows[
+                i:i + chunk_size
+            ]
+
+            file.write(
+                f"INSERT INTO airsense_processed_data "
+                f"({columns_sql}) VALUES\n"
+            )
+
+            values = []
+
+            for row in batch:
+
+                formatted = ", ".join(
+                    sql_value(value)
+                    for value in row
+                )
+
+                values.append(
+                    f"({formatted})"
+                )
+
+            file.write(
+                ",\n".join(values)
+            )
+
+            file.write(
+                ";\n\n"
+            )
+
+        file.write(
+            "COMMIT;\n"
+        )
+
+    print(
+        f"SQL créé : {path}"
+    )
+
+
+# ============================================================
+# 9. STATISTIQUES
+# ============================================================
+
+def print_statistics(rows):
+
+    print("\n========== AIRSENSE DATASET ==========")
+
+    print(
+        f"Nombre total de mesures : {len(rows)}"
+    )
+
+    print(
+        f"Nombre de capteurs : {len(SENSORS)}"
+    )
+
+    valid_count = sum(
+        1 for row in rows
+        if row[9] == "VALID"
+    )
+
+    invalid_count = len(rows) - valid_count
+
+    print(
+        f"Mesures valides : {valid_count}"
+    )
+
+    print(
+        f"Mesures invalides : {invalid_count}"
+    )
+
+    statuses = {}
+
+    for row in rows:
+
+        status = row[12]
+
+        statuses[status] = (
+            statuses.get(status, 0) + 1
+        )
+
+    print("\nRépartition des statuts :")
+
+    for status, count in statuses.items():
+
+        print(
+            f"  {status}: {count}"
+        )
+
+    print("=====================================\n")
+
+
+# ============================================================
+# 10. MAIN
+# ============================================================
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--hours", type=int, default=72)
-    ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--end", default="2026-12-16T23:00")
-    a = ap.parse_args()
-    rnd = random.Random(a.seed)
-    end = datetime.fromisoformat(a.end)
-    start = end - timedelta(hours=a.hours - 1)
 
-    cols = ["location_id", "location_name", "sensor_id", "parameter_name",
-            "parameter_display", "units", "value", "valid_min", "valid_max",
-            "validation_status", "datetime_utc", "timestamp", "status"]
-    rows = []
-    sensor_id = 5000
-    for loc_id, loc_name in LOCATIONS.items():
-        for pname, (disp, units, base, vmin, vmax, amp, noise) in PARAMS.items():
-            sensor_id += 1
-            level = base * LOC_FACTOR[loc_id] * rnd.uniform(0.9, 1.1)
-            episode_left, episode_gain = 0, 1.0
-            drift = 0.0
-            for h in range(a.hours):
-                t = start + timedelta(hours=h)
-                drift = 0.95 * drift + rnd.gauss(0, noise * 0.5)        # dérive lente (AR1)
-                # épisodes de pollution (multi-heures) -> WARNING / ANOMALY
-                if episode_left == 0 and rnd.random() < 0.02:
-                    episode_left = rnd.randint(3, 8)
-                    episode_gain = rnd.uniform(2.0, 3.4)
-                gain = 1.0
-                if episode_left > 0:
-                    gain, episode_left = episode_gain, episode_left - 1
-                v = level * diurnal(t.hour, amp) * gain + drift + rnd.gauss(0, noise)
-                r = rnd.random()
-                if r < 0.015:                        # pic capteur aberrant (hors bornes)
-                    v = vmax * rnd.uniform(1.05, 1.8)
-                elif r < 0.025:                      # valeur pile à la borne max
-                    v = vmax * rnd.uniform(1.0, 1.0)
-                v = round(max(0.0, v), 2)            # le job Spark filtre value < 0
-                if v < vmin or v > vmax:
-                    vs = "INVALID_RANGE"
-                else:
-                    vs = "VALID"
-                if vs == "INVALID_RANGE":
-                    st = "INVALID_RANGE"
-                elif v >= vmax:
-                    st = "ANOMALY_HIGH"
-                elif v >= vmax * 0.9:
-                    st = "WARNING"
-                else:
-                    st = "NORMAL"
-                ts = t.strftime("%Y-%m-%d %H:%M:%S")
-                rows.append([loc_id, loc_name, sensor_id, pname, disp, units, v,
-                             vmin, vmax, vs, ts, ts, st])
+    parser = argparse.ArgumentParser(
+        description="Générateur de données factices AirSense"
+    )
 
-    csv_path, sql_path = "airsense_processed_data_fake.csv", "airsense_processed_data_fake.sql"
-    with open(csv_path, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(cols)
-        w.writerows(rows)
+    parser.add_argument(
+        "--hours",
+        type=int,
+        default=72,
+        help="Nombre d'heures à générer"
+    )
 
-    def q(x):
-        return "'" + str(x).replace("'", "''") + "'" if isinstance(x, str) else repr(x)
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=42,
+        help="Graine aléatoire"
+    )
 
-    with open(sql_path, "w", encoding="utf-8") as f:
-        f.write("-- Données factices pour airsense_processed_data (%d lignes)\nBEGIN;\n" % len(rows))
-        for i in range(0, len(rows), 500):
-            f.write("INSERT INTO airsense_processed_data (%s) VALUES\n" % ", ".join(cols))
-            f.write(",\n".join("(" + ", ".join(q(x) for x in r) + ")" for r in rows[i:i + 500]))
-            f.write(";\n")
-        f.write("COMMIT;\n")
-    print(f"{len(rows)} lignes -> {csv_path}, {sql_path}")
+    parser.add_argument(
+        "--end",
+        type=str,
+        default=None,
+        help="Date finale ISO, exemple : 2026-12-26T07:00:00"
+    )
+
+    args = parser.parse_args()
+
+    if args.hours <= 0:
+
+        parser.error(
+            "--hours doit être supérieur à zéro"
+        )
+
+    # Date finale
+    if args.end:
+
+        end = datetime.fromisoformat(
+            args.end.replace("Z", "+00:00")
+        )
+
+        if end.tzinfo is not None:
+
+            end = end.astimezone(
+                timezone.utc
+            ).replace(tzinfo=None)
+
+    else:
+
+        end = datetime.now(
+            timezone.utc
+        ).replace(
+            minute=0,
+            second=0,
+            microsecond=0,
+            tzinfo=None
+        )
+
+    # Génération
+    rows = generate_dataset(
+        hours=args.hours,
+        seed=args.seed,
+        end=end
+    )
+
+    # Export
+    export_csv(
+        rows,
+        "airsense_processed_data_fake.csv"
+    )
+
+    export_sql(
+        rows,
+        "airsense_processed_data_fake.sql"
+    )
+
+    # Statistiques
+    print_statistics(rows)
 
 
 if __name__ == "__main__":
+
     main()
