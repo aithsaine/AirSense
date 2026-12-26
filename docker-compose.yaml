@@ -182,6 +182,50 @@ services:
   # AIRFLOW INITIALIZATION
   # --------------------------------
 
+  superset-init:
+    build:
+      context: .
+      dockerfile: superset/Dockerfile
+    image: airsense-superset:latest
+    container_name: airsense-superset-init
+    command: ["/bin/bash", "/app/superset/init.sh"]
+    environment:
+      SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY}
+      SUPERSET_DB_USER: ${POSTGRES_USER}
+      SUPERSET_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      SUPERSET_ADMIN: ${SUPERSET_ADMIN}
+      SUPERSET_ADMIN_EMAIL: ${SUPERSET_ADMIN_EMAIL}
+      SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD}
+    volumes:
+      - ./superset/superset_config.py:/app/pythonpath/superset_config.py:ro
+      - ./superset/init.sh:/app/superset/init.sh:ro
+      - superset_home:/app/superset_home
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  superset:
+    image: airsense-superset:latest
+    container_name: airsense-superset
+    command: ["/bin/bash", "-c", "/usr/bin/run-server.sh"]
+    ports:
+      - "8088:8088"
+    environment:
+      SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY}
+      SUPERSET_DB_USER: ${POSTGRES_USER}
+      SUPERSET_DB_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./superset/superset_config.py:/app/pythonpath/superset_config.py:ro
+      - superset_home:/app/superset_home
+    depends_on:
+      postgres:
+        condition: service_healthy
+      superset-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
   airflow-init:
     <<: *airflow-common
     container_name: airsense-airflow-init
@@ -271,3 +315,4 @@ volumes:
   postgres_data:
   kafka_data:
   mlflow_data:
+  superset_home:
