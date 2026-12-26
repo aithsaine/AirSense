@@ -38,6 +38,7 @@ x-airflow-common: &airflow-common
     - ./datasets:/opt/airflow/datasets
     - ./ml:/opt/airflow/ml
     - ./dev:/opt/airflow/dev
+    - ./data:/opt/airflow/data
 
   user: "${AIRFLOW_UID:-50000}:0"
 

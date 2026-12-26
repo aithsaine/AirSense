@@ -1,243 +1,443 @@
 
+import logging
+from pathlib import Path
+
 import pandas as pd
-import numpy as np
 
 from ml.config.config import (
-    DATASET_PATH,
-    LAG_HOURS,
-    ROLLING_WINDOWS,
     TRAIN_RATIO,
-    VALIDATION_RATIO
+    VALIDATION_RATIO,
+    TEST_RATIO,
 )
 
+logger = logging.getLogger(__name__)
 
-def load_dataset():
+# ==================================================
+# CONFIGURATION
+# ==================================================
 
-    df = pd.read_csv(DATASET_PATH)
+INPUT_PATH = Path("data/extracted/airsense_extracted.csv")
+OUTPUT_DIR = Path("data/prepared")
 
-    required_columns = [
-        "datetime_utc",
-        "value"
+GROUP_COLUMNS = [
+    "location_id",
+    "sensor_id",
+    "parameter_name",
+]
+
+LAG_HOURS = [1, 2, 3, 6]
+ROLLING_WINDOWS = [3, 6]
+
+TARGET_COLUMN = "target"
+
+
+# ==================================================
+# DATASET PREPARATION
+# ==================================================
+
+def prepare_data():
+
+    logger.info("Starting dataset preparation...")
+
+    # 1. Load data
+    if not INPUT_PATH.exists():
+        raise FileNotFoundError(
+            f"Input file not found: {INPUT_PATH}"
+        )
+
+    df = pd.read_csv(INPUT_PATH)
+
+    logger.info("Initial rows: %d", len(df))
+
+    # 2. Validate required columns
+    required_columns = (
+        GROUP_COLUMNS
+        + [
+            "datetime_utc",
+            "value",
+            "validation_status",
+        ]
+    )
+
+    missing_columns = [
+        column
+        for column in required_columns
+        if column not in df.columns
     ]
 
-    for column in required_columns:
-        if column not in df.columns:
-            raise ValueError(
-                f"Colonne obligatoire absente : {column}"
-            )
+    if missing_columns:
+        raise ValueError(
+            f"Missing columns: {missing_columns}"
+        )
 
+    # 3. Keep valid observations
+    df = df[
+        df["validation_status"] == "VALID"
+    ].copy()
+
+    logger.info(
+        "Rows after validation filtering: %d",
+        len(df),
+    )
+
+    # 4. Convert data types
     df["datetime_utc"] = pd.to_datetime(
         df["datetime_utc"],
         utc=True,
-        errors="coerce"
+        errors="coerce",
     )
 
     df["value"] = pd.to_numeric(
         df["value"],
-        errors="coerce"
+        errors="coerce",
     )
 
+    if "created_at" in df.columns:
+        df["created_at"] = pd.to_datetime(
+            df["created_at"],
+            utc=True,
+            errors="coerce",
+        )
+
+    if "id" in df.columns:
+        df["id"] = pd.to_numeric(
+            df["id"],
+            errors="coerce",
+        )
+
+    # 5. Remove invalid rows
     df = df.dropna(
-        subset=["datetime_utc", "value"]
+        subset=GROUP_COLUMNS + [
+            "datetime_utc",
+            "value",
+        ]
+    ).copy()
+
+    # 6. Check duplicate natural keys
+    duplicate_keys = (
+        GROUP_COLUMNS + ["datetime_utc"]
     )
 
-    df = df.drop_duplicates()
+    duplicate_mask = df.duplicated(
+        subset=duplicate_keys,
+        keep=False,
+    )
 
-    return df
+    logger.warning(
+        "Rows involved in duplicate keys: %d",
+        duplicate_mask.sum(),
+    )
 
+    # 7. Resolve duplicate natural keys
+    # Keep the latest ingestion.
+    sort_columns = duplicate_keys.copy()
 
-def create_features(df):
+    if "created_at" in df.columns:
+        sort_columns.append("created_at")
 
-    possible_groups = [
-        "location_id",
-        "sensor_id",
-        "parameter_name"
-    ]
+    if "id" in df.columns:
+        sort_columns.append("id")
 
-    group_columns = [
-        col for col in possible_groups
-        if col in df.columns
-    ]
+    df = df.sort_values(
+        sort_columns,
+        na_position="first",
+    )
 
-    if not group_columns:
-        raise ValueError(
-            "Il faut au moins une colonne de regroupement."
-        )
+    df = df.drop_duplicates(
+        subset=duplicate_keys,
+        keep="last",
+    ).copy()
 
-    all_series = []
+    logger.info(
+        "Rows after deduplication: %d",
+        len(df),
+    )
 
-    for group_values, group in df.groupby(
-        group_columns,
-        dropna=False
-    ):
-
-        if not isinstance(group_values, tuple):
-            group_values = (group_values,)
-
-        metadata = dict(
-            zip(group_columns, group_values)
-        )
-
-        hourly = (
-            group
-            .set_index("datetime_utc")["value"]
-            .sort_index()
-            .resample("1h")
-            .mean()
-            .to_frame()
-        )
-
-        hourly["timestamp"] = hourly.index
-
-        # Lag features
-        for lag in LAG_HOURS:
-            hourly[f"lag_{lag}"] = (
-                hourly["value"].shift(lag)
-            )
-
-        # Rolling features : uniquement le passé
-        for window in ROLLING_WINDOWS:
-            hourly[f"rolling_mean_{window}h"] = (
-                hourly["value"]
-                .shift(1)
-                .rolling(window=window)
-                .mean()
-            )
-
-            hourly[f"rolling_std_{window}h"] = (
-                hourly["value"]
-                .shift(1)
-                .rolling(window=window)
-                .std()
-            )
-
-        # Temporal features
-        hourly["hour"] = hourly.index.hour
-        hourly["day_of_week"] = hourly.index.dayofweek
-        hourly["month"] = hourly.index.month
-
-        # Target : concentration une heure après
-        hourly["target"] = hourly["value"].shift(-1)
-
-        # Date correspondant à la cible
-        hourly["target_timestamp"] = (
-            hourly.index + pd.Timedelta(hours=1)
-        )
-
-        for column, value in metadata.items():
-            hourly[column] = value
-
-        hourly = hourly.dropna()
-
-        all_series.append(hourly)
-
-    if not all_series:
-        raise ValueError(
-            "Aucune série horaire exploitable."
-        )
-
-    result = pd.concat(all_series)
-
-    result = result.reset_index(drop=True)
-
-    result = result.sort_values(
-        "target_timestamp"
+    # 8. Sort observations
+    df = df.sort_values(
+        GROUP_COLUMNS + ["datetime_utc"]
     ).reset_index(drop=True)
 
-    return result
+    # ==================================================
+    # 9. EXACT-HOUR LAG FEATURES
+    # ==================================================
 
-
-def split_dataset(df):
-
-    unique_times = np.sort(
-        df["target_timestamp"].unique()
+    grouped = df.groupby(
+        GROUP_COLUMNS,
+        sort=False,
     )
 
-    if len(unique_times) < 10:
+    for lag in LAG_HOURS:
+
+        previous_value = (
+            grouped["value"].shift(lag)
+        )
+
+        previous_datetime = (
+            grouped["datetime_utc"].shift(lag)
+        )
+
+        expected_datetime = (
+            df["datetime_utc"]
+            - pd.Timedelta(hours=lag)
+        )
+
+        df[f"lag_{lag}"] = (
+            previous_value.where(
+                previous_datetime == expected_datetime
+            )
+        )
+
+    # ==================================================
+    # 10. EXACT-HOUR ROLLING FEATURES
+    # ==================================================
+
+    for window in ROLLING_WINDOWS:
+
+        exact_previous_values = []
+
+        for lag in range(1, window + 1):
+
+            previous_value = (
+                grouped["value"].shift(lag)
+            )
+
+            previous_datetime = (
+                grouped["datetime_utc"].shift(lag)
+            )
+
+            expected_datetime = (
+                df["datetime_utc"]
+                - pd.Timedelta(hours=lag)
+            )
+
+            exact_value = previous_value.where(
+                previous_datetime == expected_datetime
+            )
+
+            exact_previous_values.append(
+                exact_value.rename(f"hour_{lag}")
+            )
+
+        rolling_values = pd.concat(
+            exact_previous_values,
+            axis=1,
+        )
+
+        df[f"rolling_mean_{window}"] = (
+            rolling_values.mean(
+                axis=1,
+                skipna=False,
+            )
+        )
+
+    # ==================================================
+    # 11. TARGET: VALUE AT H+1
+    # ==================================================
+
+    df["_target_datetime"] = (
+        grouped["datetime_utc"].shift(-1)
+    )
+
+    next_value = (
+        grouped["value"].shift(-1)
+    )
+
+    expected_target_datetime = (
+        df["datetime_utc"]
+        + pd.Timedelta(hours=1)
+    )
+
+    df[TARGET_COLUMN] = next_value.where(
+        df["_target_datetime"]
+        == expected_target_datetime
+    )
+
+    # ==================================================
+    # 12. REMOVE MISSING FEATURES
+    # ==================================================
+
+    feature_columns = (
+        [f"lag_{lag}" for lag in LAG_HOURS]
+        + [
+            f"rolling_mean_{window}"
+            for window in ROLLING_WINDOWS
+        ]
+    )
+
+    before_drop = len(df)
+
+    df = df.dropna(
+        subset=feature_columns
+        + [
+            TARGET_COLUMN,
+            "_target_datetime",
+        ]
+    ).copy()
+
+    logger.info(
+        "Rows removed due to missing temporal features/target: %d",
+        before_drop - len(df),
+    )
+
+    if df.empty:
         raise ValueError(
-            "Pas assez de timestamps pour un split temporel fiable."
+            "No rows remain after temporal feature creation."
+        )
+
+    # ==================================================
+    # 13. VALIDATE SPLIT RATIOS
+    # ==================================================
+
+    if abs(
+        TRAIN_RATIO
+        + VALIDATION_RATIO
+        + TEST_RATIO
+        - 1.0
+    ) > 1e-9:
+
+        raise ValueError(
+            "Train, validation and test ratios must sum to 1."
+        )
+
+    if min(
+        TRAIN_RATIO,
+        VALIDATION_RATIO,
+        TEST_RATIO,
+    ) <= 0:
+
+        raise ValueError(
+            "All split ratios must be positive."
+        )
+
+    # ==================================================
+    # 14. CHRONOLOGICAL SPLIT
+    # ==================================================
+
+    unique_dates = pd.DatetimeIndex(
+        df["datetime_utc"]
+        .drop_duplicates()
+        .sort_values()
+    )
+
+    total_dates = len(unique_dates)
+
+    if total_dates < 3:
+        raise ValueError(
+            "Not enough unique timestamps for splitting."
         )
 
     train_end = int(
-        len(unique_times) * TRAIN_RATIO
+        total_dates * TRAIN_RATIO
     )
 
     validation_end = int(
-        len(unique_times) *
-        (TRAIN_RATIO + VALIDATION_RATIO)
+        total_dates
+        * (TRAIN_RATIO + VALIDATION_RATIO)
     )
 
-    train_times = unique_times[:train_end]
+    if (
+        train_end <= 0
+        or validation_end <= train_end
+        or validation_end >= total_dates
+    ):
+        raise ValueError(
+            "Invalid chronological split boundaries."
+        )
 
-    validation_times = unique_times[
-        train_end:validation_end
+    train_cutoff = unique_dates[train_end]
+
+    validation_cutoff = unique_dates[
+        validation_end
     ]
 
-    test_times = unique_times[validation_end:]
+    # ==================================================
+    # 15. CREATE TRAIN / VALIDATION / TEST
+    # ==================================================
 
     train_df = df[
-        df["target_timestamp"].isin(train_times)
-    ]
+        (df["datetime_utc"] < train_cutoff)
+        & (df["_target_datetime"] < train_cutoff)
+    ].copy()
 
     validation_df = df[
-        df["target_timestamp"].isin(validation_times)
-    ]
+        (df["datetime_utc"] >= train_cutoff)
+        & (df["datetime_utc"] < validation_cutoff)
+        & (df["_target_datetime"] < validation_cutoff)
+    ].copy()
 
     test_df = df[
-        df["target_timestamp"].isin(test_times)
-    ]
+        df["datetime_utc"] >= validation_cutoff
+    ].copy()
 
-    return train_df, validation_df, test_df
+    datasets = {
+        "train": train_df,
+        "validation": validation_df,
+        "test": test_df,
+    }
 
+    # ==================================================
+    # 16. SAVE DATASETS
+    # ==================================================
 
-def prepare_data():
-
-    df = load_dataset()
-
-    df = create_features(df)
-
-    train_df, validation_df, test_df = split_dataset(df)
-
-    excluded_columns = [
-        "value",
-        "target",
-        "timestamp",
-        "target_timestamp"
-    ]
-
-    feature_columns = [
-        column for column in df.columns
-        if column not in excluded_columns
-    ]
-
-    X_train = train_df[feature_columns]
-    y_train = train_df["target"]
-
-    X_val = validation_df[feature_columns]
-    y_val = validation_df["target"]
-
-    X_test = test_df[feature_columns]
-    y_test = test_df["target"]
-
-    return (
-        X_train,
-        y_train,
-        X_val,
-        y_val,
-        X_test,
-        y_test,
-        feature_columns
+    OUTPUT_DIR.mkdir(
+        parents=True,
+        exist_ok=True,
     )
 
+    for name, dataset in datasets.items():
+
+        dataset = dataset.drop(
+            columns=["_target_datetime"]
+        )
+
+        if dataset.empty:
+            raise ValueError(
+                f"{name} dataset is empty."
+            )
+
+        output_path = (
+            OUTPUT_DIR / f"{name}.csv"
+        )
+
+        dataset.to_csv(
+            output_path,
+            index=False,
+        )
+
+        logger.info(
+            "%s rows: %d",
+            name.upper(),
+            len(dataset),
+        )
+
+        logger.info(
+            "%s period: %s -> %s",
+            name.upper(),
+            dataset["datetime_utc"].min(),
+            dataset["datetime_utc"].max(),
+        )
+
+        datasets[name] = dataset
+
+    logger.info(
+        "Dataset preparation completed successfully."
+    )
+
+    return datasets
+
+
+# ==================================================
+# STANDALONE EXECUTION
+# ==================================================
 
 if __name__ == "__main__":
 
-    data = prepare_data()
+    logging.basicConfig(
+        level=logging.INFO,
+        format=(
+            "%(asctime)s [%(levelname)s] %(message)s"
+        ),
+    )
 
-    print("Dataset préparé avec succès")
-
-    print("Train :", len(data[0]))
-    print("Validation :", len(data[2]))
-    print("Test :", len(data[4]))
-
-    print("Features :", data[6])
+    prepare_data()

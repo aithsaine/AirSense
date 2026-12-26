@@ -1,4 +1,3 @@
-
 from xgboost import XGBRegressor
 
 from ml.training import run_experiment
@@ -22,8 +21,14 @@ if __name__ == "__main__":
 
     model = XGBRegressor(**params)
 
-    run_experiment(
+    result = run_experiment(
         model=model,
         model_name="XGBoost",
         params=params
+    )
+
+    # Explicit output for Airflow XCom
+    print(
+        f"MLflow run ID: {result['run_id']}",
+        flush=True
     )

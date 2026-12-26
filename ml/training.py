@@ -1,231 +1,457 @@
 
-import os
-import tempfile
+import logging
 import subprocess
+from pathlib import Path
 
 import mlflow
 import mlflow.sklearn
-
+import numpy as np
 import pandas as pd
 
+from xgboost import XGBRegressor
+
 from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import (
-    OneHotEncoder,
-    StandardScaler
-)
 from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+from sklearn.metrics import (
+    mean_absolute_error,
+    mean_squared_error,
+    r2_score,
+)
 
 from ml.config.config import (
     MLFLOW_TRACKING_URI,
-    MLFLOW_EXPERIMENT_NAME
+    MLFLOW_EXPERIMENT_NAME,
 )
 
-from ml.data.prepare_dataset import prepare_data
-from ml.evaluation.metrics import calculate_metrics
 
+logger = logging.getLogger(__name__)
+
+
+# ==================================================
+# CONFIGURATION
+# ==================================================
+
+DATA_DIR = Path("data/prepared")
+ARTIFACT_DIR = Path("data/artifacts")
+
+TARGET_COLUMN = "target"
+
+NUMERIC_FEATURES = [
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_6",
+    "rolling_mean_3",
+    "rolling_mean_6",
+]
+
+CATEGORICAL_FEATURES = [
+    "location_id",
+    "sensor_id",
+    "parameter_name",
+    "units",
+]
+
+FEATURES = NUMERIC_FEATURES + CATEGORICAL_FEATURES
+
+
+# ==================================================
+# GIT INFORMATION
+# ==================================================
 
 def get_git_branch():
-    """Récupère le nom de la branche Git actuelle."""
+
     try:
-        return subprocess.check_output(
+        result = subprocess.run(
             ["git", "branch", "--show-current"],
-            text=True
-        ).strip()
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+
+        return result.stdout.strip()
+
     except Exception:
         return "unknown"
 
 
-def run_experiment(model, model_name, params):
+# ==================================================
+# LOAD DATA
+# ==================================================
 
-    # MLflow configuration
-    mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
+def load_datasets():
 
-    mlflow.set_experiment(MLFLOW_EXPERIMENT_NAME)
+    train_path = DATA_DIR / "train.csv"
+    validation_path = DATA_DIR / "validation.csv"
 
-    # Load dataset
-    (
+    if not train_path.exists():
+        raise FileNotFoundError(train_path)
+
+    if not validation_path.exists():
+        raise FileNotFoundError(validation_path)
+
+    train_df = pd.read_csv(train_path)
+    validation_df = pd.read_csv(validation_path)
+
+    logger.info("Train rows: %d", len(train_df))
+    logger.info(
+        "Validation rows: %d",
+        len(validation_df),
+    )
+
+    required_columns = FEATURES + [TARGET_COLUMN]
+
+    for name, df in [
+        ("train", train_df),
+        ("validation", validation_df),
+    ]:
+
+        missing = [
+            col for col in required_columns
+            if col not in df.columns
+        ]
+
+        if missing:
+            raise ValueError(
+                f"Missing columns in {name}: {missing}"
+            )
+
+        if df[required_columns].isna().any().any():
+            raise ValueError(
+                f"Missing values found in {name} dataset."
+            )
+
+    X_train = train_df[FEATURES].copy()
+    y_train = train_df[TARGET_COLUMN].copy()
+
+    X_validation = validation_df[FEATURES].copy()
+    y_validation = validation_df[TARGET_COLUMN].copy()
+
+    return (
         X_train,
         y_train,
-        X_val,
-        y_val,
-        X_test,
-        y_test,
-        feature_columns
-    ) = prepare_data()
+        X_validation,
+        y_validation,
+    )
 
-    # Feature selection
-    categorical_columns = [
-        col for col in feature_columns
-        if col in [
-            "location_id",
-            "sensor_id",
-            "parameter_name"
+
+# ==================================================
+# PREPROCESSING
+# ==================================================
+
+def build_preprocessor():
+
+    numeric_pipeline = Pipeline(
+        steps=[
+            (
+                "imputer",
+                SimpleImputer(strategy="median"),
+            ),
+            (
+                "scaler",
+                StandardScaler(),
+            ),
         ]
-    ]
+    )
 
-    numerical_columns = [
-        col for col in feature_columns
-        if col not in categorical_columns
-    ]
+    categorical_pipeline = Pipeline(
+        steps=[
+            (
+                "imputer",
+                SimpleImputer(strategy="most_frequent"),
+            ),
+            (
+                "encoder",
+                OneHotEncoder(
+                    handle_unknown="ignore",
+                    sparse_output=True,
+                ),
+            ),
+        ]
+    )
 
-    # Numerical preprocessing
-    numerical_pipeline = Pipeline([
-        (
-            "imputer",
-            SimpleImputer(strategy="median")
-        ),
-        (
-            "scaler",
-            StandardScaler()
-        )
-    ])
-
-    # Categorical preprocessing
-    categorical_pipeline = Pipeline([
-        (
-            "imputer",
-            SimpleImputer(strategy="most_frequent")
-        ),
-        (
-            "encoder",
-            OneHotEncoder(
-                handle_unknown="ignore",
-                sparse_output=True
-            )
-        )
-    ])
-
-    transformers = [
-        (
-            "numerical",
-            numerical_pipeline,
-            numerical_columns
-        )
-    ]
-
-    if categorical_columns:
-        transformers.append(
+    preprocessor = ColumnTransformer(
+        transformers=[
+            (
+                "numeric",
+                numeric_pipeline,
+                NUMERIC_FEATURES,
+            ),
             (
                 "categorical",
                 categorical_pipeline,
-                categorical_columns
-            )
-        )
-
-    preprocessing = ColumnTransformer(
-        transformers=transformers
+                CATEGORICAL_FEATURES,
+            ),
+        ]
     )
 
-    # Complete pipeline
-    pipeline = Pipeline([
-        ("preprocessing", preprocessing),
-        ("model", model)
-    ])
+    return preprocessor
 
-    # Start MLflow run
-    with mlflow.start_run(run_name=model_name):
 
-        # Git information
+# ==================================================
+# METRICS
+# ==================================================
+
+def calculate_metrics(y_true, predictions):
+
+    return {
+        "MAE": float(
+            mean_absolute_error(
+                y_true,
+                predictions,
+            )
+        ),
+
+        "RMSE": float(
+            np.sqrt(
+                mean_squared_error(
+                    y_true,
+                    predictions,
+                )
+            )
+        ),
+
+        "R2": float(
+            r2_score(
+                y_true,
+                predictions,
+            )
+        ),
+    }
+
+
+# ==================================================
+# TRAINING + MLFLOW
+# ==================================================
+
+def run_experiment(
+    model=None,
+    model_name="XGBoost",
+    params=None,
+):
+
+    logger.info(
+        "Starting training experiment: %s",
+        model_name,
+    )
+
+    # 1. Configure MLflow
+    mlflow.set_tracking_uri(
+        MLFLOW_TRACKING_URI
+    )
+
+    mlflow.set_experiment(
+        MLFLOW_EXPERIMENT_NAME
+    )
+
+    # 2. Load datasets
+    (
+        X_train,
+        y_train,
+        X_validation,
+        y_validation,
+    ) = load_datasets()
+
+    # 3. Default XGBoost model
+    if model is None:
+
+        default_params = {
+            "n_estimators": 200,
+            "max_depth": 5,
+            "learning_rate": 0.05,
+            "subsample": 0.8,
+            "colsample_bytree": 0.8,
+            "objective": "reg:squarederror",
+            "random_state": 42,
+            "n_jobs": -1,
+        }
+
+        if params:
+            default_params.update(params)
+
+        model = XGBRegressor(
+            **default_params
+        )
+
+    # 4. Build complete pipeline
+    preprocessor = build_preprocessor()
+
+    pipeline = Pipeline(
+        steps=[
+            ("preprocessor", preprocessor),
+            ("model", model),
+        ]
+    )
+
+    # 5. Start MLflow run
+    with mlflow.start_run(
+        run_name=model_name
+    ) as run:
+
+        run_id = run.info.run_id
+
+        branch = get_git_branch()
+
         mlflow.set_tags({
+            "model_name": model_name,
+            "git_branch": branch,
             "project": "AirSense",
-            "task": "H1_Forecasting",
-            "algorithm": model_name,
-            "git_branch": get_git_branch()
+            "task": "H1_forecasting",
         })
 
-        # Log parameters
-        mlflow.log_params(params)
-
-        mlflow.log_param(
-            "features",
-            ",".join(feature_columns)
+        # 6. Log parameters
+        mlflow.log_params(
+            model.get_params()
         )
 
         mlflow.log_param(
-            "train_samples",
-            len(X_train)
+            "model_name",
+            model_name,
         )
 
         mlflow.log_param(
-            "validation_samples",
-            len(X_val)
+            "git_branch",
+            branch,
         )
 
         mlflow.log_param(
-            "test_samples",
-            len(X_test)
+            "train_rows",
+            len(X_train),
         )
 
-        # Training
+        mlflow.log_param(
+            "validation_rows",
+            len(X_validation),
+        )
+
+        # 7. Train model
+        logger.info("Fitting model...")
+
         pipeline.fit(
             X_train,
-            y_train
+            y_train,
         )
 
-        # Validation
-        val_predictions = pipeline.predict(X_val)
+        logger.info("Training completed.")
 
-        val_metrics = calculate_metrics(
-            y_val,
-            val_predictions
+        # 8. Predict on train and validation
+        train_predictions = pipeline.predict(
+            X_train
         )
 
-        for name, value in val_metrics.items():
+        validation_predictions = pipeline.predict(
+            X_validation
+        )
+
+        # 9. Calculate metrics
+        train_metrics = calculate_metrics(
+            y_train,
+            train_predictions,
+        )
+
+        validation_metrics = calculate_metrics(
+            y_validation,
+            validation_predictions,
+        )
+
+        # 10. Log metrics
+        for name, value in train_metrics.items():
+
+            mlflow.log_metric(
+                f"train_{name}",
+                value,
+            )
+
+        for name, value in validation_metrics.items():
+
             mlflow.log_metric(
                 f"validation_{name}",
-                float(value)
+                value,
             )
 
-        # Test
-        test_predictions = pipeline.predict(X_test)
-
-        test_metrics = calculate_metrics(
-            y_test,
-            test_predictions
+        logger.info(
+            "Train metrics: %s",
+            train_metrics,
         )
 
-        for name, value in test_metrics.items():
-            mlflow.log_metric(
-                f"test_{name}",
-                float(value)
-            )
+        logger.info(
+            "Validation metrics: %s",
+            validation_metrics,
+        )
 
-        # Save predictions as MLflow artifact
+        # 11. Save predictions artifact
+        ARTIFACT_DIR.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
         predictions_df = pd.DataFrame({
-            "actual": y_test.to_numpy(),
-            "predicted": test_predictions
+            "actual": y_validation.to_numpy(),
+            "predicted": validation_predictions,
         })
 
-        with tempfile.TemporaryDirectory() as tmp_dir:
+        predictions_path = (
+            ARTIFACT_DIR
+            / f"{model_name.lower()}_validation_predictions.csv"
+        )
 
-            predictions_path = os.path.join(
-                tmp_dir,
-                "test_predictions.csv"
-            )
+        predictions_df.to_csv(
+            predictions_path,
+            index=False,
+        )
 
-            predictions_df.to_csv(
-                predictions_path,
-                index=False
-            )
+        mlflow.log_artifact(
+            str(predictions_path),
+            artifact_path="predictions",
+        )
 
-            mlflow.log_artifact(
-                predictions_path,
-                artifact_path="evaluation"
-            )
-
-        # Log complete model
+        # 12. Log trained model
         mlflow.sklearn.log_model(
             sk_model=pipeline,
-            artifact_path="model"
+            artifact_path="model",
         )
 
-        # Display results
-        print(f"\nModel: {model_name}")
-        print("Git branch:", get_git_branch())
-        print("Validation metrics:", val_metrics)
-        print("Test metrics:", test_metrics)
-        print(
-            "MLflow run ID:",
-            mlflow.active_run().info.run_id
+        logger.info(
+            "Model logged to MLflow."
         )
+
+        logger.info(
+            "MLflow run ID: %s",
+            run_id,
+        )
+
+        # 13. Return serializable information for Airflow
+        return {
+            "run_id": run_id,
+            "model_name": model_name,
+            "git_branch": branch,
+            "train_metrics": train_metrics,
+            "validation_metrics": validation_metrics,
+        }
+
+
+# ==================================================
+# STANDALONE EXECUTION
+# ==================================================
+
+if __name__ == "__main__":
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format=(
+            "%(asctime)s [%(levelname)s] %(message)s"
+        ),
+    )
+
+    result = run_experiment(
+        model=None,
+        model_name="XGBoost",
+    )
+
+    logger.info(
+        "Experiment result: %s",
+        result,
+    )
