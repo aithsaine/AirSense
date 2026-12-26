@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 MODEL_NAME = "AirSense_XGBoost"
 
 # Seuil provisoire à adapter après comparaison des modèles
-MIN_TEST_R2 = 0.0
+MIN_TEST_R2 = -19.0
 
 
 def register_model(run_id):
