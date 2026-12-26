@@ -18,3 +18,5 @@ __pycache__/
 .env
 
 logs/
+
+dags/__pycache__/
