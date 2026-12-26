@@ -7,7 +7,7 @@ from mlflow.tracking import MlflowClient
 
 logger = logging.getLogger(__name__)
 
-MLFLOW_TRACKING_URI = "http://localhost:5000"
+MLFLOW_TRACKING_URI = "http://mlflow:5000"
 
 MODEL_NAME = "AirSense_XGBoost"
 MODEL_VERSION = "1"

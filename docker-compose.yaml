@@ -165,6 +165,19 @@ services:
       timeout: 10s
       retries: 10
       start_period: 60s
+
+  fastapi:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: airsense-api
+    ports:
+      - "8000:8000"
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    depends_on:
+      - mlflow
+    restart: unless-stopped
   # --------------------------------
   # AIRFLOW INITIALIZATION
   # --------------------------------
