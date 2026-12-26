@@ -9,3 +9,6 @@ requests==2.32.3
 python-dotenv==1.0.1
 mlflow-skinny==2.19.0
 pyspark==3.5.4
+pydantic
+fastapi 
+uvicorn
