@@ -1,4 +1,8 @@
 
+import os
+import tempfile
+import subprocess
+
 import mlflow
 import mlflow.sklearn
 
@@ -21,20 +25,25 @@ from ml.data.prepare_dataset import prepare_data
 from ml.evaluation.metrics import calculate_metrics
 
 
-def run_experiment(
-    model,
-    model_name,
-    params
-):
+def get_git_branch():
+    """Récupère le nom de la branche Git actuelle."""
+    try:
+        return subprocess.check_output(
+            ["git", "branch", "--show-current"],
+            text=True
+        ).strip()
+    except Exception:
+        return "unknown"
 
-    mlflow.set_tracking_uri(
-        MLFLOW_TRACKING_URI
-    )
 
-    mlflow.set_experiment(
-        MLFLOW_EXPERIMENT_NAME
-    )
+def run_experiment(model, model_name, params):
 
+    # MLflow configuration
+    mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
+
+    mlflow.set_experiment(MLFLOW_EXPERIMENT_NAME)
+
+    # Load dataset
     (
         X_train,
         y_train,
@@ -45,6 +54,7 @@ def run_experiment(
         feature_columns
     ) = prepare_data()
 
+    # Feature selection
     categorical_columns = [
         col for col in feature_columns
         if col in [
@@ -59,6 +69,7 @@ def run_experiment(
         if col not in categorical_columns
     ]
 
+    # Numerical preprocessing
     numerical_pipeline = Pipeline([
         (
             "imputer",
@@ -70,6 +81,7 @@ def run_experiment(
         )
     ])
 
+    # Categorical preprocessing
     categorical_pipeline = Pipeline([
         (
             "imputer",
@@ -105,21 +117,24 @@ def run_experiment(
         transformers=transformers
     )
 
+    # Complete pipeline
     pipeline = Pipeline([
         ("preprocessing", preprocessing),
         ("model", model)
     ])
 
-    with mlflow.start_run(
-        run_name=model_name
-    ):
+    # Start MLflow run
+    with mlflow.start_run(run_name=model_name):
 
+        # Git information
         mlflow.set_tags({
             "project": "AirSense",
             "task": "H1_Forecasting",
-            "algorithm": model_name
+            "algorithm": model_name,
+            "git_branch": get_git_branch()
         })
 
+        # Log parameters
         mlflow.log_params(params)
 
         mlflow.log_param(
@@ -149,9 +164,7 @@ def run_experiment(
         )
 
         # Validation
-        val_predictions = pipeline.predict(
-            X_val
-        )
+        val_predictions = pipeline.predict(X_val)
 
         val_metrics = calculate_metrics(
             y_val,
@@ -159,16 +172,13 @@ def run_experiment(
         )
 
         for name, value in val_metrics.items():
-
             mlflow.log_metric(
                 f"validation_{name}",
-                value
+                float(value)
             )
 
         # Test
-        test_predictions = pipeline.predict(
-            X_test
-        )
+        test_predictions = pipeline.predict(X_test)
 
         test_metrics = calculate_metrics(
             y_test,
@@ -176,41 +186,46 @@ def run_experiment(
         )
 
         for name, value in test_metrics.items():
-
             mlflow.log_metric(
                 f"test_{name}",
-                value
+                float(value)
             )
 
-        # Save predictions as artifact
+        # Save predictions as MLflow artifact
         predictions_df = pd.DataFrame({
-            "actual": y_test.values,
+            "actual": y_test.to_numpy(),
             "predicted": test_predictions
         })
 
-        predictions_df.to_csv(
-            "test_predictions.csv",
-            index=False
-        )
+        with tempfile.TemporaryDirectory() as tmp_dir:
 
-        mlflow.log_artifact(
-            "test_predictions.csv"
-        )
+            predictions_path = os.path.join(
+                tmp_dir,
+                "test_predictions.csv"
+            )
 
-        # Log model
+            predictions_df.to_csv(
+                predictions_path,
+                index=False
+            )
+
+            mlflow.log_artifact(
+                predictions_path,
+                artifact_path="evaluation"
+            )
+
+        # Log complete model
         mlflow.sklearn.log_model(
-    sk_model=pipeline,
-    name="model",
-    skops_trusted_types=[
-        "numpy.dtype",
-        "sklearn.tree._tree.Tree"
-    ]
+            sk_model=pipeline,
+            artifact_path="model"
         )
 
+        # Display results
         print(f"\nModel: {model_name}")
-
+        print("Git branch:", get_git_branch())
         print("Validation metrics:", val_metrics)
-
         print("Test metrics:", test_metrics)
-
-        print("MLflow run ID:", mlflow.active_run().info.run_id)
+        print(
+            "MLflow run ID:",
+            mlflow.active_run().info.run_id
+        )

@@ -14,8 +14,8 @@ MLFLOW_TRACKING_URI = os.getenv(
     "http://localhost:5000"
 )
 
-MLFLOW_EXPERIMENT_NAME = "AirSense_H1_Forecasting_v2"
-# Target
+
+MLFLOW_EXPERIMENT_NAME = "AirSense_H1_Forecasting_v3"# Target
 TARGET_COLUMN = "target"
 
 # Variables temporelles
